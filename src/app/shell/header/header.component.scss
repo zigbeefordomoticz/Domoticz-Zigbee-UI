@@ -19,11 +19,29 @@ a:not([href]):not([tabindex]) {
   width: 50px;
 }
 
-li.test {
-  .dropdown-item.active,
-  .dropdown-item:active {
-    color: transparent;
-    text-decoration: none;
-    background-color: transparent;
+/* Manufacturer menu: one row per page, a logo box of the same size, then the name */
+.manufacturer-menu .dropdown-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding-block: 0.4rem;
+}
+
+.manufacturer-logo {
+  display: inline-flex;
+  flex: 0 0 3.5rem;
+  align-items: center;
+  justify-content: center;
+  height: 1.75rem;
+  color: var(--bs-secondary-color);
+
+  .active & {
+    color: inherit;
+  }
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
   }
 }
