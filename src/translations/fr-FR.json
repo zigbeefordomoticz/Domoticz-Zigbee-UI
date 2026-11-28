@@ -2129,5 +2129,9 @@
   "wifi.overlap.ap": "Mon point d'accès",
   "wifi.overlap.ap.none": "Non indiqué",
   "wifi.overlap.band.mine": "Mon point d'accès : Wi-Fi {{channel}}",
-  "wifi.overlap.status.mine": "Le canal Zigbee {{channel}} est sous votre point d'accès (Wi-Fi {{wifi}}) : déplacez l'un des deux."
+  "wifi.overlap.status.mine": "Le canal Zigbee {{channel}} est sous votre point d'accès (Wi-Fi {{wifi}}) : déplacez l'un des deux.",
+  "manufacturer.casaia.modified": "{{count}} modifié(s)",
+  "manufacturer.casaia.discard": "Annuler les modifications",
+  "manufacturer.casaia.ircode_hint": "Le code infrarouge de la marque et du modèle de votre climatiseur, dans la liste des codes CASA.ia. Le plugin l'envoie au contrôleur.",
+  "manufacturer.casaia.ircode_invalid": "1 à 4 chiffres"
 }

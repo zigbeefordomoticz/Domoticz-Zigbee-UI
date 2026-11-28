@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
-import { CasaiaDevice, UpdateCasaiaDevice } from '@app/shared/models/casaia-device';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
+import { CasaiaRow, casaiaUpdate, isModified, isValidIRCode, toCasaiaRows } from './casaia-rows';
 
 @Component({
   selector: 'app-manufacturer-casaia',
@@ -11,9 +11,11 @@ import { ToastrService } from 'ngx-toastr';
   standalone: false
 })
 export class CasaiaComponent implements OnInit {
-  rows: CasaiaDevice[];
-  temp: CasaiaDevice[] = [];
-  hasEditing = false;
+  rows: CasaiaRow[] = [];
+  saving = false;
+
+  readonly isModified = isModified;
+  readonly isValidIRCode = isValidIRCode;
 
   constructor(
     private apiService: ApiService,
@@ -25,29 +27,35 @@ export class CasaiaComponent implements OnInit {
     this.getCasaiaDevices();
   }
 
-  updateIRCode(event: any, nwkId: string) {
-    this.hasEditing = true;
-    const rowUpdated = this.rows.find((row: any) => row.NwkId === nwkId);
-    rowUpdated.IRCode = event.target.value;
+  get modifiedCount(): number {
+    return this.rows.filter(isModified).length;
   }
 
-  updateCasaiaDevices() {
-    const update: UpdateCasaiaDevice[] = [];
-    this.rows.forEach(row => {
-      update.push(new UpdateCasaiaDevice(row.IRCode, row.NwkId));
-    });
+  get canSave(): boolean {
+    return !this.saving && casaiaUpdate(this.rows) !== null;
+  }
 
-    this.apiService.putCasiaIrcode(update).subscribe(() => {
-      this.hasEditing = false;
-      this.getCasaiaDevices();
-      this.toastr.success(this.translate.instant('api.global.succes.update.notify'));
+  discard(): void {
+    this.rows.forEach(row => (row.IRCode = row.savedIRCode));
+  }
+
+  updateCasaiaDevices(): void {
+    const update = casaiaUpdate(this.rows);
+    if (!update) {
+      return;
+    }
+    this.saving = true;
+    this.apiService.putCasiaIrcode(update).subscribe({
+      next: () => {
+        this.saving = false;
+        this.getCasaiaDevices();
+        this.toastr.success(this.translate.instant('api.global.succes.saved.notify'));
+      },
+      error: () => (this.saving = false)
     });
   }
 
-  private getCasaiaDevices() {
-    this.apiService.getCasiaDevices().subscribe(devices => {
-      this.rows = devices;
-      this.temp = [...this.rows];
-    });
+  private getCasaiaDevices(): void {
+    this.apiService.getCasiaDevices().subscribe(devices => (this.rows = toCasaiaRows(devices)));
   }
 }

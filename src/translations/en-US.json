@@ -2118,5 +2118,9 @@
   "wifi.overlap.ap": "My access point",
   "wifi.overlap.ap.none": "Not given",
   "wifi.overlap.band.mine": "My access point: Wi-Fi {{channel}}",
-  "wifi.overlap.status.mine": "Zigbee channel {{channel}} is under your access point (Wi-Fi {{wifi}}): move one of them."
+  "wifi.overlap.status.mine": "Zigbee channel {{channel}} is under your access point (Wi-Fi {{wifi}}): move one of them.",
+  "manufacturer.casaia.modified": "{{count}} modified",
+  "manufacturer.casaia.discard": "Discard changes",
+  "manufacturer.casaia.ircode_hint": "The infrared code of your air conditioner's brand and model, from the CASA.ia code list. The plugin sends it to the controller.",
+  "manufacturer.casaia.ircode_invalid": "1 to 4 digits"
 }

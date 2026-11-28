@@ -53,7 +53,7 @@ function keysUsedInSource(): Map<string, string> {
  * Used in the source, in no translation file. The screen shows the key itself. Remove an entry once
  * the key is added to all six files.
  */
-const KNOWN_MISSING = ['api.global.succes.update.notify'];
+const KNOWN_MISSING: string[] = [];
 
 describe('translation files', () => {
   it('are the six languages the application offers', () => {

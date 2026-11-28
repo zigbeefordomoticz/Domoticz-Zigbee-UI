@@ -1,0 +1,16 @@
+.casaia-search {
+  max-width: 22rem;
+}
+
+.casaia-ircode {
+  width: 9rem;
+}
+
+.casaia-modified:not(.is-invalid) {
+  border-color: var(--bs-primary);
+  box-shadow: inset 0.25rem 0 0 var(--bs-primary);
+}
+
+code {
+  color: var(--bs-secondary-color);
+}

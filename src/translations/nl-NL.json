@@ -2118,5 +2118,9 @@
   "wifi.overlap.ap": "Mijn access point",
   "wifi.overlap.ap.none": "Niet opgegeven",
   "wifi.overlap.band.mine": "Mijn access point: wifi {{channel}}",
-  "wifi.overlap.status.mine": "Zigbee-kanaal {{channel}} ligt onder je access point (wifi {{wifi}}): verplaats een van beide."
+  "wifi.overlap.status.mine": "Zigbee-kanaal {{channel}} ligt onder je access point (wifi {{wifi}}): verplaats een van beide.",
+  "manufacturer.casaia.modified": "{{count}} gewijzigd",
+  "manufacturer.casaia.discard": "Wijzigingen verwerpen",
+  "manufacturer.casaia.ircode_hint": "De infraroodcode van het merk en model van uw airco, uit de CASA.ia-codelijst. De plugin stuurt hem naar de controller.",
+  "manufacturer.casaia.ircode_invalid": "1 tot 4 cijfers"
 }

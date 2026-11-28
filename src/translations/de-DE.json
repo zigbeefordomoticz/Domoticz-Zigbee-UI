@@ -2118,5 +2118,9 @@
   "wifi.overlap.ap": "Mein Access Point",
   "wifi.overlap.ap.none": "Nicht angegeben",
   "wifi.overlap.band.mine": "Mein Access Point: WLAN {{channel}}",
-  "wifi.overlap.status.mine": "Zigbee-Kanal {{channel}} liegt unter Ihrem Access Point (WLAN {{wifi}}): verlegen Sie einen der beiden."
+  "wifi.overlap.status.mine": "Zigbee-Kanal {{channel}} liegt unter Ihrem Access Point (WLAN {{wifi}}): verlegen Sie einen der beiden.",
+  "manufacturer.casaia.modified": "{{count}} geändert",
+  "manufacturer.casaia.discard": "Änderungen verwerfen",
+  "manufacturer.casaia.ircode_hint": "Der Infrarotcode der Marke und des Modells Ihrer Klimaanlage aus der CASA.ia-Codeliste. Das Plugin sendet ihn an den Controller.",
+  "manufacturer.casaia.ircode_invalid": "1 bis 4 Ziffern"
 }

@@ -1,107 +1,84 @@
-<div class="row row-cols-1 row-cols-xxl-2 row-cols-xl-1 g-4">
-  <div class="col">
-    <div class="card">
-      <div class="card-header">
-        {{ 'manufacturer.casaia.header' | translate }}
-        <button
-          [disabled]="!hasEditing"
-          (click)="updateCasaiaDevices()"
-          class="btn btn-primary float-end"
-          translate="{{ 'manufacturer.casaia.validate.button' | translate }}"></button>
+<div class="card">
+  <div class="card-header d-flex flex-wrap align-items-center gap-2">
+    <span class="flex-grow-1">{{ 'manufacturer.casaia.header' | translate }}</span>
+    @if (modifiedCount > 0) {
+      <span class="small text-body-secondary">
+        {{ 'manufacturer.casaia.modified' | translate: { count: modifiedCount } }}
+      </span>
+      <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="saving" (click)="discard()">
+        {{ 'manufacturer.casaia.discard' | translate }}
+      </button>
+    }
+    <button type="button" class="btn btn-sm btn-primary" [disabled]="!canSave" (click)="updateCasaiaDevices()">
+      {{ 'manufacturer.casaia.validate.button' | translate }}
+    </button>
+  </div>
+  <div class="card-body">
+    <p class="mb-1">{{ 'manufacturer.casaia.subtitle' | translate }}</p>
+    <p class="small text-body-secondary mb-3">{{ 'manufacturer.casaia.ircode_hint' | translate }}</p>
+
+    @if (rows.length > 10) {
+      <div class="input-group input-group-sm casaia-search mb-2">
+        <span class="input-group-text"><i class="fas fa-search"></i></span>
+        <input
+          type="search"
+          class="form-control"
+          (input)="dt1.filterGlobal($any($event.target).value, 'contains')"
+          placeholder="{{ 'manufacturer.casaia.placeholder' | translate }}" />
       </div>
-      <div class="card-body">
-        <h5 class="card-title" [innerHTML]="'manufacturer.casaia.subtitle' | translate"></h5>
-        <div class="card-text">
-          <p-table
-            #dt1
-            [globalFilterFields]="['NwkId', 'Name', 'IEEE', 'Model', 'IRCode']"
-            [rowHover]="true"
-            styleClass="p-datatable-sm"
-            dataKey="NwkId"
-            responsiveLayout="scroll"
-            [showCurrentPageReport]="true"
-            currentPageReportTemplate="{{ 'TOTAL' | translate }}"
-            [rowsPerPageOptions]="[10, 25, 50]"
-            [value]="rows"
-            [rows]="10"
-            [paginator]="true"
-            [scrollable]="true"
-            stateStorage="local"
-            stateKey="casaia">
-            <ng-template pTemplate="caption">
-              <div class="flex">
-                <span class="p-input-icon-left ml-auto">
-                  <i class="pi pi-search"></i>
-                  <input
-                    pInputText
-                    type="text"
-                    (input)="dt1.filterGlobal($event.target.value, 'contains')"
-                    [value]="$any(dt1.filters['global'])?.value"
-                    placeholder="{{ 'manufacturer.casaia.placeholder' | translate }}" />
-                </span>
-              </div>
-            </ng-template>
-            <ng-template pTemplate="header" let-columns>
-              <tr>
-                <th pSortableColumn="NwkId">
-                  {{ 'manufacturer.casaia.nwkid' | translate }}<p-sortIcon field="NwkId"></p-sortIcon>
-                </th>
-                <th pSortableColumn="Name">
-                  {{ 'manufacturer.casaia.name' | translate }}<p-sortIcon field="Name"></p-sortIcon>
-                </th>
-                <th pSortableColumn="IEEE">
-                  {{ 'manufacturer.casaia.ieee' | translate }}<p-sortIcon field="IEEE"></p-sortIcon>
-                </th>
-                <th pSortableColumn="Model">
-                  {{ 'manufacturer.casaia.model' | translate }}<p-sortIcon field="Model"></p-sortIcon>
-                </th>
-                <th pSortableColumn="IRCode" style="width: 8rem">
-                  {{ 'manufacturer.casaia.ircode' | translate }}<p-sortIcon field="IRCode"></p-sortIcon>
-                </th>
-              </tr>
-            </ng-template>
-            <ng-template
-              pTemplate="body"
-              let-editing="editing"
-              let-row
-              let-rowIndex="rowIndex"
-              let-columns="columns"
-              let-expanded="expanded">
-              <tr>
-                <td>
-                  {{ row.NwkId }}
-                </td>
-                <td>
-                  {{ row.Name }}
-                </td>
-                <td>
-                  {{ row.IEEE }}
-                </td>
-                <td>
-                  {{ row.Model }}
-                </td>
-                <td [pEditableColumn]="row.IRCode" pEditableColumnField="IRCode">
-                  <p-cellEditor>
-                    <ng-template pTemplate="input">
-                      <input
-                        pInputText
-                        type="text"
-                        [(ngModel)]="row.IRCode"
-                        (change)="updateIRCode($event, row.NwkId)" />
-                    </ng-template>
-                    <ng-template pTemplate="output">
-                      <input
-                        pInputText
-                        type="text"
-                        [(ngModel)]="row.IRCode"
-                        (change)="updateIRCode($event, row.NwkId)" />
-                    </ng-template>
-                  </p-cellEditor>
-                </td></tr
-            ></ng-template>
-          </p-table>
-        </div>
-      </div>
-    </div>
+    }
+
+    <p-table
+      #dt1
+      [globalFilterFields]="['NwkId', 'Name', 'IEEE', 'Model', 'IRCode']"
+      [rowHover]="true"
+      styleClass="p-datatable-sm"
+      dataKey="NwkId"
+      [value]="rows"
+      [rows]="10"
+      [paginator]="rows.length > 10"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="{{ 'TOTAL' | translate }}"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      [scrollable]="true">
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="Name">
+            {{ 'manufacturer.casaia.name' | translate }}<p-sortIcon field="Name"></p-sortIcon>
+          </th>
+          <th pSortableColumn="Model">
+            {{ 'manufacturer.casaia.model' | translate }}<p-sortIcon field="Model"></p-sortIcon>
+          </th>
+          <th pSortableColumn="NwkId" class="d-none d-md-table-cell">
+            {{ 'manufacturer.casaia.nwkid' | translate }}<p-sortIcon field="NwkId"></p-sortIcon>
+          </th>
+          <th pSortableColumn="IEEE" class="d-none d-lg-table-cell">
+            {{ 'manufacturer.casaia.ieee' | translate }}<p-sortIcon field="IEEE"></p-sortIcon>
+          </th>
+          <th class="casaia-ircode">{{ 'manufacturer.casaia.ircode' | translate }}</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-row>
+        <tr>
+          <td>{{ row.Name }}</td>
+          <td>{{ row.Model }}</td>
+          <td class="d-none d-md-table-cell"><code>{{ row.NwkId }}</code></td>
+          <td class="d-none d-lg-table-cell"><code>{{ row.IEEE }}</code></td>
+          <td class="casaia-ircode">
+            <input
+              type="text"
+              inputmode="numeric"
+              maxlength="4"
+              class="form-control form-control-sm"
+              [class.casaia-modified]="isModified(row)"
+              [class.is-invalid]="isModified(row) && !isValidIRCode(row.IRCode)"
+              [(ngModel)]="row.IRCode"
+              [attr.aria-label]="('manufacturer.casaia.ircode' | translate) + ' ' + row.Name"
+              (keydown.enter)="updateCasaiaDevices()" />
+            <div class="invalid-feedback">{{ 'manufacturer.casaia.ircode_invalid' | translate }}</div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
   </div>
 </div>
