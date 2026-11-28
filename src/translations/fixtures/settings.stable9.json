@@ -1,0 +1,123 @@
+{
+  "CommandTransition": [
+    "GroupLevelWithOnOff",
+    "GrpfadingOff",
+    "GrpmoveToColourRGB",
+    "GrpmoveToColourTemp",
+    "GrpmoveToLevel"
+  ],
+  "CoordinatorConfiguration": [
+    "Certification",
+    "Ping",
+    "TXpower_set",
+    "blueLedOnOff",
+    "channel",
+    "extendedPANID",
+    "forceClosingAllNodes",
+    "resetPermit2Join"
+  ],
+  "DeviceManagement": [
+    "ForceDeviceTimedOut_afterXhours",
+    "HealthTimeOut",
+    "TrackingEraticValue",
+    "allowReBindingClusters",
+    "checkConfigurationReporting",
+    "deviceOffWhenTimeOut",
+    "doUnbindBind",
+    "forcePassiveWidget",
+    "forcePollingAfterAction",
+    "forceSwitchSelectorPushButton",
+    "resetConfigureReporting",
+    "resetMotiondelay",
+    "resetOTAUpdate",
+    "resetReadAttributes",
+    "resetSwitchSelectorPushButton"
+  ],
+  "Experimental": [
+    "DomoticzDB_Stats",
+    "EnableTraceMalloc",
+    "EventLoopInstrumentation",
+    "ZigpyTransport_Stats",
+    "enableZigpyPersistentInMemory"
+  ],
+  "GroupManagement": [
+    "GroupOnBattery",
+    "OnIfOneOn",
+    "TradfriKelvinStep",
+    "allowGroupMembership",
+    "forceGroupDeviceRefresh",
+    "pingViaGroup",
+    "reComputeGroupState",
+    "zigatePartOfGroup0000",
+    "zigatePartOfGroupTint"
+  ],
+  "OTA": [
+    "EnableOTATracing",
+    "IkeaTradfri_Repository",
+    "Sonoff_Repository",
+    "ZigbeeOTA_Repository",
+    "autoServeOTA",
+    "checkFirmwareAgainstZigbeeOTARepository"
+  ],
+  "PluginConfiguration": [
+    "PluginLogMode",
+    "SSLCertificate",
+    "SSLPrivateKey",
+    "numDeviceListVersion",
+    "pluginConfig",
+    "pluginData",
+    "pluginLogs",
+    "pluginOTAFirmware",
+    "pluginReports",
+    "pluginWWW",
+    "storeDomoticzDb",
+    "useDomoticzDb"
+  ],
+  "Provisioning": [
+    "AqaraOppleBulbMode",
+    "ConfigureReportingChunk",
+    "LegrandCompatibilityMode",
+    "ReadAttributeChunk",
+    "ReadAttributeChunkWhenPairing",
+    "TuyaMagicRead",
+    "ZiGateConfigureReporting",
+    "bindingDelay",
+    "enableSchneiderWiser",
+    "pairingCommandsDelay"
+  ],
+  "Services": [
+    "CheckSSLCertificateValidity",
+    "DomoticzCustomMenu",
+    "GreenPowerEnable",
+    "MatomoOptIn",
+    "NightShift",
+    "enableNativeScenes",
+    "enablegroupmanagement",
+    "internetAccess",
+    "pingDevices",
+    "pingDevicesFeq"
+  ],
+  "WebInterface": ["Lang", "TopologyV2", "numTopologyReports"],
+  "Zigpy": [
+    "BellowsNoMoreEndDeviceChildren",
+    "CaptureRxFrames",
+    "CaptureTxFrames",
+    "EzspAllowUnsecuredRejoins",
+    "Konke",
+    "Livolo",
+    "MonitorLoopLatency",
+    "Orvibo",
+    "OverWriteCoordinatorIEEEOnlyOnce",
+    "Terncy",
+    "Wiser",
+    "Wiser2",
+    "ZigpyAutoTopology",
+    "ZigpyTopologyAssociatedDevices",
+    "ZigpyTopologyReport",
+    "ZigpyTopologyReportAutoBackup",
+    "autoBackup",
+    "autoRestore",
+    "enableZclDuplicatecheck",
+    "zigpySourceRouting"
+  ]
+}

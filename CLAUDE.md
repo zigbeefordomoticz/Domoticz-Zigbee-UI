@@ -242,6 +242,11 @@ image under `src/assets/`).
   as text.
 - The files are not covered by the prettier script, which only matches
   `*.{ts,js,html,scss}`, so nothing will reformat them for you.
+- `src/translations/translations.spec.ts` fails on a key missing from one
+  file, a key present twice, a changed `{{ placeholder }}`, a value empty in
+  one language only, and a key named literally in the source (`'key' |
+  translate`, `translate="key"`, `translate.instant('key')`) that no file has.
+  Keys built at run time (`'prefix.' + x`) are not checked.
 
 ### The plugin-settings convention
 
@@ -272,9 +277,12 @@ Two consequences:
   exist in both the `Zigpy` theme and `VerboseLogging`, so one string serves a
   Zigpy endpoint toggle and a logging toggle. Check for collisions before
   wording a label.
-- **A missing key is invisible in CI.** It renders as the parameter name. Audit
-  by comparing `PluginConf.py` against the translation files, not by reading the
-  diff.
+- **A missing key renders as the parameter name.**
+  `src/translations/translations.spec.ts` checks every Settings-page parameter
+  of `fixtures/settings.stable9.json` (built from `PluginConf.py` on `stable9`)
+  against `en-US.json`. A parameter the plugin adds after that fixture is not
+  covered: compare `PluginConf.py` against the translation files, and refresh
+  the fixture when a release adds settings.
 
 ### `.lingua`
 
