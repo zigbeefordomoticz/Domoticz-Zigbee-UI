@@ -1,0 +1,121 @@
+<div class="card">
+  <div class="card-header d-flex align-items-center gap-2">
+    <span class="flex-grow-1">{{ prefix + '.header' | translate }}</span>
+    <button type="button" class="btn btn-sm btn-outline-primary" [disabled]="loading" (click)="refresh.emit()">
+      <i class="fas fa-sync-alt" [class.fa-spin]="loading"></i>
+      {{ 'manufacturer.tic.refresh' | translate }}
+    </button>
+  </div>
+  <div class="card-body">
+    <p class="text-body-secondary mb-3" [innerHTML]="prefix + '.subtitle' | translate"></p>
+
+    @if (devices && devices.length > 1) {
+      <ng-select
+        class="tic-picker mb-3"
+        [items]="devices"
+        [ngModel]="selected"
+        (ngModelChange)="select($event)"
+        [clearable]="false"
+        [searchable]="true"
+        [searchFn]="searchDevice"
+        bindLabel="name"
+        placeholder="{{ prefix + '.placeholder' | translate }}"
+        appendTo="body">
+        <ng-template ng-option-tmp let-item="item">
+          {{ item.name }} <span class="text-body-secondary">· {{ item.nwkid }}</span>
+        </ng-template>
+      </ng-select>
+    }
+
+    @if (devices && devices.length === 0) {
+      <p class="text-body-secondary">{{ 'manufacturer.tic.no_device' | translate }}</p>
+    }
+
+    @if (selected) {
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4 g-3 mb-4">
+        <div class="col">
+          <div class="tic-summary-label">{{ label('manufacturer.tic.device') }}</div>
+          <div class="tic-summary-value">
+            {{ selected.name }} <span class="text-body-secondary fw-normal">· {{ selected.nwkid }}</span>
+          </div>
+        </div>
+        @for (item of selected.summary; track item.label) {
+          <div class="col">
+            <div class="tic-summary-label">{{ label(item.label) }}</div>
+            <div class="tic-summary-value" [class.text-body-secondary]="format(item.value) === '—'">
+              {{ item.translateValue ? (item.value + '' | translate) : format(item.value) }}
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+        <div class="input-group input-group-sm tic-search">
+          <span class="input-group-text"><i class="fas fa-search"></i></span>
+          <input
+            type="search"
+            class="form-control"
+            [(ngModel)]="search"
+            (ngModelChange)="applyFilter()"
+            [attr.aria-label]="'manufacturer.tic.search' | translate"
+            placeholder="{{ 'manufacturer.tic.search' | translate }}" />
+        </div>
+        <div class="form-check form-switch mb-0">
+          <input
+            id="tic-hide-empty"
+            class="form-check-input"
+            type="checkbox"
+            role="switch"
+            [ngModel]="hideEmpty"
+            (ngModelChange)="setHideEmpty($event)" />
+          <label class="form-check-label" for="tic-hide-empty">{{ 'manufacturer.tic.hide_empty' | translate }}</label>
+        </div>
+        <span class="ms-auto small text-body-secondary">
+          {{ 'manufacturer.tic.count' | translate: { shown: shown, total: total } }}
+        </span>
+      </div>
+
+      @if (sections.length === 0) {
+        <p class="text-body-secondary mt-3">{{ 'manufacturer.tic.no_match' | translate }}</p>
+      } @else {
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle tic-table">
+            <thead>
+              <tr>
+                <th scope="col">{{ prefix + '.key' | translate }}</th>
+                <th scope="col" class="d-none d-md-table-cell">{{ 'manufacturer.tic.code' | translate }}</th>
+                <th scope="col" class="text-end">{{ prefix + '.value' | translate }}</th>
+              </tr>
+            </thead>
+            @for (section of sections; track section.group) {
+              <tbody>
+                <tr class="tic-section">
+                  <th scope="rowgroup" colspan="3">{{ 'manufacturer.tic.group.' + section.group | translate }}</th>
+                </tr>
+                @for (row of section.rows; track row.key) {
+                  <tr>
+                    <td>{{ row.label }}</td>
+                    <td class="d-none d-md-table-cell"><code>{{ row.key }}</code></td>
+                    <td class="text-end tic-value" [class.text-body-secondary]="format(row.value, row.group) === '—'">
+                      @if (entries(row.value); as list) {
+                        <ul class="list-unstyled mb-0 small">
+                          @for (entry of list; track entry[0]) {
+                            <li>
+                              <span class="text-body-secondary">{{ entry[0] }}</span> {{ format(entry[1], row.group) }}
+                            </li>
+                          }
+                        </ul>
+                      } @else {
+                        {{ format(row.value, row.group) }}
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            }
+          </table>
+        </div>
+      }
+    }
+  </div>
+</div>

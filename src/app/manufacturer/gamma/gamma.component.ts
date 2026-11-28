@@ -1,9 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
-import { Gamma, ParameterForDisplay } from '@app/shared/models/gamma';
-import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
-import { Observable, map } from 'rxjs';
+import { TicDevice } from '../tic-meter/tic-meter';
+import { gammaToTicDevice } from '../tic-meter/tic-devices';
 
 @Component({
   selector: 'app-manufacturer-gamma',
@@ -12,33 +10,23 @@ import { Observable, map } from 'rxjs';
   standalone: false
 })
 export class GammaComponent implements OnInit {
-  gammas$: Observable<Gamma[]>;
-  deviceSelected: Gamma;
+  devices: TicDevice[] | null = null;
+  loading = false;
 
-  constructor(
-    private apiService: ApiService,
-    private toastr: ToastrService,
-    private translate: TranslateService
-  ) {}
+  constructor(private apiService: ApiService) {}
 
   ngOnInit() {
-    this.gammas$ = this.apiService.getGammaTroniqueTicmeter().pipe(
-      map(gammas => {
-        gammas.forEach(gamma => {
-          gamma.ParametersForDisplay = [];
-          gamma.Parameters.forEach(param => {
-            const parameter = new ParameterForDisplay();
-            parameter.key = Object.keys(param)[0];
-            parameter.value = Object.values(param)[0] as string;
-            gamma.ParametersForDisplay.push(parameter);
-          });
-        });
-        return gammas;
-      })
-    );
+    this.load();
   }
 
-  getConfiguration(event: Gamma): void {
-    this.deviceSelected = event;
+  load(): void {
+    this.loading = true;
+    this.apiService.getGammaTroniqueTicmeter().subscribe({
+      next: gammas => {
+        this.devices = (gammas ?? []).map(gammaToTicDevice);
+        this.loading = false;
+      },
+      error: () => (this.loading = false)
+    });
   }
 }

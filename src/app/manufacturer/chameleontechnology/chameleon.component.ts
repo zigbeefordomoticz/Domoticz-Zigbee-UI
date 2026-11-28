@@ -1,10 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
-import { Chameleon } from '@app/shared/models/chameleon';
-import { ParameterForDisplay } from '@app/shared/models/gamma';
-import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
-import { Observable, map } from 'rxjs';
+import { TicDevice } from '../tic-meter/tic-meter';
+import { chameleonToTicDevice } from '../tic-meter/tic-devices';
 
 @Component({
   selector: 'app-manufacturer-chameleon',
@@ -13,33 +10,23 @@ import { Observable, map } from 'rxjs';
   standalone: false
 })
 export class ChameleonComponent implements OnInit {
-  chameleon$: Observable<Chameleon[]>;
-  deviceSelected: Chameleon;
+  devices: TicDevice[] | null = null;
+  loading = false;
 
-  constructor(
-    private apiService: ApiService,
-    private toastr: ToastrService,
-    private translate: TranslateService
-  ) {}
+  constructor(private apiService: ApiService) {}
 
   ngOnInit() {
-    this.chameleon$ = this.apiService.getChameleonTicmeter().pipe(
-      map(chameleons => {
-        chameleons.forEach(chameleon => {
-          chameleon.ParametersForDisplay = [];
-          chameleon.Parameters.forEach(param => {
-            const parameter = new ParameterForDisplay();
-            parameter.key = Object.keys(param)[0];
-            parameter.value = Object.values(param)[0] as string;
-            chameleon.ParametersForDisplay.push(parameter);
-          });
-        });
-        return chameleons;
-      })
-    );
+    this.load();
   }
 
-  getConfiguration(event: Chameleon): void {
-    this.deviceSelected = event;
+  load(): void {
+    this.loading = true;
+    this.apiService.getChameleonTicmeter().subscribe({
+      next: chameleons => {
+        this.devices = (chameleons ?? []).map(chameleonToTicDevice);
+        this.loading = false;
+      },
+      error: () => (this.loading = false)
+    });
   }
 }

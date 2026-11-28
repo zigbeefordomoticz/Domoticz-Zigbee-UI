@@ -1,9 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
-import { ParameterForDisplay, Zlinky } from '@app/shared/models/zlinky';
-import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
-import { Observable, map } from 'rxjs';
+import { TicDevice } from '../tic-meter/tic-meter';
+import { zlinkyToTicDevice } from '../tic-meter/tic-devices';
 
 @Component({
   selector: 'app-manufacturer-zlinky',
@@ -12,34 +10,23 @@ import { Observable, map } from 'rxjs';
   standalone: false
 })
 export class ZlinkyComponent implements OnInit {
-  zlinkys$: Observable<Zlinky[]>;
-  deviceSelected: Zlinky;
+  devices: TicDevice[] | null = null;
+  loading = false;
 
-  constructor(
-    private apiService: ApiService,
-    private toastr: ToastrService,
-    private translate: TranslateService
-  ) {}
+  constructor(private apiService: ApiService) {}
 
   ngOnInit() {
-    this.zlinkys$ = this.apiService.getZlinky().pipe(
-      map(zlinkys => {
-        zlinkys.forEach(zlinky => {
-          zlinky.protocole = 'PROTOCOL_LINKY_' + zlinky['PROTOCOL Linky'];
-          zlinky.ParametersForDisplay = [];
-          zlinky.Parameters.forEach(param => {
-            const parameter = new ParameterForDisplay();
-            parameter.key = Object.keys(param)[0];
-            parameter.value = Object.values(param)[0] as string;
-            zlinky.ParametersForDisplay.push(parameter);
-          });
-        });
-        return zlinkys;
-      })
-    );
+    this.load();
   }
 
-  getConfiguration(event: Zlinky): void {
-    this.deviceSelected = event;
+  load(): void {
+    this.loading = true;
+    this.apiService.getZlinky().subscribe({
+      next: zlinkys => {
+        this.devices = (zlinkys ?? []).map(zlinkyToTicDevice);
+        this.loading = false;
+      },
+      error: () => (this.loading = false)
+    });
   }
 }
