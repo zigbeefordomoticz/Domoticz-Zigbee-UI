@@ -5,9 +5,10 @@ import { ManufacturerRoutingModule } from './manufacturer-routing.module';
 import { CasaiaComponent } from './casaia/casaia.component';
 import { GammaComponent } from './gamma/gamma.component';
 import { ChameleonComponent } from './chameleontechnology/chameleon.component';
+import { TicMeterComponent } from './tic-meter/tic-meter.component';
 
 @NgModule({
   imports: [ManufacturerRoutingModule, SharedModule],
-  declarations: [CasaiaComponent, ZlinkyComponent, GammaComponent, ChameleonComponent]
+  declarations: [CasaiaComponent, ZlinkyComponent, GammaComponent, ChameleonComponent, TicMeterComponent]
 })
 export class ManufacturerModule {}
