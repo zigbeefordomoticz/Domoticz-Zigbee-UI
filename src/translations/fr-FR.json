@@ -2147,5 +2147,9 @@
   "manufacturer.tic.group.energy": "Index d'énergie",
   "manufacturer.tic.group.power": "Puissance, courant et tension",
   "manufacturer.tic.group.status": "État",
-  "manufacturer.tic.group.other": "Autres"
+  "manufacturer.tic.group.other": "Autres",
+  "manufacturer.casaia.modified": "{{count}} modifié(s)",
+  "manufacturer.casaia.discard": "Annuler les modifications",
+  "manufacturer.casaia.ircode_hint": "Le code infrarouge de la marque et du modèle de votre climatiseur, dans la liste des codes CASA.ia. Le plugin l'envoie au contrôleur.",
+  "manufacturer.casaia.ircode_invalid": "1 à 4 chiffres"
 }

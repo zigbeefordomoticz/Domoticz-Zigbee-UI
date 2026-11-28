@@ -2136,5 +2136,9 @@
   "manufacturer.tic.group.energy": "Energiestanden",
   "manufacturer.tic.group.power": "Vermogen, stroom en spanning",
   "manufacturer.tic.group.status": "Status",
-  "manufacturer.tic.group.other": "Overig"
+  "manufacturer.tic.group.other": "Overig",
+  "manufacturer.casaia.modified": "{{count}} gewijzigd",
+  "manufacturer.casaia.discard": "Wijzigingen verwerpen",
+  "manufacturer.casaia.ircode_hint": "De infraroodcode van het merk en model van uw airco, uit de CASA.ia-codelijst. De plugin stuurt hem naar de controller.",
+  "manufacturer.casaia.ircode_invalid": "1 tot 4 cijfers"
 }

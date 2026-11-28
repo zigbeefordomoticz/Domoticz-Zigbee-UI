@@ -2136,5 +2136,9 @@
   "manufacturer.tic.group.energy": "Indici di energia",
   "manufacturer.tic.group.power": "Potenza, corrente e tensione",
   "manufacturer.tic.group.status": "Stato",
-  "manufacturer.tic.group.other": "Altro"
+  "manufacturer.tic.group.other": "Altro",
+  "manufacturer.casaia.modified": "{{count}} modificati",
+  "manufacturer.casaia.discard": "Annulla le modifiche",
+  "manufacturer.casaia.ircode_hint": "Il codice infrarosso della marca e del modello del condizionatore, dall'elenco dei codici CASA.ia. Il plugin lo invia al controller.",
+  "manufacturer.casaia.ircode_invalid": "Da 1 a 4 cifre"
 }

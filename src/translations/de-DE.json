@@ -2136,5 +2136,9 @@
   "manufacturer.tic.group.energy": "Energiezählerstände",
   "manufacturer.tic.group.power": "Leistung, Strom und Spannung",
   "manufacturer.tic.group.status": "Status",
-  "manufacturer.tic.group.other": "Sonstiges"
+  "manufacturer.tic.group.other": "Sonstiges",
+  "manufacturer.casaia.modified": "{{count}} geändert",
+  "manufacturer.casaia.discard": "Änderungen verwerfen",
+  "manufacturer.casaia.ircode_hint": "Der Infrarotcode der Marke und des Modells Ihrer Klimaanlage aus der CASA.ia-Codeliste. Das Plugin sendet ihn an den Controller.",
+  "manufacturer.casaia.ircode_invalid": "1 bis 4 Ziffern"
 }

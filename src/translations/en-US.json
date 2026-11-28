@@ -2136,5 +2136,9 @@
   "manufacturer.tic.group.energy": "Energy indexes",
   "manufacturer.tic.group.power": "Power, current and voltage",
   "manufacturer.tic.group.status": "Status",
-  "manufacturer.tic.group.other": "Other"
+  "manufacturer.tic.group.other": "Other",
+  "manufacturer.casaia.modified": "{{count}} modified",
+  "manufacturer.casaia.discard": "Discard changes",
+  "manufacturer.casaia.ircode_hint": "The infrared code of your air conditioner's brand and model, from the CASA.ia code list. The plugin sends it to the controller.",
+  "manufacturer.casaia.ircode_invalid": "1 to 4 digits"
 }
