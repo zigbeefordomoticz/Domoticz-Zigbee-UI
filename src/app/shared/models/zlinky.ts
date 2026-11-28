@@ -1,13 +1,9 @@
+/** GET /zlinky, one entry per ZLinky (plugin rest_ZLinky). */
 export class Zlinky {
   Nwkid: string;
   ZDeviceName: string;
+  /** 0 historique mono, 1 standard mono, 2 historique tri, 3 standard tri, 5 / 7 producer. */
   'PROTOCOL Linky': number;
-  Parameters: any[];
-  ParametersForDisplay: ParameterForDisplay[];
-  protocole: string;
-}
-
-export class ParameterForDisplay {
-  key: string;
-  value: string | number;
+  /** One-key objects: [{ EAST: 5539.455 }, …] */
+  Parameters: Record<string, unknown>[];
 }

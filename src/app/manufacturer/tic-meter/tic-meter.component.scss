@@ -1,0 +1,39 @@
+.tic-picker {
+  max-width: 28rem;
+}
+
+.tic-search {
+  max-width: 22rem;
+}
+
+.tic-summary-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bs-secondary-color);
+}
+
+.tic-summary-value {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tic-table {
+  .tic-section th {
+    padding-top: 1rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--bs-secondary-color);
+    background: transparent;
+  }
+
+  .tic-value {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  code {
+    color: var(--bs-secondary-color);
+  }
+}

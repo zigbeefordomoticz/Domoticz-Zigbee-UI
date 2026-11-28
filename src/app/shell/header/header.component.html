@@ -71,43 +71,46 @@
           </a>
         </li>
         @if (showManufacturerCasaia || showManufacturerZlinky || showManufacturerGamma || showManufacturerChameleon) {
-          <li ngbDropdown routerLinkActive="active" class="nav-item dropdown test">
-            <a class="nav-link nav-item dropdown-toggle" id="dropdown2" ngbDropdownToggle translate="manufacturer"></a>
+          <li ngbDropdown routerLinkActive="active" class="nav-item dropdown manufacturer-menu">
+            <a class="nav-link nav-item dropdown-toggle mx-2" id="dropdown2" ngbDropdownToggle>
+              <i class="fas fa-industry"></i>
+              <span translate>manufacturer</span>
+            </a>
             <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="dropdown2">
               @if (showManufacturerCasaia) {
-                <li
-                  class="dropdown-item nav-item nav-link"
-                  (click)="toggleMenu()"
-                  routerLink="/manufacturer/casaia"
-                  routerLinkActive="active">
-                  <img style="width: 50%; height: 50%" src="assets/logo-casa.svg" />
+                <li>
+                  <a class="dropdown-item" routerLink="/manufacturer/casaia" routerLinkActive="active" (click)="toggleMenu()">
+                    <span class="manufacturer-logo"><img src="assets/logo-casa.svg" alt="" /></span>
+                    {{ 'manufacturer.casaia' | translate }}
+                  </a>
                 </li>
               }
               @if (showManufacturerZlinky) {
-                <li
-                  class="dropdown-item nav-item nav-link"
-                  (click)="toggleMenu()"
-                  routerLink="/manufacturer/zlinky"
-                  routerLinkActive="active">
-                  <img style="width: 30%; height: 30%" src="assets/logo-lixee.jpg" alt="Lixee ZLinky" />
+                <li>
+                  <a class="dropdown-item" routerLink="/manufacturer/zlinky" routerLinkActive="active" (click)="toggleMenu()">
+                    <span class="manufacturer-logo"><img src="assets/logo-lixee.jpg" alt="" /></span>
+                    {{ 'manufacturer.zlinky' | translate }}
+                  </a>
                 </li>
               }
               @if (showManufacturerGamma) {
-                <li
-                  class="dropdown-item nav-item nav-link"
-                  (click)="toggleMenu()"
-                  routerLink="/manufacturer/gamma"
-                  routerLinkActive="active">
-                  <img style="width: 30%; height: 30%" src="assets/ticmeter.webp" alt="GammaTroniques TICMeter" />
+                <li>
+                  <a class="dropdown-item" routerLink="/manufacturer/gamma" routerLinkActive="active" (click)="toggleMenu()">
+                    <span class="manufacturer-logo"><img src="assets/ticmeter.webp" alt="" /></span>
+                    {{ 'manufacturer.gamma' | translate }}
+                  </a>
                 </li>
               }
               @if (showManufacturerChameleon) {
-                <li
-                  class="dropdown-item nav-item nav-link"
-                  (click)="toggleMenu()"
-                  routerLink="/manufacturer/chameleon"
-                  routerLinkActive="active">
-                  chameleon Technology
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLink="/manufacturer/chameleon"
+                    routerLinkActive="active"
+                    (click)="toggleMenu()">
+                    <span class="manufacturer-logo"><i class="fas fa-bolt"></i></span>
+                    {{ 'manufacturer.chameleon' | translate }}
+                  </a>
                 </li>
               }
             </ul>
