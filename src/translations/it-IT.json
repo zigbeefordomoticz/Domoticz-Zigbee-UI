@@ -1490,6 +1490,7 @@
   "SSLCertificate": "Percorso del certificato SSL usato dall'interfaccia Web",
   "SSLPrivateKey": "Percorso della chiave privata SSL usata dall'interfaccia Web",
   "pairingCommandsDelay": "Ritardo in sec tra i comandi inviati durante l'associazione",
+  "PairingFastPollTimeout": "Durata del Fast Poll richiesta a un dispositivo dormiente durante l'associazione (0 = disattivato)",
   "bindingDelay": "Ritardo in sec dopo ogni comando di binding",
   "ReadAttributeChunkWhenPairing": "Numero max di attributi per Read Attributes durante l'associazione",
   "TuyaMagicRead": "Invia il comando Tuya magic read durante l'associazione",

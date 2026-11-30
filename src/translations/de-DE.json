@@ -1490,6 +1490,7 @@
   "SSLCertificate": "Pfad zum SSL-Zertifikat der Weboberfläche",
   "SSLPrivateKey": "Pfad zum privaten SSL-Schlüssel der Weboberfläche",
   "pairingCommandsDelay": "Verzögerung in Sek. zwischen den Befehlen während des Anlernens",
+  "PairingFastPollTimeout": "Fast-Poll-Dauer für schlafende Geräte beim Anlernen (0 = aus)",
   "bindingDelay": "Verzögerung in Sek. nach jedem Binding-Befehl",
   "ReadAttributeChunkWhenPairing": "Max. Anzahl Attribute pro Read Attributes beim Anlernen",
   "TuyaMagicRead": "Tuya-Magic-Read-Befehl beim Anlernen senden",

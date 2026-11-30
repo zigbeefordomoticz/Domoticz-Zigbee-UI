@@ -1490,6 +1490,7 @@
   "SSLCertificate": "Path to the SSL certificate used by the Web UI",
   "SSLPrivateKey": "Path to the SSL private key used by the Web UI",
   "pairingCommandsDelay": "Delay in sec between commands sent during pairing",
+  "PairingFastPollTimeout": "Fast Poll time asked of a sleepy device while pairing (0 = off)",
   "bindingDelay": "Delay in sec after each binding command",
   "ReadAttributeChunkWhenPairing": "Max number of attributes per Read Attributes while pairing",
   "TuyaMagicRead": "Send the Tuya magic read command when pairing",

@@ -1680,6 +1680,7 @@
   "SSLCertificate": "Chemin du certificat SSL utilisé par l'interface Web",
   "SSLPrivateKey": "Chemin de la clé privée SSL utilisée par l'interface Web",
   "pairingCommandsDelay": "Délai en sec entre les commandes envoyées pendant l'appairage",
+  "PairingFastPollTimeout": "Durée de Fast Poll demandée à un équipement endormi pendant l'appairage (0 = désactivé)",
   "bindingDelay": "Délai en sec après chaque commande de binding",
   "ReadAttributeChunkWhenPairing": "Nombre max d'attributs par Read Attributes lors de l'appairage",
   "TuyaMagicRead": "Envoyer la commande Tuya magic read lors de l'appairage",

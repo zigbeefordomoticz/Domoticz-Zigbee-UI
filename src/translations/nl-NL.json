@@ -1490,6 +1490,7 @@
   "SSLCertificate": "Pad naar het SSL-certificaat van de webinterface",
   "SSLPrivateKey": "Pad naar de SSL-privésleutel van de webinterface",
   "pairingCommandsDelay": "Vertraging in sec tussen opdrachten tijdens het koppelen",
+  "PairingFastPollTimeout": "Fast Poll-duur gevraagd aan een slapend apparaat tijdens het koppelen (0 = uit)",
   "bindingDelay": "Vertraging in sec na elke binding-opdracht",
   "ReadAttributeChunkWhenPairing": "Max. aantal attributen per Read Attributes tijdens het koppelen",
   "TuyaMagicRead": "Tuya magic read-opdracht verzenden tijdens het koppelen",
