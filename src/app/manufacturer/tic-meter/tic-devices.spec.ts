@@ -61,10 +61,61 @@ describe('gammaToTicDevice', () => {
 });
 
 describe('zlinkyToTicDevice', () => {
-  it('names the Linky mode with its translation key', () => {
-    const zlinky: Zlinky = { Nwkid: '5e6f', ZDeviceName: 'ZLinky', 'PROTOCOL Linky': 1, Parameters: [] };
-    expect(zlinkyToTicDevice(zlinky).summary).toEqual([
-      { label: 'manufacturer.tic.tic_mode', value: 'manufacturer.zlinky.PROTOCOL_LINKY_1', translateValue: true }
+  const summary = (zlinky: Zlinky) => zlinkyToTicDevice(zlinky).summary.map(item => [item.label, item.value]);
+
+  it('reads the summary from the standard TIC labels', () => {
+    // Shape of the stable9 /zlinky answer, standard mono (rest_ZLinky flattens STGE)
+    const zlinky: Zlinky = {
+      Nwkid: '5e6f',
+      ZDeviceName: 'ZLinky',
+      'PROTOCOL Linky': 1,
+      Parameters: [
+        { DateCode: '20230101' },
+        { SWBuildID: '0013' },
+        { ADSC: '021861348497' },
+        { NGTF: 'TEMPO' },
+        { LTARF: 'HC BLEU' },
+        { EAST: 5539.455 },
+        { PREF: 9 },
+        { PRM: '09876543210987' },
+        { 'STGE: couleur_jour': 'Bleu' },
+        { 'STGE: couleur_demain': 'Blanc' }
+      ]
+    };
+    expect(summary(zlinky)).toEqual([
+      ['manufacturer.tic.meter_address', '021861348497'],
+      ['manufacturer.tic.prm', '09876543210987'],
+      ['manufacturer.tic.contract_type', 'TEMPO'],
+      ['manufacturer.tic.current_period', 'HC BLEU'],
+      ['manufacturer.tic.tomorrow_period', 'Blanc'],
+      ['manufacturer.tic.subscribed_power', 9],
+      ['manufacturer.tic.tic_mode', 'manufacturer.zlinky.PROTOCOL_LINKY_1']
     ]);
+    expect(zlinkyToTicDevice(zlinky).summary.at(-1)?.translateValue).toBe(true);
+    expect(zlinkyToTicDevice(zlinky).parameters).toHaveLength(10);
+  });
+
+  it('falls back to the historique labels, with the subscribed current in A', () => {
+    const zlinky: Zlinky = {
+      Nwkid: '7a8b',
+      ZDeviceName: 'ZLinky histo',
+      'PROTOCOL Linky': 0,
+      Parameters: [{ ADC0: '031762345678' }, { OPTARIF: 'BBR(' }, { ISOUSC: 45 }, { PTEC: 'HPJB' }, { DEMAIN: 'BLAN' }]
+    };
+    expect(summary(zlinky)).toEqual([
+      ['manufacturer.tic.meter_address', '031762345678'],
+      ['manufacturer.tic.prm', undefined],
+      ['manufacturer.tic.contract_type', 'BBR('],
+      ['manufacturer.tic.current_period', 'HPJB'],
+      ['manufacturer.tic.tomorrow_period', 'BLAN'],
+      ['manufacturer.tic.subscribed_current', 45],
+      ['manufacturer.tic.tic_mode', 'manufacturer.zlinky.PROTOCOL_LINKY_0']
+    ]);
+  });
+
+  it('keeps every tile when the plugin sends nothing yet', () => {
+    const zlinky: Zlinky = { Nwkid: '5e6f', ZDeviceName: 'ZLinky', 'PROTOCOL Linky': 1, Parameters: [] };
+    expect(summary(zlinky).map(([label]) => label)).toContain('manufacturer.tic.subscribed_power');
+    expect(summary(zlinky).filter(([, value]) => value === undefined)).toHaveLength(6);
   });
 });
