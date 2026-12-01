@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { FileSaverService } from 'ngx-filesaver';
 import { ToastrService } from 'ngx-toastr';
 import { redact } from '../support-bundle';
+import { pairingOpenAt } from './pairing-open';
 
 interface ErrorEntry {
   time: number;
@@ -15,7 +16,7 @@ interface ErrorEntry {
   nwkid: string;
   message: string;
   health: string;
-  permitToJoin: any;
+  pairingOpen: boolean;
   code: string | null;
   context: any;
   device: { name: string; model: string; manufacturer: string } | null;
@@ -136,7 +137,7 @@ export class ErrorComponent implements OnInit {
         ? `- Device: ${error.nwkid}${error.device ? ` · ${error.device.model} · ${error.device.manufacturer}` : ''}`
         : null,
       `- Plugin: ${session?.plugin || '?'} · coordinator firmware ${session?.firmware || '?'}`,
-      `- Plugin health: ${error.health} · pairing open: ${error.permitToJoin ? 'yes' : 'no'}`,
+      `- Plugin health: ${error.health} · pairing open: ${error.pairingOpen ? 'yes' : 'no'}`,
       error.context ? ['', '```json', JSON.stringify(redact(error.context), null, 2), '```'].join('\n') : null
     ].filter(line => line !== null);
     // CDK, not navigator.clipboard: browsers offer the latter over HTTPS or localhost only
@@ -191,14 +192,15 @@ export class ErrorComponent implements OnInit {
     const context = entry.context ?? null;
     const code = context && typeof context === 'object' ? (context['Error code'] ?? null) : null;
     const info = entry.DeviceInfos;
+    const time = entry.Time ?? 0;
     return {
-      time: entry.Time ?? 0,
+      time,
       module: entry.Module ?? '',
       thread: entry.Thread ?? '',
       nwkid: entry.nwkid ?? '',
       message: String(entry.message ?? ''),
       health: entry.PluginHealth ?? '',
-      permitToJoin: entry.PermitToJoin,
+      pairingOpen: pairingOpenAt(entry.PermitToJoin, time),
       code,
       context,
       device: info
