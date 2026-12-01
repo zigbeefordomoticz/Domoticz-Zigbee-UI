@@ -1,7 +1,7 @@
 import { Chameleon } from '@app/shared/models/chameleon';
 import { Gamma } from '@app/shared/models/gamma';
 import { Zlinky } from '@app/shared/models/zlinky';
-import { TicDevice, toTicParameters } from './tic-meter';
+import { TicDevice, TicParameter, toTicParameters } from './tic-meter';
 
 // Each REST answer turned into the TicDevice the shared view displays. The summary labels are
 // translation keys; a value the plugin does not send shows as a dash.
@@ -40,17 +40,46 @@ export function gammaToTicDevice(gamma: Gamma): TicDevice {
   };
 }
 
+/** Value of the first TIC label the plugin sent, or undefined (shown as a dash). */
+function firstTicValue(parameters: TicParameter[], ...keys: string[]): unknown {
+  for (const key of keys) {
+    const parameter = parameters.find(item => item.key === key);
+    if (parameter) {
+      return parameter.value;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * GET /zlinky sends no summary fields, only the TIC labels of the meter's mode: the summary is read
+ * from them, standard label first, then the historique one.
+ */
 export function zlinkyToTicDevice(zlinky: Zlinky): TicDevice {
+  const parameters = toTicParameters(zlinky.Parameters);
+  const value = (...keys: string[]) => firstTicValue(parameters, ...keys);
+  // PREF is in kVA (standard); a historique meter only has ISOUSC, in A.
+  const isousc = value('ISOUSC');
+  const subscribed =
+    value('PREF') === undefined && isousc !== undefined
+      ? { label: 'manufacturer.tic.subscribed_current', value: isousc }
+      : { label: 'manufacturer.tic.subscribed_power', value: value('PREF') };
   return {
     nwkid: zlinky.Nwkid,
     name: zlinky.ZDeviceName,
     summary: [
+      { label: 'manufacturer.tic.meter_address', value: value('ADSC', 'ADC0') },
+      { label: 'manufacturer.tic.prm', value: value('PRM') },
+      { label: 'manufacturer.tic.contract_type', value: value('NGTF', 'OPTARIF') },
+      { label: 'manufacturer.tic.current_period', value: value('LTARF', 'PTEC') },
+      { label: 'manufacturer.tic.tomorrow_period', value: value('STGE: couleur_demain', 'DEMAIN') },
+      subscribed,
       {
         label: 'manufacturer.tic.tic_mode',
         value: 'manufacturer.zlinky.PROTOCOL_LINKY_' + zlinky['PROTOCOL Linky'],
         translateValue: true
       }
     ],
-    parameters: toTicParameters(zlinky.Parameters)
+    parameters
   };
 }
