@@ -17,6 +17,7 @@ const HIDE_EMPTY_KEY = 'z4d.tic.hideEmpty';
 /**
  * TIC values of one meter: device picker, summary, and the values grouped by section with a search
  * and a "hide empty / zero" switch. The page fetches the devices and refreshes them on (refresh).
+ * The switch is on until the user turns it off; that choice is kept in localStorage.
  */
 @Component({
   selector: 'app-tic-meter',
@@ -34,7 +35,7 @@ export class TicMeterComponent implements OnInit, OnChanges, OnDestroy {
 
   selected: TicDevice | null = null;
   search = '';
-  hideEmpty = localStorage.getItem(HIDE_EMPTY_KEY) === '1';
+  hideEmpty = localStorage.getItem(HIDE_EMPTY_KEY) !== '0';
   sections: { group: TicGroup; rows: TicRow[] }[] = [];
   shown = 0;
   total = 0;
