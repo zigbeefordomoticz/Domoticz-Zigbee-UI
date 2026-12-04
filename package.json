@@ -95,7 +95,8 @@
       "http-proxy-middleware@3.0.7": "3.0.11"
     },
     "sockjs": {
-      "uuid": "^11.1.1"
+      "uuid": "^11.1.1",
+      "websocket-driver": "^0.8.3"
     }
   }
 }
