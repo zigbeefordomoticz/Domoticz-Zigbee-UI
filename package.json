@@ -91,6 +91,9 @@
     }
   },
   "overrides": {
+    "@angular-devkit/build-angular": {
+      "http-proxy-middleware@3.0.7": "3.0.11"
+    },
     "sockjs": {
       "uuid": "^11.1.1"
     }
