@@ -1,4 +1,13 @@
-import { AfterViewInit, Component, ElementRef, Input, OnChanges, OnInit, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  Input,
+  OnChanges,
+  OnInit,
+  ViewChild,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import { Plugin } from '@app/shared/models/plugin';
@@ -16,6 +25,7 @@ import { pairingLeft, PairingStateService, PERMIT_TO_JOIN_PERMANENT } from '../p
   selector: 'app-admin-tabs',
   templateUrl: './admin-tabs.component.html',
   styleUrls: ['../../shared/page-tabs.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AdminTabsComponent extends UnsubscribeOnDestroyAdapter implements OnInit, OnChanges, AfterViewInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 
@@ -13,6 +13,7 @@ const VIEWS = ['mesh', 'topology', 'interference'];
 @Component({
   selector: 'app-network',
   templateUrl: './network.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class NetworkComponent extends UnsubscribeOnDestroyAdapter implements OnInit {

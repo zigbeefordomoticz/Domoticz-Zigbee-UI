@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@app/core/toast.service';
@@ -8,6 +8,7 @@ import { CasaiaRow, casaiaUpdate, isModified, isValidIRCode, toCasaiaRows } from
   selector: 'app-manufacturer-casaia',
   templateUrl: './casaia.component.html',
   styleUrls: ['./casaia.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class CasaiaComponent implements OnInit {

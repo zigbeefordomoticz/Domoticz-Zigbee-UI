@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import { FirmwareAvailable, firmwareAvailableRows, isDownloadUrl } from '@app/shared/models/firmware';
@@ -36,6 +36,7 @@ function hexType(value: number | string): string {
   selector: 'app-firmware-updates',
   templateUrl: './firmware-updates.component.html',
   styleUrls: ['./firmware-updates.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class FirmwareUpdatesComponent extends UnsubscribeOnDestroyAdapter implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, Inject, Input, LOCALE_ID, OnInit } from '@angular/core';
+import { Component, Inject, Input, LOCALE_ID, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { DeviceByName } from '@app/shared/models/device-by-name';
 import { ZgpModel } from '@app/shared/models/zgp-pairing';
@@ -48,6 +48,7 @@ export type GreenPowerDetailsAction = 'remove' | 'type';
   selector: 'app-green-power-details',
   templateUrl: './green-power-details.component.html',
   styleUrls: ['./device-details.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class GreenPowerDetailsComponent implements OnInit {

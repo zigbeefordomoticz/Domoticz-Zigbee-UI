@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import { FirmwareUpdate } from '@app/shared/models/firmware';
@@ -48,6 +48,7 @@ export interface FirmwareDevice extends DevicesByManufacturer {
   selector: 'app-firmware',
   templateUrl: './firmware.component.html',
   styleUrls: ['./firmware.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class FirmwareComponent extends UnsubscribeOnDestroyAdapter implements OnInit {

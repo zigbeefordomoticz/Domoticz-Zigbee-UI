@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { HeaderService } from '@app/services/header-service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
@@ -37,6 +37,7 @@ interface RouterRow {
   selector: 'app-admin-groups',
   templateUrl: './admin-groups.component.html',
   styleUrls: ['./admin-groups.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AdminGroupsComponent extends UnsubscribeOnDestroyAdapter implements OnInit {

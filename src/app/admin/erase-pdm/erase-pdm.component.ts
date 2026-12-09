@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -8,6 +8,7 @@ import { ToastService } from '@app/core/toast.service';
   selector: 'app-erase-pdm',
   templateUrl: './erase-pdm.component.html',
   styleUrls: ['./erase-pdm.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ErasePdmComponent {

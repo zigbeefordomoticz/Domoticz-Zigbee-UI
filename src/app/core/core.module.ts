@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { NgModule, Optional, SkipSelf } from '@angular/core';
 import { RouteReuseStrategy, RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -26,7 +26,7 @@ import { RouteReusableStrategy } from './route-reusable-strategy';
     // every request loses its /rest-z4d/1 prefix, hits the SPA fallback and
     // fails with "Http failure during parsing" on a 200 that is really
     // index.html. This is not hypothetical -- it shipped that way.
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     {
       provide: HttpClient,
       useClass: HttpService

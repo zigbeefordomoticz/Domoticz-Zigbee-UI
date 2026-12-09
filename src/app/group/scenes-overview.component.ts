@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import { GroupEndpoint } from '@app/shared/models/group';
@@ -30,6 +30,7 @@ interface SceneEntry {
   selector: 'app-scenes-overview',
   templateUrl: './scenes-overview.component.html',
   styleUrls: ['./scenes-overview.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ScenesOverviewComponent extends UnsubscribeOnDestroyAdapter implements OnChanges {

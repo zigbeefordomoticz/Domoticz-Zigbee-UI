@@ -7,7 +7,8 @@ import {
   NgZone,
   OnChanges,
   SimpleChanges,
-  ViewChild
+  ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
@@ -90,6 +91,7 @@ type NodeState = 'unreachable' | 'timeout' | 'not_scanned' | 'stale' | 'ok';
   selector: 'app-mesh-graph',
   templateUrl: './mesh-graph.component.html',
   styleUrls: ['./mesh-graph.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements OnChanges, AfterViewInit {

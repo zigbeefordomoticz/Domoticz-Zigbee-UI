@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import { NwkStat } from '@app/shared/models/nwk';
@@ -49,6 +49,7 @@ const POLL_COUNT = 36;
   selector: 'app-network-interference',
   templateUrl: './network-interference.component.html',
   styleUrls: ['./network-interference.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class NetworkInterferenceComponent extends UnsubscribeOnDestroyAdapter implements OnInit {

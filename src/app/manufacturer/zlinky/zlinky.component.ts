@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { TicDevice } from '../tic-meter/tic-meter';
 import { zlinkyToTicDevice } from '../tic-meter/tic-devices';
@@ -7,6 +7,7 @@ import { zlinkyToTicDevice } from '../tic-meter/tic-devices';
   selector: 'app-manufacturer-zlinky',
   templateUrl: './zlinky.component.html',
   styleUrls: ['./zlinky.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ZlinkyComponent implements OnInit {

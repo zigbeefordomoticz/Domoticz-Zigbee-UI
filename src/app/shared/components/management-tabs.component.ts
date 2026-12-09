@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 /**
  * Tabs of the Management pages, under their key figures as on Admin and Network: Devices (/device) and Groups (/group).
@@ -10,6 +10,7 @@ import { Component, Input } from '@angular/core';
   templateUrl: './management-tabs.component.html',
   styleUrls: ['../page-tabs.scss'],
   styles: ['.page-tabs { margin-top: 1rem; }'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ManagementTabsComponent {

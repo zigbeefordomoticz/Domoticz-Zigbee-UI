@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DeviceByName } from '@app/shared/models/device-by-name';
 import { NgbActiveOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -23,6 +23,7 @@ interface Field {
   selector: 'app-device-param-editor',
   templateUrl: './device-param-editor.component.html',
   styleUrls: ['./device-param-editor.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DeviceParamEditorComponent implements OnInit {

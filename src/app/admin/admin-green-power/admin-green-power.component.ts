@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import { ZgpModel, ZgpPairing, ZgpPairingEvent } from '@app/shared/models/zgp-pairing';
@@ -45,6 +45,7 @@ interface JoinedGpd {
   selector: 'app-admin-green-power',
   templateUrl: './admin-green-power.component.html',
   styleUrls: ['../admin-provisioning/admin-provisioning.component.scss', './admin-green-power.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AdminGreenPowerComponent extends UnsubscribeOnDestroyAdapter implements OnInit {

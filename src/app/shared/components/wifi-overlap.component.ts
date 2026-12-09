@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { WIFI_CHANNELS, WifiChannelsService } from '../utils/wifi-channels.service';
 
 /**
@@ -11,6 +11,7 @@ import { WIFI_CHANNELS, WifiChannelsService } from '../utils/wifi-channels.servi
   selector: 'app-wifi-overlap',
   templateUrl: './wifi-overlap.component.html',
   styleUrls: ['./wifi-overlap.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class WifiOverlapComponent {

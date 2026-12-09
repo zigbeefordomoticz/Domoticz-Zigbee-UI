@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { BindingTable, BindingTableEntry } from '@app/shared/models/binding';
 import { Configure, Info, ReportingRead, ReportingRecord } from '@app/shared/models/configure-reporting';
@@ -78,6 +78,7 @@ interface ClusterRow {
   selector: 'app-binding',
   templateUrl: './binding.component.html',
   styleUrls: ['./binding.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class BindingComponent implements OnInit {

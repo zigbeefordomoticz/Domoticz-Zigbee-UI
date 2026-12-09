@@ -1,4 +1,14 @@
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnDestroy,
+  OnInit,
+  Output,
+  SimpleChanges,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import { GroupEndpoint } from '@app/shared/models/group';
@@ -45,6 +55,7 @@ interface ReadResult {
   selector: 'app-group-scenes',
   templateUrl: './group-scenes.component.html',
   styleUrls: ['./group-scenes.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class GroupScenesComponent extends UnsubscribeOnDestroyAdapter implements OnInit, OnChanges, OnDestroy {
