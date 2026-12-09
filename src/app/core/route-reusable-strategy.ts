@@ -24,6 +24,10 @@ export class RouteReusableStrategy extends RouteReuseStrategy {
   }
 
   public shouldReuseRoute(future: ActivatedRouteSnapshot, curr: ActivatedRouteSnapshot): boolean {
-    return future.routeConfig === curr.routeConfig || future.data.reuse;
+    // The route's own definition, not `future.data`: the snapshot's data also
+    // holds what it inherits from its parents (all of it with Angular 22's
+    // default paramsInheritanceStrategy 'always'), and a child inheriting the
+    // Shell's `reuse: true` would keep the current page on every navigation.
+    return future.routeConfig === curr.routeConfig || !!future.routeConfig?.data?.['reuse'];
   }
 }
