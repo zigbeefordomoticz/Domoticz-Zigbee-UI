@@ -12,7 +12,7 @@ import { DeviceDetailsComponent } from '@app/device/device-details/device-detail
 import { environment } from '@env/environment';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { Chart } from 'angular-highcharts';
+import { Chart } from '@app/shared/chart';
 import { forkJoin, of, timer } from 'rxjs';
 import { catchError, filter, map, retry, share, switchMap, takeUntil } from 'rxjs/operators';
 import { PluginStats, Trend } from '../shared/models/plugin-stats';

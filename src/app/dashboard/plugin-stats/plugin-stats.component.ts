@@ -3,7 +3,7 @@ import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import { PluginStats } from '@app/shared/models/plugin-stats';
 import { TranslateService } from '@ngx-translate/core';
-import { Chart } from 'angular-highcharts';
+import { Chart } from '@app/shared/chart';
 
 @Component({
   selector: 'app-plugin-stats',

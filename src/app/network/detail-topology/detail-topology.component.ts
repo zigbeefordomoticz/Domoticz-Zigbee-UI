@@ -5,7 +5,7 @@ import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-ada
 import { DeviceByName } from '@app/shared/models/device-by-name';
 import { Relation } from '@app/shared/models/relation';
 import { TranslateService } from '@ngx-translate/core';
-import { Chart } from 'angular-highcharts';
+import { Chart } from '@app/shared/chart';
 import * as Highcharts from 'highcharts';
 
 @Component({

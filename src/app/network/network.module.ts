@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { SharedModule } from '@app/shared';
-import { ChartModule, HIGHCHARTS_MODULES } from 'angular-highcharts';
+import { ChartModule, registerHighchartsModules } from '@app/shared/chart';
 import * as more from 'highcharts/highcharts-more.src';
 import * as wheel from 'highcharts/modules/dependency-wheel.src';
 import * as exporting from 'highcharts/modules/exporting.src';
@@ -29,9 +29,10 @@ import { TopologyComponent } from './topology/topology.component';
     MeshGraphComponent,
     ReqTopologyComponent,
     NetworkInterferenceComponent
-  ],
-  providers: [
-    { provide: HIGHCHARTS_MODULES, useFactory: () => [more, exporting, offlineExporting, sankey, wheel, network] }
   ]
 })
-export class NetworkModule {}
+export class NetworkModule {
+  constructor() {
+    registerHighchartsModules(more, exporting, offlineExporting, sankey, wheel, network);
+  }
+}
