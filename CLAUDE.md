@@ -69,6 +69,15 @@ src/
   example log downloads) opt out with `httpClient.disableApiPrefix()`.
 - **Compiled-in translations.** See the translations section; this is not the
   usual ngx-translate HTTP loader setup.
+- **Light / dark theme.** `core/theme.service.ts` sets Bootstrap 5.3's
+  `data-bs-theme` on `<html>` (System, Light or Dark from the header menu,
+  kept in localStorage `z4d.theme`; an inline script in `index.html` applies
+  it before the first paint). Use Bootstrap's `--bs-*` variables or
+  `bg-body-*` / `text-body-*` classes, not fixed colours such as `bg-light`
+  or `#fff`. PrimeNG's dark tokens key on the same attribute; charts read the
+  variables when drawn (`shared/chart/chart-theme.ts`) and redraw on a switch;
+  dark overrides for `btn-light` and ng-select are at the end of
+  `theme/theme.scss`.
 
 ### Feature areas
 

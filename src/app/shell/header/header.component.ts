@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { I18nService, Language } from '@app/core';
+import { I18nService, Language, THEME_PREFERENCES, ThemePreference, ThemeService } from '@app/core';
 import { HeaderService } from '@app/services/header-service';
 import { Plugin } from '@app/shared/models/plugin';
 import { Settings } from '@app/shared/models/setting';
@@ -33,6 +33,7 @@ export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnIn
   settingsToSave: Array<Setting> = [];
   plugin: Plugin;
   poll = false;
+  readonly themePreferences = THEME_PREFERENCES;
 
   constructor(
     private headerService: HeaderService,
@@ -40,9 +41,14 @@ export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnIn
     private i18nService: I18nService,
     private apiService: ApiService,
     private translate: TranslateService,
-    private router: Router
+    private router: Router,
+    readonly themeService: ThemeService
   ) {
     super();
+  }
+
+  themeIcon(preference: ThemePreference): string {
+    return { system: 'fa-circle-half-stroke', light: 'fa-sun', dark: 'fa-moon' }[preference];
   }
 
   /** Management opens Devices; it stays marked on both of its tabs, Devices and Groups & Scenes. */

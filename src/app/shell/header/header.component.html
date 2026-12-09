@@ -1,4 +1,4 @@
-<nav class="p-2 navbar navbar-expand-xl navbar-light bg-light navbar-fixed-top'">
+<nav class="p-2 navbar navbar-expand-xl bg-body-tertiary navbar-fixed-top'">
   <div class="container-fluid">
     <a class="navbar-brand" href="https://github.com/zigbeefordomoticz/Domoticz-Zigbee">
       <img class="img-responsive logo" src="assets/z4d_logo.png" alt="Logo" />
@@ -79,7 +79,11 @@
             <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="dropdown2">
               @if (showManufacturerCasaia) {
                 <li>
-                  <a class="dropdown-item" routerLink="/manufacturer/casaia" routerLinkActive="active" (click)="toggleMenu()">
+                  <a
+                    class="dropdown-item"
+                    routerLink="/manufacturer/casaia"
+                    routerLinkActive="active"
+                    (click)="toggleMenu()">
                     <span class="manufacturer-logo"><img src="assets/logo-casa.svg" alt="" /></span>
                     {{ 'manufacturer.casaia' | translate }}
                   </a>
@@ -87,7 +91,11 @@
               }
               @if (showManufacturerZlinky) {
                 <li>
-                  <a class="dropdown-item" routerLink="/manufacturer/zlinky" routerLinkActive="active" (click)="toggleMenu()">
+                  <a
+                    class="dropdown-item"
+                    routerLink="/manufacturer/zlinky"
+                    routerLinkActive="active"
+                    (click)="toggleMenu()">
                     <span class="manufacturer-logo"><img src="assets/logo-lixee.jpg" alt="" /></span>
                     {{ 'manufacturer.zlinky' | translate }}
                   </a>
@@ -95,7 +103,11 @@
               }
               @if (showManufacturerGamma) {
                 <li>
-                  <a class="dropdown-item" routerLink="/manufacturer/gamma" routerLinkActive="active" (click)="toggleMenu()">
+                  <a
+                    class="dropdown-item"
+                    routerLink="/manufacturer/gamma"
+                    routerLinkActive="active"
+                    (click)="toggleMenu()">
                     <span class="manufacturer-logo"><img src="assets/ticmeter.webp" alt="" /></span>
                     {{ 'manufacturer.gamma' | translate }}
                   </a>
@@ -167,6 +179,30 @@
               <label class="mb-0" for="switch-sm" translate="admin.permittojoin.label"></label>
             </div>
           </div>
+          <div class="nav-item border-start" ngbDropdown placement="bottom-end">
+            <button
+              type="button"
+              id="theme-dropdown"
+              class="nav-link px-3"
+              ngbDropdownToggle
+              [title]="'header.theme.label' | translate"
+              [attr.aria-label]="'header.theme.label' | translate">
+              <i class="fa" [ngClass]="themeIcon(themeService.preference())"></i>
+            </button>
+            <div ngbDropdownMenu [attr.aria-labelledby]="'theme-dropdown'">
+              @for (preference of themePreferences; track preference) {
+                <button
+                  type="button"
+                  class="dropdown-item d-flex align-items-center gap-2"
+                  [class.active]="themeService.preference() === preference"
+                  [attr.aria-pressed]="themeService.preference() === preference"
+                  (click)="themeService.setPreference(preference)">
+                  <i class="fa fa-fw" [ngClass]="themeIcon(preference)"></i>
+                  {{ 'header.theme.' + preference | translate }}
+                </button>
+              }
+            </div>
+          </div>
           <div class="nav-item border-start" ngbDropdown placement="bottom">
             <div>
               <a id="language-dropdown" class="nav-link ps-3" ngbDropdownToggle
@@ -185,6 +221,30 @@
       </div>
       <div class="d-xl-none">
         <div class="navbar-nav">
+          <div class="nav-item border-top mt-3" ngbDropdown placement="bottom-start">
+            <button
+              type="button"
+              id="theme-dropdown-mobile"
+              class="nav-link"
+              ngbDropdownToggle
+              [title]="'header.theme.label' | translate"
+              [attr.aria-label]="'header.theme.label' | translate">
+              <i class="fa" [ngClass]="themeIcon(themeService.preference())"></i>
+            </button>
+            <div ngbDropdownMenu [attr.aria-labelledby]="'theme-dropdown-mobile'">
+              @for (preference of themePreferences; track preference) {
+                <button
+                  type="button"
+                  class="dropdown-item d-flex align-items-center gap-2"
+                  [class.active]="themeService.preference() === preference"
+                  [attr.aria-pressed]="themeService.preference() === preference"
+                  (click)="themeService.setPreference(preference)">
+                  <i class="fa fa-fw" [ngClass]="themeIcon(preference)"></i>
+                  {{ 'header.theme.' + preference | translate }}
+                </button>
+              }
+            </div>
+          </div>
           <div class="mb-3 nav-item border-top mt-3" ngbDropdown placement="bottom">
             <a id="language-dropdown mt-3" class="nav-link" ngbDropdownToggle
               ><img class="img-responsive" style="width: 1.25rem" src="assets/{{ currentFlag }}" />

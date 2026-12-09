@@ -37,12 +37,14 @@ export class Chart {
     });
   }
 
-  /** Destroys the drawn chart, keeping its options so `init` can draw it again. */
+  /**
+   * Destroys the drawn chart. `init` draws it again from the options it was
+   * built with, so a redraw picks up the current theme defaults.
+   */
   destroy(): void {
     if (!this.ref) {
       return;
     }
-    this.options = this.ref.options;
     this.ref.destroy();
     this.ref = undefined;
     this.resetRef();

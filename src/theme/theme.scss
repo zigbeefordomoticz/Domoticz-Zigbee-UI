@@ -15,7 +15,8 @@ $switch-height: calc(#{$input-height} * 0.8) !default;
 $switch-height-sm: calc(#{$input-height-sm} * 0.8) !default;
 $switch-height-lg: calc(#{$input-height-lg} * 0.8) !default;
 $switch-border-radius: $switch-height !default;
-$switch-bg: $custom-control-indicator-bg !default;
+// A custom property, so the dark theme below can change the track
+$switch-bg: var(--z4d-switch-bg, #{$custom-control-indicator-bg}) !default;
 $switch-checked-bg: map.get($theme-colors, "primary") !default;
 $switch-disabled-bg: $custom-control-indicator-disabled-bg !default;
 $switch-disabled-color: $custom-control-description-disabled-color !default;
@@ -304,5 +305,105 @@ a {
 @each $tone in success, warning, danger, info, secondary {
   .dot-#{$tone} {
     background-color: var(--bs-#{$tone});
+  }
+}
+
+/*
+ * Dark theme (core/theme.service.ts sets data-bs-theme on <html>).
+ * Bootstrap's own components follow it; these are the pieces that do not.
+ * :where() adds no specificity: each rule has the weight of the one it
+ * replaces and wins by coming later, so states such as .switch :checked,
+ * more specific, still win over it.
+ */
+:where([data-bs-theme="dark"]) {
+  // .btn-light is a fixed light colour in both modes, and it is the neutral button of most screens.
+  .btn-light {
+    --bs-btn-color: var(--bs-body-color);
+    --bs-btn-bg: var(--bs-tertiary-bg);
+    --bs-btn-border-color: var(--bs-border-color);
+    --bs-btn-hover-color: var(--bs-emphasis-color);
+    --bs-btn-hover-bg: var(--bs-secondary-bg);
+    --bs-btn-hover-border-color: var(--bs-border-color);
+    --bs-btn-active-color: var(--bs-emphasis-color);
+    --bs-btn-active-bg: var(--bs-secondary-bg);
+    --bs-btn-active-border-color: var(--bs-primary);
+    --bs-btn-disabled-color: var(--bs-secondary-color);
+    --bs-btn-disabled-bg: var(--bs-tertiary-bg);
+    --bs-btn-disabled-border-color: var(--bs-border-color);
+  }
+
+  // Track of the .switch above
+  --z4d-switch-bg: var(--bs-secondary-bg);
+
+  // ng-select's default theme is light only; same selectors, Bootstrap colours.
+  .ng-select .ng-select-container,
+  .ng-select.ng-select-opened > .ng-select-container {
+    color: var(--bs-body-color);
+    background: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
+  }
+
+  .ng-select.ng-select-disabled > .ng-select-container {
+    background-color: var(--bs-secondary-bg);
+  }
+
+  .ng-select .ng-select-container .ng-value-container .ng-placeholder,
+  .ng-select .ng-clear-wrapper {
+    color: var(--bs-secondary-color);
+  }
+
+  .ng-select .ng-arrow-wrapper .ng-arrow {
+    border-top-color: var(--bs-secondary-color);
+  }
+
+  .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
+    color: var(--bs-body-color);
+    background-color: var(--bs-secondary-bg);
+  }
+
+  /* stylelint-disable-next-line selector-max-compound-selectors -- ng-select's own selector */
+  .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-input > input {
+    color: var(--bs-body-color);
+  }
+
+  // Not the `ng-select .ng-dropdown-panel` width rule above: different properties.
+  /* stylelint-disable-next-line no-descending-specificity */
+  .ng-dropdown-panel {
+    background-color: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
+
+    .ng-dropdown-header,
+    .ng-dropdown-footer {
+      border-color: var(--bs-border-color);
+    }
+
+    .ng-dropdown-panel-items {
+      .ng-optgroup {
+        color: var(--bs-secondary-color);
+      }
+
+      .ng-option {
+        color: var(--bs-body-color);
+        background-color: var(--bs-body-bg);
+      }
+
+      .ng-option.ng-option-marked,
+      .ng-optgroup.ng-option-marked {
+        color: var(--bs-emphasis-color);
+        background-color: var(--bs-tertiary-bg);
+      }
+
+      .ng-option.ng-option-selected,
+      .ng-option.ng-option-selected.ng-option-marked,
+      .ng-optgroup.ng-option-selected,
+      .ng-optgroup.ng-option-selected.ng-option-marked {
+        color: var(--bs-emphasis-color);
+        background-color: var(--bs-primary-bg-subtle);
+      }
+
+      .ng-option.ng-option-disabled {
+        color: var(--bs-secondary-color);
+      }
+    }
   }
 }

@@ -2145,5 +2145,9 @@
   "manufacturer.casaia.modified": "{{count}} geändert",
   "manufacturer.casaia.discard": "Änderungen verwerfen",
   "manufacturer.casaia.ircode_hint": "Der Infrarotcode der Marke und des Modells Ihrer Klimaanlage aus der CASA.ia-Codeliste. Das Plugin sendet ihn an den Controller.",
-  "manufacturer.casaia.ircode_invalid": "1 bis 4 Ziffern"
+  "manufacturer.casaia.ircode_invalid": "1 bis 4 Ziffern",
+  "header.theme.label": "Design",
+  "header.theme.system": "System",
+  "header.theme.light": "Hell",
+  "header.theme.dark": "Dunkel"
 }
