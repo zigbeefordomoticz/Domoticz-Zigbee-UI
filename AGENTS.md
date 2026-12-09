@@ -177,9 +177,11 @@ The state below is current; do not treat the dependency set as free to move.
   (`@openng/optimus-ui`), the MIT-licensed community fork of PrimeNG 21. Do
   not bring `primeng` back: from 22 on it is no longer MIT (UI #420). Optimus
   UI 2.x peers Angular 22.
-- **`@ng-select/ng-select` stays on `^23.11.0`**, its pre-overlay line for
-  Angular 22. 24.x renders the dropdown in a CDK overlay, which breaks the
-  ng-select rules in `theme/theme.scss`; moving to it is its own change.
+- **`@ng-select/ng-select` is on 24**, which renders every dropdown panel in
+  a CDK overlay under `<body>`, not inside `<ng-select>`. Style the panel on
+  its own (`.ng-dropdown-panel`, or a `panelClass`), never through an
+  ancestor of the select: such a rule no longer matches. `appendTo` is not
+  needed.
 - **Angular majors are manual `ng update` branches**, every coupled package
   pinned on the command line (see `CLAUDE.md`). Dependabot cannot do them; its
   red `angular-major` pull request is the reminder, not something to suppress.

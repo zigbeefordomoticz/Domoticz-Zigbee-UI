@@ -19,8 +19,7 @@
         [searchable]="true"
         [searchFn]="searchDevice"
         bindLabel="name"
-        placeholder="{{ prefix + '.placeholder' | translate }}"
-        appendTo="body">
+        placeholder="{{ prefix + '.placeholder' | translate }}">
         <ng-template ng-option-tmp let-item="item">
           {{ item.name }} <span class="text-body-secondary">· {{ item.nwkid }}</span>
         </ng-template>

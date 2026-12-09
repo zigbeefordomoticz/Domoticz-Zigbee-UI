@@ -190,10 +190,13 @@ button[disabled] {
   cursor: not-allowed;
 }
 
-ng-select {
-  .ng-dropdown-panel {
-    width: auto;
-  }
+// ng-select 24 renders every dropdown panel in a CDK overlay under <body>,
+// no longer inside <ng-select>, so the panel is styled on its own. It is at
+// least as wide as its select (--ng-select-width, set by ng-select) and grows
+// for long options instead of cutting them.
+.ng-dropdown-panel {
+  width: auto;
+  min-width: var(--ng-select-width);
 }
 
 a {
@@ -323,7 +326,7 @@ a {
     color: var(--bs-body-color);
   }
 
-  // Not the `ng-select .ng-dropdown-panel` width rule above: different properties.
+  // Not the `.ng-dropdown-panel` width rule above: different properties.
   /* stylelint-disable-next-line no-descending-specificity */
   .ng-dropdown-panel {
     background-color: var(--bs-body-bg);

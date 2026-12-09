@@ -436,11 +436,17 @@ it left in the code, all on purpose:
   imports use `@app/...`, never a bare `app/...`. `tsconfig.spec.json` lists
   `"types": ["node"]`, because TypeScript 6.0 no longer loads every
   `@types/*` package.
-- **`@ng-select/ng-select` is `^23.11.0`, not 24.** 23.11.0 is ng-select's
-  "safe" 23 line for Angular 22. 24.0 renders the dropdown in a CDK overlay,
-  which breaks the `ng-select .ng-dropdown-panel` rules of `theme/theme.scss`;
-  moving to 24 is its own change, with a look at every select in light and
-  dark.
+- **`@ng-select/ng-select` 24 came after, on its own.** #455 kept
+  `^23.11.0`, ng-select's "safe" 23 line for Angular 22. 24 renders every
+  dropdown panel in a CDK overlay under `<body>` (top layer, above Bootstrap
+  modals), so `theme/theme.scss` styles `.ng-dropdown-panel` directly: at
+  least `--ng-select-width` (the select's width, set by ng-select) and wider
+  for long options. A rule scoped through an ancestor of the select
+  (`ng-select .ng-dropdown-panel`, `.card .ng-dropdown-panel`) no longer
+  matches; use the select's `class` / `panelClass`, which the panel
+  receives. The dark-theme panel rules hang off `[data-bs-theme]` on
+  `<html>`, so they still apply. `appendTo="body"` was removed: the overlay
+  is already in `<body>`.
 - **`ngx-color-picker` was removed.** It was imported but never used, and 16.x
   calls `ComponentFactoryResolver`, which Angular 22 removed.
 - The webpack `browser` builder still works on 22 but is deprecated. Moving to
