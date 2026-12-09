@@ -1,0 +1,20 @@
+// The look of ngx-toastr's toastr-bs5-alert, which this replaces: an alert-coloured
+// box with the icon on the left, 300 px wide. Bootstrap's subtle / emphasis colours
+// follow the light and dark themes.
+.toast-container {
+  z-index: 1090;
+}
+
+.app-toast {
+  --bs-toast-max-width: 300px;
+
+  cursor: pointer;
+}
+
+@each $type, $tone in (success: success, error: danger, warning: warning) {
+  .app-toast-#{$type} {
+    --bs-toast-bg: var(--bs-#{$tone}-bg-subtle);
+    --bs-toast-color: var(--bs-#{$tone}-text-emphasis);
+    --bs-toast-border-color: var(--bs-#{$tone}-border-subtle);
+  }
+}

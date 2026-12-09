@@ -4,7 +4,7 @@ import { Capabilities } from '@app/shared/models/capabilities';
 import { ZDevices } from '@app/shared/models/device';
 import { Plugin } from '@app/shared/models/plugin';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { Observable } from 'rxjs';
 
 // Types /dev-cap may list, and the controls drawn for each (rest_dev_capabilities on stable9)
@@ -83,7 +83,7 @@ export class CommandComponent implements OnInit {
 
   constructor(
     private apiService: ApiService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {}
 

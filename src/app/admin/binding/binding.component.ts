@@ -6,7 +6,7 @@ import { ZDevices } from '@app/shared/models/device';
 import { DeviceBind } from '@app/shared/models/device-bind';
 import { Plugin } from '@app/shared/models/plugin';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { timer } from 'rxjs';
 import { take } from 'rxjs/operators';
 
@@ -103,7 +103,7 @@ export class BindingComponent implements OnInit {
 
   constructor(
     private apiService: ApiService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {}
 

@@ -4,7 +4,7 @@ import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-ada
 import { GroupEndpoint } from '@app/shared/models/group';
 import { GroupScenes, Scene, SceneRef } from '@app/shared/models/scene';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { forkJoin } from 'rxjs';
 import { sceneErrorText, sceneMemberKey, sceneNeedsAttention, scenePending, sceneTone } from './scene-helpers';
 
@@ -47,7 +47,7 @@ export class ScenesOverviewComponent extends UnsubscribeOnDestroyAdapter impleme
 
   constructor(
     private apiService: ApiService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {
     super();

@@ -26,7 +26,7 @@ import { GroupScenes, Scene } from '@app/shared/models/scene';
 import { Setting, Settings } from '@app/shared/models/setting';
 import { TopologyScan, TopologyScanSummary } from '@app/shared/models/topology-scan';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { Zlinky } from './../shared/models/zlinky';
@@ -111,7 +111,7 @@ const log = new Logger('ApiService');
 export class ApiService {
   constructor(
     private httpClient: HttpClient,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {}
 

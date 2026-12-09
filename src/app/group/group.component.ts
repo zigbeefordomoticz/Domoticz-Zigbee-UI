@@ -9,7 +9,7 @@ import { GroupScenes, SceneRef } from '@app/shared/models/scene';
 import { healthState, isNotHeard } from '@app/shared/utils/device-state';
 import { healthTone } from '@app/shared/utils/health-label.pipe';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { Subscription, forkJoin, of, timer } from 'rxjs';
 import { catchError, concatMap } from 'rxjs/operators';
 import {
@@ -124,7 +124,7 @@ export class GroupComponent extends UnsubscribeOnDestroyAdapter implements OnIni
   constructor(
     private apiService: ApiService,
     private headerService: HeaderService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {
     super();

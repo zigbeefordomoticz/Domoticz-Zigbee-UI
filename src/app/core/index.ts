@@ -11,3 +11,4 @@ export * from './until-destroyed';
 export * from './language';
 export * from './highcharts-exporting';
 export * from './theme.service';
+export * from './toast.service';

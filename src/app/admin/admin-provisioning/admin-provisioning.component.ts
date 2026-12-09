@@ -5,7 +5,7 @@ import { ZDevices } from '@app/shared/models/device';
 import { DeviceByName, toGreenPowerRow } from '@app/shared/models/device-by-name';
 import { NewDevice, NewHardware } from '@app/shared/models/new-hardware';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { of, Subscription, timer } from 'rxjs';
 import { catchError, concatMap } from 'rxjs/operators';
 import {
@@ -66,7 +66,7 @@ export class AdminProvisioningComponent extends UnsubscribeOnDestroyAdapter impl
   constructor(
     private apiService: ApiService,
     private pairingState: PairingStateService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {
     super();

@@ -5,7 +5,7 @@ import { coordinatorChannel } from '@app/shared/utils/plugin-identity';
 import { WifiChannelsService } from '@app/shared/utils/wifi-channels.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { of } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
 
@@ -45,7 +45,7 @@ export class AdminCoordinatorComponent implements OnInit {
   constructor(
     private apiService: ApiService,
     private modalService: NgbModal,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService,
     public wifi: WifiChannelsService
   ) {}

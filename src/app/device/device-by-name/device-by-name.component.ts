@@ -16,7 +16,7 @@ import { healthTone } from '@app/shared/utils/health-label.pipe';
 import { devicesTone, Tone } from '@app/shared/utils/status-tone';
 import { NgbModal, NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { firstValueFrom, Observable } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 import { DetailsAction, DeviceDetailsComponent } from '../device-details/device-details.component';
@@ -136,7 +136,7 @@ export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implement
     private translate: TranslateService,
     private modalService: NgbModal,
     private offcanvas: NgbOffcanvas,
-    private toastr: ToastrService
+    private toastr: ToastService
   ) {
     super();
   }

@@ -5,7 +5,7 @@ import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-ada
 import { DeviceByName } from '@app/shared/models/device-by-name';
 import { DeviceAvailable, DevicesAvailable, Group } from '@app/shared/models/group';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { forkJoin, Subscription, timer } from 'rxjs';
 import { concatMap } from 'rxjs/operators';
 
@@ -54,7 +54,7 @@ export class AdminGroupsComponent extends UnsubscribeOnDestroyAdapter implements
   constructor(
     private apiService: ApiService,
     private headerService: HeaderService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {
     super();

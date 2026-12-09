@@ -4,7 +4,7 @@ import { HeaderService } from '@app/services/header-service';
 import { Setting, Settings } from '@app/shared/models/setting';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 
 interface Row {
   setting: Setting;
@@ -118,7 +118,7 @@ export class SettingsComponent implements OnInit {
     private apiService: ApiService,
     private headerService: HeaderService,
     private modalService: NgbModal,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {}
 

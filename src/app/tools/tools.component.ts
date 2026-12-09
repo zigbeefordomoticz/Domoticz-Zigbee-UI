@@ -6,7 +6,7 @@ import { LogFile } from '@app/shared/models/log';
 import { greenPowerSupported } from '@app/shared/models/plugin';
 import { TranslateService } from '@ngx-translate/core';
 import { FileSaverService } from 'ngx-filesaver';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { forkJoin, Observable, of } from 'rxjs';
 import { catchError, finalize, map, switchMap } from 'rxjs/operators';
 import { transformToTimestamp } from '../shared/utils/transform-timestamp';
@@ -63,7 +63,7 @@ export class ToolsComponent implements OnInit {
     private clipboard: Clipboard,
     private headerService: HeaderService,
     private fileSaverService: FileSaverService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {}
 

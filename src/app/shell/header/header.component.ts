@@ -5,7 +5,7 @@ import { HeaderService } from '@app/services/header-service';
 import { Plugin } from '@app/shared/models/plugin';
 import { Settings } from '@app/shared/models/setting';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { Observable, timer } from 'rxjs';
 import { filter, map, retry, share, switchMap, takeUntil } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
@@ -37,7 +37,7 @@ export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnIn
 
   constructor(
     private headerService: HeaderService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private i18nService: I18nService,
     private apiService: ApiService,
     private translate: TranslateService,
