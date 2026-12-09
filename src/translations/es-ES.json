@@ -2149,5 +2149,8 @@
   "header.theme.label": "Tema",
   "header.theme.system": "Sistema",
   "header.theme.light": "Claro",
-  "header.theme.dark": "Oscuro"
+  "header.theme.dark": "Oscuro",
+  "header.autorefresh.label": "Actualización automática",
+  "header.autorefresh.on": "Actualización automática activada: la página se actualiza cada {{seconds}} s. Haz clic para desactivarla.",
+  "header.autorefresh.off": "Actualización automática desactivada: solo se actualiza la barra de estado, cada {{status}} s. Haz clic para actualizar la página cada {{seconds}} s."
 }

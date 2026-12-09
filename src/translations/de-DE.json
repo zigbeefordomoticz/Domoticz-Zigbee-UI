@@ -2149,5 +2149,8 @@
   "header.theme.label": "Design",
   "header.theme.system": "System",
   "header.theme.light": "Hell",
-  "header.theme.dark": "Dunkel"
+  "header.theme.dark": "Dunkel",
+  "header.autorefresh.label": "Automatisch aktualisieren",
+  "header.autorefresh.on": "Automatische Aktualisierung an: die Seite wird alle {{seconds}} s aktualisiert. Klicken zum Ausschalten.",
+  "header.autorefresh.off": "Automatische Aktualisierung aus: nur die Statusleiste wird aktualisiert, alle {{status}} s. Klicken, um die Seite alle {{seconds}} s zu aktualisieren."
 }

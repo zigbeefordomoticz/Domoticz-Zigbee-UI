@@ -2149,5 +2149,8 @@
   "header.theme.label": "Theme",
   "header.theme.system": "System",
   "header.theme.light": "Light",
-  "header.theme.dark": "Dark"
+  "header.theme.dark": "Dark",
+  "header.autorefresh.label": "Auto-refresh",
+  "header.autorefresh.on": "Auto-refresh on: the page updates every {{seconds}} s. Click to turn it off.",
+  "header.autorefresh.off": "Auto-refresh off: only the status bar updates, every {{status}} s. Click to update the page every {{seconds}} s."
 }
