@@ -2,7 +2,9 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import * as Highcharts from 'highcharts';
 import { describe, expect, it, vi } from 'vitest';
+import { ThemeService } from '@app/core/theme.service';
 import { Chart } from './chart';
+import { chartThemeOptions } from './chart-theme';
 import { ChartModule, registerHighchartsModules } from './chart.module';
 
 const lineOptions = (): Highcharts.Options => ({
@@ -84,6 +86,26 @@ describe('ChartDirective', () => {
     fixture.destroy();
     expect(second.destroy).toHaveBeenCalledTimes(1);
   });
+
+  it('redraws a drawn chart when the theme changes', () => {
+    const theme = TestBed.inject(ThemeService);
+    theme.setPreference('light');
+    const fixture = TestBed.createComponent(HostComponent);
+    const chart = fixture.componentInstance.chart() as unknown as { init: ReturnType<typeof vi.fn>; ref?: object };
+    chart.init.mockImplementation(() => (chart.ref = {}));
+    fixture.detectChanges();
+    expect(chart.init).toHaveBeenCalledTimes(1);
+
+    theme.setPreference('dark');
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.chart().destroy).toHaveBeenCalledTimes(1);
+    expect(chart.init).toHaveBeenCalledTimes(2);
+
+    theme.setPreference('system');
+    localStorage.clear();
+    fixture.destroy();
+  });
 });
 
 describe('registerHighchartsModules', () => {
@@ -95,5 +117,28 @@ describe('registerHighchartsModules', () => {
 
     expect(one).toHaveBeenCalledWith(Highcharts);
     expect(two).toHaveBeenCalledWith(Highcharts);
+  });
+});
+
+describe('chartThemeOptions', () => {
+  const style = (values: Record<string, string>) =>
+    ({ getPropertyValue: (name: string) => values[name] ?? '' }) as unknown as CSSStyleDeclaration;
+
+  it('takes its colours from the Bootstrap variables', () => {
+    const options = chartThemeOptions(
+      style({ '--bs-body-color': '#dee2e6', '--bs-body-bg': '#212529', '--bs-border-color': '#495057' })
+    );
+
+    expect(options.chart.backgroundColor).toBe('#212529');
+    expect(options.title.style.color).toBe('#dee2e6');
+    expect((options.xAxis as Highcharts.XAxisOptions).gridLineColor).toBe('#495057');
+    expect(options.navigation.menuItemStyle.color).toBe('#dee2e6');
+  });
+
+  it('falls back to Bootstrap light values when a variable is missing', () => {
+    const options = chartThemeOptions(style({}));
+
+    expect(options.chart.backgroundColor).toBe('#ffffff');
+    expect(options.title.style.color).toBe('#212529');
   });
 });

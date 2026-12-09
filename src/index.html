@@ -11,6 +11,19 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <script>
+      // Light / dark theme before the first paint, so a dark page does not flash white.
+      // core/theme.service.ts owns the setting (same localStorage key) once the app runs.
+      (function () {
+        var theme = 'light';
+        try {
+          var preference = localStorage.getItem('z4d.theme');
+          var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          theme = preference === 'dark' || (preference !== 'light' && systemDark) ? 'dark' : 'light';
+        } catch (e) {}
+        document.documentElement.setAttribute('data-bs-theme', theme);
+      })();
+    </script>
   </head>
 
   <body>

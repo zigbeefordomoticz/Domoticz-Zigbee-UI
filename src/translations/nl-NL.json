@@ -2145,5 +2145,9 @@
   "manufacturer.casaia.modified": "{{count}} gewijzigd",
   "manufacturer.casaia.discard": "Wijzigingen verwerpen",
   "manufacturer.casaia.ircode_hint": "De infraroodcode van het merk en model van uw airco, uit de CASA.ia-codelijst. De plugin stuurt hem naar de controller.",
-  "manufacturer.casaia.ircode_invalid": "1 tot 4 cijfers"
+  "manufacturer.casaia.ircode_invalid": "1 tot 4 cijfers",
+  "header.theme.label": "Thema",
+  "header.theme.system": "Systeem",
+  "header.theme.light": "Licht",
+  "header.theme.dark": "Donker"
 }

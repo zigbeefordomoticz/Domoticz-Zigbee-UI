@@ -1,7 +1,7 @@
 import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { I18nService, Logger, untilDestroyed } from '@app/core';
+import { I18nService, Logger, ThemeService, untilDestroyed } from '@app/core';
 import { Plugin } from '@app/shared/models/plugin';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
@@ -38,7 +38,9 @@ export class AppComponent extends UnsubscribeOnDestroyAdapter implements OnInit,
     private apiService: ApiService,
     private i18nService: I18nService,
     private headerService: HeaderService,
-    private hotkeys: HotkeysService
+    private hotkeys: HotkeysService,
+    // Injected so the theme follows the system from start-up, before any screen uses it.
+    private themeService: ThemeService
   ) {
     super();
   }

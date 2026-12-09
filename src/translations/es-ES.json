@@ -2145,5 +2145,9 @@
   "manufacturer.casaia.modified": "{{count}} modificados",
   "manufacturer.casaia.discard": "Descartar los cambios",
   "manufacturer.casaia.ircode_hint": "El código infrarrojo de la marca y el modelo de su aire acondicionado, de la lista de códigos de CASA.ia. El plugin lo envía al controlador.",
-  "manufacturer.casaia.ircode_invalid": "De 1 a 4 dígitos"
+  "manufacturer.casaia.ircode_invalid": "De 1 a 4 dígitos",
+  "header.theme.label": "Tema",
+  "header.theme.system": "Sistema",
+  "header.theme.light": "Claro",
+  "header.theme.dark": "Oscuro"
 }

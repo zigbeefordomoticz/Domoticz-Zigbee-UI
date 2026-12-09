@@ -58,14 +58,13 @@ configureHighchartsExporting();
         preset: Lara,
         options: {
           // PrimeNG styled mode defaults darkModeSelector to 'system', which
-          // emits every dark token under @media (prefers-color-scheme: dark)
-          // plus `color-scheme: dark` on :root. The rest of the application is
-          // Bootstrap light only, so any user whose OS is in dark mode got the
-          // PrimeNG tables, inputs and surfaces rendered dark on an otherwise
-          // light page. The prebuilt lara-light-blue CSS used before PrimeNG 19
-          // had no dark variant, so this only appeared with the upgrade.
-          // 'none' turns the dark colour scheme off entirely.
-          darkModeSelector: 'none',
+          // emits every dark token under @media (prefers-color-scheme: dark).
+          // The page's theme is not always the system's: the user can force
+          // light or dark (core/theme.service.ts), and that choice is
+          // Bootstrap's `data-bs-theme` on <html>. Keying PrimeNG's dark tokens
+          // on the same attribute keeps the tables, inputs and slider in the
+          // theme of the rest of the page.
+          darkModeSelector: '[data-bs-theme="dark"]',
           cssLayer: { name: 'primeng', order: 'bootstrap, primeng' }
         }
       }
