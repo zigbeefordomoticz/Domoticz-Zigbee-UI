@@ -378,13 +378,24 @@ Read this before touching `package.json`.
   `export 'X' was not found`. The upstream report is angular/angular-cli#34580;
   the fix was merged after 21.2.29. Until it ships, use `import type` for such
   interfaces, as `admin/firmware/firmware.component.ts` does.
-- **Still open after that:** `highcharts` 11.4.8. Its four advisories are about
-  chart options, which this app writes itself, and the fix needs Highcharts 12,
-  a major bump that is its own change. Charts go through our own `[appChart]`
-  directive (`shared/chart/`, #408), so no Angular wrapper constrains that
-  bump. `follow-redirects`, `glob` and `minimatch` remain
-  too, all build-time. `npm audit fix` without `--force` rewrites the lockfile
-  well beyond the advisory, so update the named package instead.
+- **Highcharts 13** (from 11.4.8, whose four advisories needed 12). Charts go
+  through our own `[appChart]` directive (`shared/chart/`, #408), so no
+  Angular wrapper constrains it. Three things the bump changed:
+  - Module files (`highcharts-more`, `exporting`, `sankey`, ...) are no longer
+    factories: each attaches itself to the core it finds on
+    `window._Highcharts` when it runs. They are side-effect imports in
+    `dashboard/highcharts-modules.ts` and `network/highcharts-modules.ts`,
+    after `import 'highcharts'`, and `highcharts-modules.spec.ts` checks the
+    series types and the export feature they add.
+  - Highcharts 13's own `exporting` typings use an `Exporting` class only the
+    `export-data` typings declare (`TS2304: Cannot find name 'Exporting'`).
+    `core/highcharts-exporting.ts` pulls those typings in with
+    `import type {} from 'highcharts/modules/export-data.src'`, which loads no
+    code. Remove it once Highcharts fixes its typings.
+  - The offline PDF export looks for `window.svg2pdf` as well as
+    `window.jspdf.jsPDF`; `core/highcharts-exporting.ts` publishes both.
+- `npm audit fix` without `--force` rewrites the lockfile well beyond the
+  advisory, so update the named package instead.
 - **`.github/dependabot.yml` no longer pins Angular.** The Angular `ignore`
   block and the group's `exclude-patterns` both existed only because Angular was
   stuck at 17.3, and both were removed with the upgrade. Do not reintroduce them

@@ -1,4 +1,9 @@
 import * as Highcharts from 'highcharts';
+// Typings only, erased from the bundle. Highcharts 13's exporting module types
+// Chart.exporting as `Exporting`, a class only the export-data module's typings
+// declare, so without this every import of the exporting module fails with
+// TS2304 "Cannot find name 'Exporting'". The export-data code is not loaded.
+import type {} from 'highcharts/modules/export-data.src';
 
 /**
  * Keep the Highcharts "Download ..." menu items working without the public
@@ -43,17 +48,20 @@ export function configureHighchartsExporting(): void {
  *
  * So load them from our own bundle instead. The dynamic import keeps the ~500 kB
  * out of the initial bundle: webpack emits a separate chunk, fetched from the
- * plugin in the background once the app has booted. Importing svg2pdf.js for its
- * side effect is what installs jsPDF.API.svg; Highcharts looks the class up as
- * window.jspdf.jsPDF, so it has to be published there under that exact name.
+ * plugin in the background once the app has booted. Importing svg2pdf.js is
+ * what installs jsPDF.API.svg, which draws the chart. Highcharts looks the
+ * libraries up on window: jsPDF as window.jspdf.jsPDF and, since Highcharts 13,
+ * svg2pdf as window.svg2pdf, so both are published there under those names.
+ * Without the second, 13 throws "PDF export requires jsPDF and svg2pdf".
  */
 async function loadPdfLibraries(): Promise<void> {
-  const win = window as unknown as { jspdf?: { jsPDF: unknown } };
-  if (win.jspdf) {
+  const win = window as unknown as { jspdf?: { jsPDF: unknown }; svg2pdf?: unknown };
+  if (win.jspdf && win.svg2pdf) {
     return;
   }
 
   const { jsPDF } = await import('jspdf');
-  await import('svg2pdf.js');
+  const { svg2pdf } = await import('svg2pdf.js');
   win.jspdf = { jsPDF };
+  win.svg2pdf = svg2pdf;
 }
