@@ -55,7 +55,7 @@ export class DeviceParamEditorComponent implements OnInit {
     } else {
       this.unreadable = true;
       this.tab = 'json';
-      this.jsonText = parsed.error;
+      this.jsonText = parsed.error ?? '';
       this.checkJson();
     }
   }

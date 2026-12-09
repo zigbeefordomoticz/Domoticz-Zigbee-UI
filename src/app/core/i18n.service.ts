@@ -99,6 +99,6 @@ export class I18nService {
    * @return The current language code.
    */
   get language(): string {
-    return this.translateService.getCurrentLang();
+    return this.translateService.getCurrentLang() ?? this.defaultLanguage;
   }
 }

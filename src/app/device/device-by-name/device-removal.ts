@@ -12,6 +12,6 @@ import { DeviceByName } from '@app/shared/models/device-by-name';
  * device "not in DZ" or whose pairing failed before any widget was made
  * stays removable.
  */
-export function isRemovable(device: Pick<DeviceByName, 'WidgetList'>): boolean {
+export function isRemovable(device: Partial<Pick<DeviceByName, 'WidgetList'>>): boolean {
   return (device.WidgetList ?? []).length === 0;
 }

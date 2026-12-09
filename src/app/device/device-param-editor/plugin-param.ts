@@ -52,7 +52,7 @@ export function pythonToJson(text: string): string {
 }
 
 /** JSON first (what this page saves), then the Python repr the plugin sends back. */
-export function parsePluginParam(param: string): ParsedParam {
+export function parsePluginParam(param: string | undefined): ParsedParam {
   const text = String(param ?? '').trim();
   if (text === '') {
     return { values: {} };

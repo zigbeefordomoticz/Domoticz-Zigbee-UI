@@ -99,7 +99,7 @@ export class SettingsComponent implements OnInit {
 
   themes: Settings[] = [];
   rows: Row[] = [];
-  theme: string = null;
+  theme: string | null = null;
   search = '';
   mode: Mode = 'essentials';
   onlyChanged = false;
@@ -259,7 +259,7 @@ export class SettingsComponent implements OnInit {
     }
     const key = 'settings.group.' + card.group;
     const text = this.translate.instant(key);
-    return text === key ? card.group : text;
+    return text === key ? (card.group ?? '') : text;
   }
 
   // Danger card: the group of each setting, shown when the card mixes several groups
@@ -415,8 +415,9 @@ export class SettingsComponent implements OnInit {
 
   private readRestartNeeded(then?: (level: number) => void) {
     this.apiService.getRestartNeeded().subscribe(restart => {
-      this.restartNeeded = restart?.RestartNeeded ?? 0;
-      then?.(this.restartNeeded);
+      const level = restart?.RestartNeeded ?? 0;
+      this.restartNeeded = level;
+      then?.(level);
     });
   }
 
@@ -487,7 +488,7 @@ export class SettingsComponent implements OnInit {
 
     const cards: Card[] = groups.map(group => {
       const id = `card-${theme}-${group || 'all'}`;
-      const sorted = this.sort(byGroup.get(group));
+      const sorted = this.sort(byGroup.get(group) ?? []);
       const essentials = expanded || this.mode === 'all' || this.opened.has(id);
       const rowsShown = essentials ? sorted : sorted.filter(row => !row.setting.Advanced || this.changed(row));
       return {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Plugin } from '@app/shared/models/plugin';
-import { coordinatorChannel, pluginIdentity, pluginLabel } from './plugin-identity';
+import { coordinatorChannel, pluginIdentity, pluginLabel, storedPlugin } from './plugin-identity';
 
 const plugin = (fields: Partial<Plugin>) => fields as Plugin;
 
@@ -70,5 +70,21 @@ describe('coordinatorChannel', () => {
     [null, null]
   ])('%j is %j', (coordinator, channel) => {
     expect(coordinatorChannel(coordinator)).toBe(channel);
+  });
+});
+
+describe('storedPlugin', () => {
+  it('reads the plugin kept in sessionStorage', () => {
+    sessionStorage.setItem('plugin', JSON.stringify({ Name: 'Zigbee for Domoticz', PluginVersion: '9.1.011' }));
+    expect(storedPlugin()?.PluginVersion).toBe('9.1.011');
+    sessionStorage.removeItem('plugin');
+  });
+
+  it('is null before /plugin has answered, or when the stored value is unreadable', () => {
+    sessionStorage.removeItem('plugin');
+    expect(storedPlugin()).toBeNull();
+    sessionStorage.setItem('plugin', '{not json');
+    expect(storedPlugin()).toBeNull();
+    sessionStorage.removeItem('plugin');
   });
 });

@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { I18nService, Language, THEME_PREFERENCES, ThemePreference, ThemeService } from '@app/core';
 import { HeaderService, STATUS_REFRESH } from '@app/services/header-service';
 import { Plugin } from '@app/shared/models/plugin';
+import { storedPlugin } from '@app/shared/utils/plugin-identity';
 import { Settings } from '@app/shared/models/setting';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@app/core/toast.service';
@@ -32,7 +33,7 @@ export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnIn
   logError: boolean;
   settings: Array<Settings>;
   settingsToSave: Array<Setting> = [];
-  plugin: Plugin;
+  plugin: Plugin | null;
   poll = false;
   readonly themePreferences = THEME_PREFERENCES;
   /** Seconds between two refreshes, for the auto-refresh toggle's title. */
@@ -63,7 +64,7 @@ export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnIn
 
   ngOnInit() {
     setTimeout(() => {
-      this.plugin = JSON.parse(sessionStorage.getItem('plugin'));
+      this.plugin = storedPlugin();
     }, 500);
 
     this.subs.add(
@@ -158,7 +159,7 @@ export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnIn
   }
 
   get currentFlag(): string {
-    return this.languages.find(language => language.code === this.currentLanguage).flag;
+    return this.languages.find(language => language.code === this.currentLanguage)?.flag ?? '';
   }
 
   get languages(): Language[] {

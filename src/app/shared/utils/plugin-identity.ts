@@ -12,6 +12,18 @@ export interface PluginIdentity {
 }
 
 /**
+ * The plugin information the app keeps in sessionStorage ('plugin', written when /plugin answers),
+ * or null when there is none yet or it cannot be read.
+ */
+export function storedPlugin(): Plugin | null {
+  try {
+    return JSON.parse(sessionStorage.getItem('plugin') ?? 'null');
+  } catch {
+    return null;
+  }
+}
+
+/**
  * A release runs from a stable* branch (or from no git checkout at all): its version says it all.
  * Any other branch, or a detached HEAD, is known by its commit: the VERSION file there is the one
  * the branch started from, and would mislead.
