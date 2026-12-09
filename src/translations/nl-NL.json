@@ -295,7 +295,7 @@
   "device.details.copy": "Apparaatinfo kopiëren",
   "device.details.copied": "Apparaatinfo naar het klembord gekopieerd.",
   "device.details.remove": "Apparaat verwijderen",
-  "device.details.remove.help": "Alleen een apparaat waarvan het koppelen mislukte, dat niet in Domoticz staat of geen widget heeft, kan verwijderd worden.",
+  "device.details.remove.help": "Alleen een apparaat zonder widget kan verwijderd worden. Verwijder het laatste widget in Domoticz om een apparaat met widgets te verwijderen.",
   "device.details.removed": "Apparaat verwijderd.",
   "device.details.row.open": "Details van {{name}}",
   "device.details.conf": "Uit de apparaatconfiguratie",

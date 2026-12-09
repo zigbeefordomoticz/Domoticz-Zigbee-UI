@@ -295,7 +295,7 @@
   "device.details.copy": "Geräteinfo kopieren",
   "device.details.copied": "Geräteinfo in die Zwischenablage kopiert.",
   "device.details.remove": "Gerät entfernen",
-  "device.details.remove.help": "Nur ein Gerät mit fehlgeschlagener Kopplung, ohne Domoticz-Eintrag oder ohne Widget kann entfernt werden.",
+  "device.details.remove.help": "Nur ein Gerät ohne Widget kann entfernt werden. Um ein Gerät mit Widgets zu entfernen, löschen Sie sein letztes Widget in Domoticz.",
   "device.details.removed": "Gerät entfernt.",
   "device.details.row.open": "Details zu {{name}}",
   "device.details.conf": "Aus der Gerätekonfiguration",

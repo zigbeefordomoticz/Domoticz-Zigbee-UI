@@ -33,6 +33,7 @@ import { DetailsAction, DeviceDetailsComponent } from '../device-details/device-
 import { GreenPowerDetailsAction, GreenPowerDetailsComponent } from '../device-details/green-power-details.component';
 import { DeviceParamEditorComponent } from '../device-param-editor/device-param-editor.component';
 import { parsePluginParam } from '../device-param-editor/plugin-param';
+import { isRemovable } from './device-removal';
 
 const log = new Logger('DeviceByNameComponent');
 
@@ -435,7 +436,6 @@ export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implement
         : Number(device.Battery);
     const battery = mains || isNaN(level) ? null : level;
     const lowBattery = battery !== null && battery <= LOW_BATTERY;
-    const consistency = device.ConsistencyCheck;
     const statusWarning = pairingProblem(device);
     const disabled = isDisabled(device);
     const healthRank = HEALTH_RANK[device.Health ?? ''] ?? HEALTH_RANK.unknown;
@@ -458,7 +458,7 @@ export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implement
       // LQI 0 is no reading; a device not heard is counted for that
       weakLink: deviceState(device) === 'live' && Number(device.LQI) > 0 && Number(device.LQI) < WEAK_LQI,
       attention: !disabled && (isNotHeard(deviceState(device)) || lowBattery || statusWarning !== ''),
-      removable: consistency === 'not in DZ' || consistency === 'Bad Pairing' || (device.WidgetList ?? []).length === 0
+      removable: isRemovable(device)
     };
   }
 
@@ -481,8 +481,8 @@ export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implement
       disabled: false,
       weakLink: false,
       attention: false,
-      // Only without widgets: a Green Power device with widgets goes with its last widget, in Domoticz
-      removable: (device.WidgetList ?? []).length === 0,
+      // Only without widgets: a device with widgets goes with its last widget, in Domoticz
+      removable: isRemovable(device),
       greenPower: true
     };
   }
