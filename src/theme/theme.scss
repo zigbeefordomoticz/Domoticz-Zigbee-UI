@@ -223,49 +223,6 @@ a {
  * Entry point of global application style.
  * Component-specific style should not go here and be included directly as part of the components.
  */
-.advanced-pie-legend .total-value {
-  /* stylelint-disable-next-line declaration-no-important */
-  font-size: 20px !important;
-}
-
-.advanced-pie-legend .total-label {
-  /* stylelint-disable-next-line declaration-no-important */
-  font-size: 14px !important;
-  /* stylelint-disable-next-line declaration-no-important */
-  margin-bottom: 5px !important;
-  /* stylelint-disable-next-line declaration-no-important */
-  line-height: 1em !important;
-}
-
-.advanced-pie-legend .legend-items-container .legend-items .legend-item .item-value {
-  /* stylelint-disable-next-line declaration-no-important */
-  font-size: 14px !important;
-  margin-left: 11px;
-  /* stylelint-disable-next-line declaration-no-important */
-  line-height: 1em !important;
-  /* stylelint-disable-next-line declaration-no-important */
-  margin-top: 0 !important;
-}
-
-.advanced-pie-legend .legend-items-container .legend-items .legend-item .item-label {
-  /* stylelint-disable-next-line declaration-no-important */
-  font-size: 10px !important;
-  opacity: 0.7;
-  margin-left: 11px;
-  /* stylelint-disable-next-line declaration-no-important */
-  margin-top: 0 !important;
-  /* stylelint-disable-next-line declaration-no-important */
-  line-height: 1em !important;
-}
-
-.advanced-pie-legend .legend-items-container .legend-items .legend-item .item-percent {
-  /* stylelint-disable-next-line declaration-no-important */
-  font-size: 14px !important;
-  opacity: 0.7;
-  margin-left: 11px;
-  /* stylelint-disable-next-line declaration-no-important */
-  line-height: 1em !important;
-}
 
 // Device Management parameters panel (NgbOffcanvas, attached to <body>, so not reachable from the component)
 .offcanvas.device-param-panel {

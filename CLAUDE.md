@@ -484,11 +484,8 @@ forced and remains available as its own change.
 
 ### Deprecated packages still in use
 
-Neither blocks anything; both are their own small change:
+It blocks nothing and is its own small change:
 
-- **`@angular/platform-browser-dynamic`** — deprecated in favour of
-  `@angular/platform-browser`. `src/main.ts` calls `platformBrowserDynamic()`;
-  the replacement is `platformBrowser()`, a two-line change.
 - **`@angular/animations`** — deprecated in favour of `animate.enter` /
   `animate.leave`. Still required by `BrowserAnimationsModule`, which
   `app.module.ts` imports, so this one waits for an Angular release that does
