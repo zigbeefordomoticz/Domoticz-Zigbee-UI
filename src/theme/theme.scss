@@ -268,6 +268,29 @@ a {
 }
 
 /*
+ * Colour coding of data values (JSON viewer in Tools, and any other display
+ * of raw plugin data). One colour per kind of value, the same everywhere:
+ *   key      blue    the name of a field
+ *   string   green   text (dates included)
+ *   number   teal    numbers
+ *   boolean  purple  true / false
+ *   muted    grey    null, undefined, punctuation, collapsed summaries
+ * Red is not used: in this UI it means an error, and a null is not one.
+ * Light values are Bootstrap 600-800 shades, dark values its 300 tints; each
+ * is at least 4.5:1 (WCAG AA) on --bs-body-bg in its theme (key 6.4, string
+ * 6.5, number 5.1 / 9.9, boolean 6.5 / 7.1, muted 6.7). Use these variables,
+ * never fixed colours, for a new data display. :where() keeps this at no
+ * specificity, so the dark values below win by coming later.
+ */
+:where(:root) {
+  --z4d-code-key: #0a58ca;
+  --z4d-code-string: #146c43;
+  --z4d-code-number: #087990;
+  --z4d-code-boolean: #6f42c1;
+  --z4d-code-muted: #595c5f;
+}
+
+/*
  * Dark theme (core/theme.service.ts sets data-bs-theme on <html>).
  * Bootstrap's own components follow it; these are the pieces that do not.
  * :where() adds no specificity: each rule has the weight of the one it
@@ -293,6 +316,13 @@ a {
 
   // Track of the .switch above
   --z4d-switch-bg: var(--bs-secondary-bg);
+
+  // Data value colours (see the light values above)
+  --z4d-code-key: #6ea8fe;
+  --z4d-code-string: #75b798;
+  --z4d-code-number: #6edff6;
+  --z4d-code-boolean: #c29ffa;
+  --z4d-code-muted: #a7acb1;
 
   // ng-select's default theme is light only; same selectors, Bootstrap colours.
   .ng-select .ng-select-container,

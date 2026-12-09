@@ -180,3 +180,24 @@
   overflow: auto;
   font-size: 0.8125rem;
 }
+
+// ngx-json-viewer's own colours are fixed light-theme values (keys #4e187c,
+// strings #ff6b6b, null white on red). Map them to the data colour coding of
+// theme/theme.scss, which follows the light / dark theme.
+ngx-json-viewer {
+  --ngx-json-key: var(--z4d-code-key);
+  --ngx-json-string: var(--z4d-code-string);
+  --ngx-json-date: var(--z4d-code-string);
+  --ngx-json-number: var(--z4d-code-number);
+  --ngx-json-boolean: var(--z4d-code-boolean);
+  --ngx-json-null: var(--z4d-code-muted);
+  --ngx-json-null-bg: transparent;
+  --ngx-json-undefined: var(--z4d-code-muted);
+  --ngx-json-undefined-key: var(--z4d-code-muted);
+  --ngx-json-value: var(--bs-body-color);
+  --ngx-json-object: var(--z4d-code-muted);
+  --ngx-json-array: var(--z4d-code-muted);
+  --ngx-json-function: var(--z4d-code-muted);
+  --ngx-json-separator: var(--z4d-code-muted);
+  --ngx-json-toggler: var(--z4d-code-muted);
+}

@@ -78,6 +78,14 @@ src/
   variables when drawn (`shared/chart/chart-theme.ts`) and redraw on a switch;
   dark overrides for `btn-light` and ng-select are at the end of
   `theme/theme.scss`.
+- **Colour coding of data values.** Raw plugin data (the Tools JSON
+  viewer, and any new display of it) uses one colour per kind of value,
+  from the `--z4d-code-*` variables of `theme/theme.scss`: key blue,
+  string green, number teal, boolean purple, null / punctuation / summaries
+  muted grey. Each is at least 4.5:1 on the page background in both themes.
+  Red means an error in this UI, so it is not used for a value. Do not use
+  fixed colours for data, and map a library's own colours to these
+  variables (as `tools.component.scss` does for `ngx-json-viewer`).
 
 ### Feature areas
 
