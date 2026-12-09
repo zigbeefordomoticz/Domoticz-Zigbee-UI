@@ -1,0 +1,23 @@
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <ngb-toast
+      class="app-toast"
+      [ngClass]="'app-toast-' + toast.type"
+      [autohide]="!paused.has(toast.id)"
+      [delay]="delay"
+      (hidden)="close(toast)"
+      (mouseenter)="paused.add(toast.id)"
+      (mouseleave)="paused.delete(toast.id)"
+      (click)="close(toast)">
+      <div class="d-flex gap-2 align-items-start">
+        <i class="fa fa-lg mt-1" [ngClass]="icon(toast)" aria-hidden="true"></i>
+        <div class="text-break">
+          @if (toast.title) {
+            <div class="fw-bold">{{ toast.title }}</div>
+          }
+          <div>{{ toast.message }}</div>
+        </div>
+      </div>
+    </ngb-toast>
+  }
+</div>

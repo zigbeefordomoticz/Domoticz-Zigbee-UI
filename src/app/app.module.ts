@@ -7,7 +7,6 @@ import { SharedModule } from '@app/shared';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import Lara from '@primeuix/themes/lara';
-import { ToastrModule } from 'ngx-toastr';
 import { providePrimeNG } from 'primeng/config';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -31,11 +30,6 @@ configureHighchartsExporting();
     SharedModule,
     ShellModule,
     DashboardModule,
-    ToastrModule.forRoot({
-      timeOut: 5000,
-      positionClass: 'toast-bottom-right',
-      preventDuplicates: true
-    }),
     AppRoutingModule
   ],
   providers: [

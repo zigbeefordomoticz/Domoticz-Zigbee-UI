@@ -2,7 +2,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { CoreModule, Logger, LogLevel } from '@app/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { Observable } from 'rxjs';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiService } from './api.service';
@@ -316,7 +316,7 @@ describe('ApiService', () => {
       imports: [CoreModule],
       providers: [
         provideHttpClientTesting(),
-        { provide: ToastrService, useValue: toastr },
+        { provide: ToastService, useValue: toastr },
         { provide: TranslateService, useValue: { instant: (key: string) => key } }
       ]
     });

@@ -175,9 +175,9 @@ not treat the dependency set as free to move.
 - **`@ng-select/ng-select` is pinned to exactly `23.0.0`** with no range. It is
   the only release in its 23.x line that supports Angular 21. Do not widen it to
   a caret — that resolves to 23.11.0, which requires Angular 22.
-- **Angular 22 is the next step and is blocked** on `ngx-toastr`, which has no
-  Angular 22 release. Dependabot will raise a red Angular 22 pull request (`angular-major` group);
-  that is expected signal, not something to suppress.
+- **Angular 22 is the next step**, a manual `ng update` planned in UI #420;
+  Dependabot cannot do it. Dependabot will raise a red Angular 22 pull request
+  (`angular-major` group); that is expected signal, not something to suppress.
 - **Two angular-eslint rules are off on purpose** — `prefer-standalone` and
   `prefer-inject`, with reasons recorded in `.eslintrc.json`. Running
   `eslint --fix` on the first would strip `standalone: false` from all 59

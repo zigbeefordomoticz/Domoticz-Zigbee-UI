@@ -6,7 +6,7 @@ import { ApiService } from '@app/services/api.service';
 import { DeviceByName } from '@app/shared/models/device-by-name';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { decodeNodeDescriptor, NodeDescriptor, rollingLqi, rollingRssi } from './node-descriptor';
 
 // Where Blakadder takes a device it does not list yet
@@ -137,7 +137,7 @@ export class DeviceDetailsComponent implements OnInit {
     public modal: NgbActiveModal,
     private apiService: ApiService,
     private clipboard: Clipboard,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService,
     @Inject(LOCALE_ID) private locale: string
   ) {}

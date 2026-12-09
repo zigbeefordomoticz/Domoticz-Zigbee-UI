@@ -5,7 +5,7 @@ import { Plugin } from '@app/shared/models/plugin';
 import { pluginIdentity, PluginIdentity } from '@app/shared/utils/plugin-identity';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { finalize } from 'rxjs';
 
 type UpgradeState = 'idle' | 'running' | 'done' | 'failed';
@@ -32,7 +32,7 @@ export class AdminPluginComponent implements OnInit {
     private apiService: ApiService,
     private headerService: HeaderService,
     private modalService: NgbModal,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {}
 

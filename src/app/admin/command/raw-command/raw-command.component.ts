@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ApiService } from '@app/services/api.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 
 @Component({
   selector: 'app-raw-command',
@@ -14,7 +14,7 @@ export class RawCommandComponent implements OnInit {
   form: FormGroup;
 
   constructor(
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private apiService: ApiService,
     private formBuilder: FormBuilder,
     private translate: TranslateService

@@ -3,7 +3,7 @@ import { ApiService } from '@app/services/api.service';
 import { VersionService } from '@app/services/version-service';
 import { PluginStats } from '@app/shared/models/plugin-stats';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { Observable } from 'rxjs';
 
 @Component({
@@ -28,7 +28,7 @@ export class ReqTopologyComponent {
 
   constructor(
     private apiService: ApiService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService,
     private versionService: VersionService
   ) {}

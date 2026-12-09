@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 
 @Component({
   selector: 'app-erase-pdm',
@@ -15,7 +15,7 @@ export class ErasePdmComponent {
 
   constructor(
     private modalService: NgbModal,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private apiService: ApiService,
     private translate: TranslateService
   ) {}

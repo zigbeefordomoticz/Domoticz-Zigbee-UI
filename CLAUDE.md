@@ -329,7 +329,7 @@ and Italian additions, so the extension's coverage view is incomplete. Adding
 
 - `Logger('Context')` from `@app/core` for scoped logging.
 - `error-handler.interceptor.ts` centralises HTTP error handling; `ApiService`
-  surfaces failures through `ToastrService`.
+  surfaces failures through `ToastService` (`core/toast.service.ts`).
 - The browser Network tab against `/rest-z4d/1/...` is usually the fastest way
   to tell a UI bug from a plugin bug.
 
@@ -394,11 +394,13 @@ Read this before touching `package.json`.
   `@angular-devkit`, `@angular-eslint`, `primeng`, `@primeuix/*`, `ng-bootstrap`,
   `ng-select`, `ngx-*` and `zone.js` move together or not at all.
 
-### Angular 22 is the next step, and it is blocked
+### Angular 22 is the next step: a manual move, planned in #420
 
-Angular 22 is current. This project is deliberately one major behind, for one
-reason: **`ngx-toastr` has no Angular 22 release.** Its latest (20.0.5) peers
-`@angular/core: ^21.0.0`.
+Angular 22 is current. This project is one major behind on purpose: the move
+is a manual `ng update` branch, prepared by changes that land on Angular 21
+first; UI #420 has the plan, the blockers and the order. `ngx-toastr`, which
+has no Angular 22 release, was one of them; toasts now go through our own
+`ToastService` on ng-bootstrap's `NgbToast` (#406).
 
 Expect Dependabot to raise a red Angular 22 version-update pull request in the
 `angular-major` group. **That is not a bug and should not be suppressed** — it is the
@@ -415,7 +417,8 @@ The rest of the ecosystem has already moved, which is worth knowing:
   releases ready.
 
 So the Angular 22 step should be small — one `ng update`, the coupled set moved
-together, and `ng-select` freed from its exact pin. It waits on `ngx-toastr`.
+together, and `ng-select` freed from its exact pin. What it still waits on is
+listed in #420.
 
 ### What the 17 → 21 upgrade taught, for next time
 

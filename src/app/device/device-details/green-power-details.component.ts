@@ -4,7 +4,7 @@ import { DeviceByName } from '@app/shared/models/device-by-name';
 import { ZgpModel } from '@app/shared/models/zgp-pairing';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { whenSeen } from './device-details.component';
 
 // GP Device IDs (Green Power specification), as the plugin's rest_GreenPower.GP_DEVICE_IDS
@@ -65,7 +65,7 @@ export class GreenPowerDetailsComponent implements OnInit {
   constructor(
     public modal: NgbActiveModal,
     private apiService: ApiService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService,
     @Inject(LOCALE_ID) private locale: string
   ) {}

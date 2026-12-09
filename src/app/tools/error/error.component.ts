@@ -5,7 +5,7 @@ import { HeaderService } from '@app/services/header-service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { FileSaverService } from 'ngx-filesaver';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { redact } from '../support-bundle';
 import { pairingOpenAt } from './pairing-open';
 
@@ -61,7 +61,7 @@ export class ErrorComponent implements OnInit {
     private headerService: HeaderService,
     private modalService: NgbModal,
     private fileSaverService: FileSaverService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {}
 

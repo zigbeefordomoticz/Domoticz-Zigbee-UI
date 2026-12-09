@@ -15,7 +15,7 @@ import type {
 } from '@app/shared/models/firmware';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { defer, timer } from 'rxjs';
 import { repeat, retry, tap } from 'rxjs/operators';
 
@@ -79,7 +79,7 @@ export class FirmwareComponent extends UnsubscribeOnDestroyAdapter implements On
   constructor(
     private apiService: ApiService,
     private translate: TranslateService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private modalService: NgbModal
   ) {
     super();

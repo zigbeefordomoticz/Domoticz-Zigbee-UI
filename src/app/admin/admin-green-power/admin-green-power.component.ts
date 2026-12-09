@@ -3,7 +3,7 @@ import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import { ZgpModel, ZgpPairing, ZgpPairingEvent } from '@app/shared/models/zgp-pairing';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { timer } from 'rxjs';
 import { concatMap, filter } from 'rxjs/operators';
 import { pairingLeft } from '../pairing-state.service';
@@ -65,7 +65,7 @@ export class AdminGreenPowerComponent extends UnsubscribeOnDestroyAdapter implem
 
   constructor(
     private apiService: ApiService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {
     super();

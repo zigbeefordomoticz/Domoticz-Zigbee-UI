@@ -43,10 +43,9 @@ updates:
       # Note it arrives through THIS group, not the `angular-major`
       # version-update group below, because Dependabot reaches it as a security fix.
       #
-      # Do not suppress it. It is honest signal: ngx-toastr has no Angular 22
-      # release (its latest peers @angular/core ^21.0.0), so Angular cannot move
-      # yet, and this is the reminder that doing so is the next step. Close the
-      # PR when it appears. See the Angular section of CLAUDE.md.
+      # Do not suppress it. It is honest signal: Angular 22 is a manual move
+      # (plan in UI #420), and this is the reminder that doing so is the next
+      # step. Close the PR when it appears. See the Angular section of CLAUDE.md.
       #
       # This is the same shape as the pre-upgrade problem but a far smaller one:
       # one package bumped rather than five, and no fan-out into per-advisory
@@ -78,8 +77,8 @@ updates:
       #    The two -major groups collect them instead.
       #
       # Expected result: angular, npm-development and npm-production stay
-      # green and mergeable. angular-major is the red Angular 22 PR, blocked
-      # on ngx-toastr (see "Dependency State" in CLAUDE.md); leave it as the
+      # green and mergeable. angular-major is the red Angular 22 PR, a manual
+      # move (see "Dependency State" in CLAUDE.md); leave it as the
       # reminder or close it, but do not suppress it. npm-major collects the
       # remaining majors (eslint, highcharts, ...), each its own piece of work.
       #

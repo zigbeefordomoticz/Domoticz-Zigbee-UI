@@ -4,7 +4,7 @@ import { HeaderService } from '@app/services/header-service';
 import { DeviceByName } from '@app/shared/models/device-by-name';
 import { Setting, Settings } from '@app/shared/models/setting';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { ALL_DEVICES, currentValue, debugSettings, parseMatching, typedValue } from '../debug-state';
 import { ToolsTabsComponent } from '../tools-tabs/tools-tabs.component';
 
@@ -227,7 +227,7 @@ export class DebugSettingsComponent implements OnInit {
   constructor(
     private apiService: ApiService,
     private headerService: HeaderService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {}
 

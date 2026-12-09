@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { CasaiaRow, casaiaUpdate, isModified, isValidIRCode, toCasaiaRows } from './casaia-rows';
 
 @Component({
@@ -19,7 +19,7 @@ export class CasaiaComponent implements OnInit {
 
   constructor(
     private apiService: ApiService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService
   ) {}
 

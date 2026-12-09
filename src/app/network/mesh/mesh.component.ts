@@ -8,7 +8,7 @@ import {
   TopologyTable
 } from '@app/shared/models/topology-scan';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { MeshDeviceType, resolveDeviceType } from './mesh-device-type';
 
 /**
@@ -60,7 +60,7 @@ export class MeshComponent extends UnsubscribeOnDestroyAdapter implements OnInit
 
   constructor(
     private apiService: ApiService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService,
     private cdr: ChangeDetectorRef
   ) {

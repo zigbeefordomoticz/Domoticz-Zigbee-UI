@@ -5,7 +5,7 @@ import { NwkStat } from '@app/shared/models/nwk';
 import { coordinatorChannel } from '@app/shared/utils/plugin-identity';
 import { WifiChannelsService } from '@app/shared/utils/wifi-channels.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '@app/core/toast.service';
 import { forkJoin, interval, Observable, of, Subscription } from 'rxjs';
 import { catchError, switchMap, take } from 'rxjs/operators';
 
@@ -71,7 +71,7 @@ export class NetworkInterferenceComponent extends UnsubscribeOnDestroyAdapter im
 
   constructor(
     private apiService: ApiService,
-    private toastr: ToastrService,
+    private toastr: ToastService,
     private translate: TranslateService,
     public wifi: WifiChannelsService
   ) {
