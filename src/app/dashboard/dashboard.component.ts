@@ -439,7 +439,7 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
 
   private buildSinceStart() {
     const stats = this.pluginStats;
-    const format = (value: number) => (value ?? 0).toLocaleString(this.translateService.currentLang);
+    const format = (value: number) => (value ?? 0).toLocaleString(this.translateService.getCurrentLang());
     this.sinceStart = [
       { label: 'dashboard.since.received', value: format(stats.Received) },
       { label: 'dashboard.since.sent', value: format(stats.Sent) },

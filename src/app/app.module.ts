@@ -5,7 +5,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CoreModule, configureHighchartsExporting } from '@app/core';
 import { SharedModule } from '@app/shared';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import Lara from '@openng/optimus-ui-themes/lara';
 import { provideOptimus } from '@openng/optimus-ui/config';
 import { AppRoutingModule } from './app-routing.module';
@@ -24,7 +24,6 @@ configureHighchartsExporting();
     BrowserModule,
     BrowserAnimationsModule,
     ClipboardModule,
-    TranslateModule.forRoot(),
     NgbModule,
     CoreModule,
     SharedModule,
@@ -33,6 +32,8 @@ configureHighchartsExporting();
     AppRoutingModule
   ],
   providers: [
+    // ngx-translate 16+ replaced TranslateModule.forRoot() with this provider.
+    provideTranslateService(),
     // Deliberately no provideHttpClient() here. CoreModule provides it, ahead
     // of its HttpClient -> HttpService override; calling it again in this
     // module would be flattened afterwards and silently win, dropping the API

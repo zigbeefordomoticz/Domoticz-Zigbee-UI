@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { NgModule, Optional, SkipSelf } from '@angular/core';
 import { RouteReuseStrategy, RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
 import { ApiPrefixInterceptor } from './http/api-prefix.interceptor';
 import { CacheInterceptor } from './http/cache.interceptor';
 import { ErrorHandlerInterceptor } from './http/error-handler.interceptor';
@@ -12,7 +12,7 @@ import { I18nService } from './i18n.service';
 import { RouteReusableStrategy } from './route-reusable-strategy';
 
 @NgModule({
-  imports: [CommonModule, TranslateModule, RouterModule],
+  imports: [CommonModule, TranslatePipe, TranslateDirective, RouterModule],
   providers: [
     I18nService,
     HttpCacheService,

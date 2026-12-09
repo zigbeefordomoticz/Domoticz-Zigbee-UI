@@ -108,7 +108,7 @@ export class TicMeterComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   private get locale(): string {
-    return this.translate.currentLang || 'en-US';
+    return this.translate.getCurrentLang() || 'en-US';
   }
 
   private buildRows(): void {

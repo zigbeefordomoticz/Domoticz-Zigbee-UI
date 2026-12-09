@@ -164,6 +164,6 @@ export class GreenPowerDetailsComponent implements OnInit {
   }
 
   private when(seconds: unknown): { date: string; ago: string } | null {
-    return whenSeen(seconds, this.translate.currentLang || this.locale);
+    return whenSeen(seconds, this.translate.getCurrentLang() || this.locale);
   }
 }

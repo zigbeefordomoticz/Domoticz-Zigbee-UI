@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { RouterModule } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
 import { CustomIconComponent } from './components/custom-icon.component';
 import { ManagementTabsComponent } from './components/management-tabs.component';
 import { WifiOverlapComponent } from './components/wifi-overlap.component';
@@ -17,7 +17,7 @@ import { DialogModule } from '@openng/optimus-ui/dialog';
 import { SliderModule } from '@openng/optimus-ui/slider';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, NgSelectModule, TranslateModule, RouterModule],
+  imports: [CommonModule, FormsModule, NgSelectModule, TranslatePipe, TranslateDirective, RouterModule],
   declarations: [nl2brPipe, HealthLabelPipe, CustomIconComponent, ManagementTabsComponent, WifiOverlapComponent],
   providers: [DatePipe],
   exports: [
@@ -26,7 +26,8 @@ import { SliderModule } from '@openng/optimus-ui/slider';
     FormsModule,
     NgbModule,
     NgSelectModule,
-    TranslateModule,
+    TranslatePipe,
+    TranslateDirective,
     TableModule,
     DialogModule,
     SliderModule,

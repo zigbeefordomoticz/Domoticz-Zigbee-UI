@@ -361,7 +361,7 @@ export class DeviceDetailsComponent implements OnInit {
 
   /** An epoch-seconds time as a short date and time, and how long ago, in the UI language; null for 0 / none. */
   private when(seconds: unknown): { date: string; ago: string } | null {
-    return whenSeen(seconds, this.translate.currentLang || this.locale);
+    return whenSeen(seconds, this.translate.getCurrentLang() || this.locale);
   }
 
   private count(value: unknown): number {
