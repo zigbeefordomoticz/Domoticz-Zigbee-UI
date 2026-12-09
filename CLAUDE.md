@@ -74,7 +74,7 @@ src/
   kept in localStorage `z4d.theme`; an inline script in `index.html` applies
   it before the first paint). Use Bootstrap's `--bs-*` variables or
   `bg-body-*` / `text-body-*` classes, not fixed colours such as `bg-light`
-  or `#fff`. PrimeNG's dark tokens key on the same attribute; charts read the
+  or `#fff`. Optimus UI's dark tokens key on the same attribute; charts read the
   variables when drawn (`shared/chart/chart-theme.ts`) and redraw on a switch;
   dark overrides for `btn-light` and ng-select are at the end of
   `theme/theme.scss`.
@@ -391,8 +391,15 @@ Read this before touching `package.json`.
 - **Security updates are grouped** into one pull request via the `npm-security`
   group rather than one per advisory.
 - **Never move an Angular-coupled package on its own.** Angular,
-  `@angular-devkit`, `@angular-eslint`, `primeng`, `@primeuix/*`, `ng-bootstrap`,
+  `@angular-devkit`, `@angular-eslint`, `@openng/*`, `ng-bootstrap`,
   `ng-select`, `ngx-*` and `zone.js` move together or not at all.
+- **PrimeNG became Optimus UI.** PrimeNG 22 is no longer MIT (PrimeUI licence
+  key, invalid-licence banner), so the components come from
+  [Optimus UI](https://github.com/openng-org/optimus-ui) (`@openng/optimus-ui`,
+  `@openng/optimus-ui-themes`, `@openng/icons`), the MIT community fork of
+  PrimeNG 21: same `p-*` selectors and `.p-*` classes, `provideOptimus()`
+  instead of `providePrimeNG()`. Its 1.x line peers Angular 21 and 2.x Angular
+  22, so it moves with Angular like PrimeNG did. Do not reinstall `primeng`.
 
 ### Angular 22 is the next step: a manual move, planned in #420
 
@@ -413,8 +420,8 @@ The rest of the ecosystem has already moved, which is worth knowing:
   That is the only release in its 23.x line that peers Angular 21; 23.0.1
   through 23.11.0 all peer `^22.0.0`. A caret range resolves to 23.11.0 and
   fails `npm ci` with `ERESOLVE`.
-- `primeng`, `@ng-bootstrap/ng-bootstrap` and `@angular/cdk` all have Angular 22
-  releases ready.
+- `@openng/optimus-ui` (2.x), `@ng-bootstrap/ng-bootstrap` and `@angular/cdk`
+  all have Angular 22 releases ready.
 
 So the Angular 22 step should be small — one `ng update`, the coupled set moved
 together, and `ng-select` freed from its exact pin. What it still waits on is
@@ -436,10 +443,11 @@ Worth reading before attempting 22:
   everything. At each step only three did, and `primeng` was able to skip
   Angular 18 entirely because its 17.x peers `^17 || ^18`.
 - **PrimeNG theming moved twice.** `primeng/resources` (prebuilt CSS, gone in 18) → `@primeng/themes` (19) → `@primeuix/themes` (20+). The repository now
-  uses styled mode: the `Lara` preset via `providePrimeNG()` in
-  `app.module.ts`, with `cssLayer` set to `{ name: 'primeng', order: 'bootstrap,
-primeng' }` so the `@layer bootstrap, primeng` declaration in `main.scss`
-  keeps working. Bootstrap will start winning cascade fights if that is lost.
+  uses styled mode, now through Optimus UI: the `Lara` preset via
+  `provideOptimus()` in `app.module.ts`, with `cssLayer` set to
+  `{ name: 'optimus', order: 'bootstrap, optimus' }` so the
+  `@layer bootstrap, optimus` declaration in `main.scss` keeps working.
+  Bootstrap will start winning cascade fights if that is lost.
 - **Check how a migration interacts with anything this repository overrides.**
   The v18 migration replaced `HttpClientModule` with
   `provideHttpClient(withInterceptorsFromDi())` and appended it to the

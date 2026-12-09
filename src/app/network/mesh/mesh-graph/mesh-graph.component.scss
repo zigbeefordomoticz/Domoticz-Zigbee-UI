@@ -73,7 +73,7 @@ $colour-stale: #ffc107;
   text-align: center;
 }
 
-// PrimeNG's slider puts its root class on the host element and sets no width
+// The Optimus UI (PrimeNG) slider puts its root class on the host element and sets no width
 // of its own, so in a Bootstrap column it has to be told to fill it. Its
 // handles are centred on the track's ends and overhang them, so the track is
 // inset by more than a handle's radius to keep them clear of the frame.

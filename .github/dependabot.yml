@@ -83,9 +83,9 @@ updates:
       # remaining majors (eslint, highcharts, ...), each its own piece of work.
       #
       # The Angular-coupled set is the one AGENTS.md says must move together.
-      # `@primeuix/*` belongs to it: each primeng major pins its own
-      # @primeuix/styles / styled line (primeng 21 -> styles ^2, styled ^0.7;
-      # @primeuix/themes 3 needs styled ^1.2, i.e. primeng 22).
+      # `@openng/*` belongs to it: Optimus UI, the MIT fork of PrimeNG 21,
+      # releases all its packages together, 1.x for Angular 21 and 2.x for
+      # Angular 22.
       # Keep the five lists below identical.
       angular:
         applies-to: version-updates
@@ -96,8 +96,7 @@ updates:
           - '@ng-select/*'
           - '@ngx-translate/*'
           - 'ngx-*'
-          - 'primeng'
-          - '@primeuix/*'
+          - '@openng/*'
           - 'zone.js'
 
       angular-major:
@@ -109,8 +108,7 @@ updates:
           - '@ng-select/*'
           - '@ngx-translate/*'
           - 'ngx-*'
-          - 'primeng'
-          - '@primeuix/*'
+          - '@openng/*'
           - 'zone.js'
 
       npm-development:
@@ -123,8 +121,7 @@ updates:
           - '@ng-select/*'
           - '@ngx-translate/*'
           - 'ngx-*'
-          - 'primeng'
-          - '@primeuix/*'
+          - '@openng/*'
           - 'zone.js'
 
       npm-production:
@@ -137,8 +134,7 @@ updates:
           - '@ng-select/*'
           - '@ngx-translate/*'
           - 'ngx-*'
-          - 'primeng'
-          - '@primeuix/*'
+          - '@openng/*'
           - 'zone.js'
 
       npm-major:
@@ -152,8 +148,7 @@ updates:
           - '@ng-select/*'
           - '@ngx-translate/*'
           - 'ngx-*'
-          - 'primeng'
-          - '@primeuix/*'
+          - '@openng/*'
           - 'zone.js'
 
     # Not a suppression of the kind removed with the Angular 17 pin (see the

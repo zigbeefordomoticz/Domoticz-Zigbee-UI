@@ -6,8 +6,8 @@ import { CoreModule, configureHighchartsExporting } from '@app/core';
 import { SharedModule } from '@app/shared';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
-import Lara from '@primeuix/themes/lara';
-import { providePrimeNG } from 'primeng/config';
+import Lara from '@openng/optimus-ui-themes/lara';
+import { provideOptimus } from '@openng/optimus-ui/config';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { DashboardModule } from './dashboard/dashboard.module';
@@ -37,29 +37,26 @@ configureHighchartsExporting();
     // of its HttpClient -> HttpService override; calling it again in this
     // module would be flattened afterwards and silently win, dropping the API
     // prefix interceptor. See the comment in core.module.ts.
-    // PrimeNG 19 removed the prebuilt CSS themes under primeng/resources that
-    // main.scss used to import, in favour of styled mode generated from a
-    // preset. Lara is the same family as the previous lara-light-blue theme.
-    // The preset package was @primeng/themes for PrimeNG 19 and is
-    // @primeuix/themes from PrimeNG 20 on; 1.2.x matches primeng 20.4.
-    // cssLayer keeps the `@layer bootstrap, primeng` ordering main.scss
-    // declares, so Bootstrap cannot override PrimeNG.
-    providePrimeNG({
-      // ripple was set at runtime through PrimeNGConfig, which PrimeNG 19
-      // removed; it is configuration now.
+    // Optimus UI is the MIT-licensed community fork of PrimeNG 21 (PrimeNG 22
+    // is no longer MIT, UI #420): same components and `p-*` selectors, same
+    // styled-mode theming. Its 1.x line follows Angular 21, 2.x Angular 22.
+    // Lara is the same family as the earlier lara-light-blue theme.
+    // cssLayer keeps the `@layer bootstrap, optimus` ordering main.scss
+    // declares, so Bootstrap cannot override the components.
+    provideOptimus({
       ripple: true,
       theme: {
         preset: Lara,
         options: {
-          // PrimeNG styled mode defaults darkModeSelector to 'system', which
+          // Styled mode defaults darkModeSelector to 'system', which
           // emits every dark token under @media (prefers-color-scheme: dark).
           // The page's theme is not always the system's: the user can force
           // light or dark (core/theme.service.ts), and that choice is
-          // Bootstrap's `data-bs-theme` on <html>. Keying PrimeNG's dark tokens
+          // Bootstrap's `data-bs-theme` on <html>. Keying the dark tokens
           // on the same attribute keeps the tables, inputs and slider in the
           // theme of the rest of the page.
           darkModeSelector: '[data-bs-theme="dark"]',
-          cssLayer: { name: 'primeng', order: 'bootstrap, primeng' }
+          cssLayer: { name: 'optimus', order: 'bootstrap, optimus' }
         }
       }
     })

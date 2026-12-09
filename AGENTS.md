@@ -169,9 +169,13 @@ not treat the dependency set as free to move.
   Angular-coupled set to `angular` / `angular-major` (see the comment block in
   the file).
 - **Never bump an Angular package on its own.** Angular, `@angular-devkit`,
-  `@angular-eslint`, `primeng`, `@primeuix/*`, `ng-bootstrap`, `ng-select`,
+  `@angular-eslint`, `@openng/*`, `ng-bootstrap`, `ng-select`,
   `ngx-*` and `zone.js` move together or not at all. A PR that moves part of
   the set fails `npm ci` with `ERESOLVE`.
+- **The table, slider and dialog components come from Optimus UI**
+  (`@openng/optimus-ui`), the MIT-licensed community fork of PrimeNG 21. Do
+  not bring `primeng` back: from 22 on it is no longer MIT (UI #420). Optimus
+  UI 1.x peers Angular 21, 2.x Angular 22.
 - **`@ng-select/ng-select` is pinned to exactly `23.0.0`** with no range. It is
   the only release in its 23.x line that supports Angular 21. Do not widen it to
   a caret — that resolves to 23.11.0, which requires Angular 22.
