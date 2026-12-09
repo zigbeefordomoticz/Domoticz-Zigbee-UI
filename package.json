@@ -27,7 +27,7 @@
     "@angular/router": "^22.3.2",
     "@fortawesome/fontawesome-free": "^6.5.1",
     "@ng-bootstrap/ng-bootstrap": "^21.0.0",
-    "@ng-select/ng-select": "^23.11.0",
+    "@ng-select/ng-select": "^24.2.3",
     "@ngneat/hotkeys": "^4.0.0",
     "@ngx-translate/core": "^18.1.0",
     "@openng/icons": "^1.0.0",
