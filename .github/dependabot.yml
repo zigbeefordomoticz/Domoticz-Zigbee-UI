@@ -80,18 +80,21 @@ updates:
       # green and mergeable. angular-major is the red Angular 22 PR, a manual
       # move (see "Dependency State" in CLAUDE.md); leave it as the
       # reminder or close it, but do not suppress it. npm-major collects the
-      # remaining majors (eslint, highcharts, ...), each its own piece of work.
+      # remaining majors (highcharts, stylelint, ...), each its own piece of work.
       #
       # The Angular-coupled set is the one AGENTS.md says must move together.
       # `@openng/*` belongs to it: Optimus UI, the MIT fork of PrimeNG 21,
       # releases all its packages together, 1.x for Angular 21 and 2.x for
       # Angular 22.
+      # `angular-eslint` (the flat-config meta-package) is not matched by
+      # '@angular*' and pins `@angular/cli`, so it is listed by name.
       # Keep the five lists below identical.
       angular:
         applies-to: version-updates
         update-types: ['minor', 'patch']
         patterns:
           - '@angular*'
+          - 'angular-eslint'
           - '@ng-bootstrap/*'
           - '@ng-select/*'
           - '@ngx-translate/*'
@@ -104,6 +107,7 @@ updates:
         update-types: ['major']
         patterns:
           - '@angular*'
+          - 'angular-eslint'
           - '@ng-bootstrap/*'
           - '@ng-select/*'
           - '@ngx-translate/*'
@@ -117,6 +121,7 @@ updates:
         dependency-type: 'development'
         exclude-patterns:
           - '@angular*'
+          - 'angular-eslint'
           - '@ng-bootstrap/*'
           - '@ng-select/*'
           - '@ngx-translate/*'
@@ -130,6 +135,7 @@ updates:
         dependency-type: 'production'
         exclude-patterns:
           - '@angular*'
+          - 'angular-eslint'
           - '@ng-bootstrap/*'
           - '@ng-select/*'
           - '@ngx-translate/*'
@@ -144,6 +150,7 @@ updates:
           - '*'
         exclude-patterns:
           - '@angular*'
+          - 'angular-eslint'
           - '@ng-bootstrap/*'
           - '@ng-select/*'
           - '@ngx-translate/*'
