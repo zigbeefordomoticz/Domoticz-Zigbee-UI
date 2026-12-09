@@ -169,8 +169,8 @@ not treat the dependency set as free to move.
   Angular-coupled set to `angular` / `angular-major` (see the comment block in
   the file).
 - **Never bump an Angular package on its own.** Angular, `@angular-devkit`,
-  `@angular-eslint`, `@openng/*`, `ng-bootstrap`, `ng-select`,
-  `ngx-*` and `zone.js` move together or not at all. A PR that moves part of
+  `@angular-eslint` / `angular-eslint`, `@openng/*`, `ng-bootstrap`,
+  `ng-select`, `ngx-*` and `zone.js` move together or not at all. A PR that moves part of
   the set fails `npm ci` with `ERESOLVE`.
 - **The table, slider and dialog components come from Optimus UI**
   (`@openng/optimus-ui`), the MIT-licensed community fork of PrimeNG 21. Do
@@ -183,7 +183,7 @@ not treat the dependency set as free to move.
   Dependabot cannot do it. Dependabot will raise a red Angular 22 pull request
   (`angular-major` group); that is expected signal, not something to suppress.
 - **Two angular-eslint rules are off on purpose** — `prefer-standalone` and
-  `prefer-inject`, with reasons recorded in `.eslintrc.json`. Running
+  `prefer-inject`, with reasons recorded in `eslint.config.js`. Running
   `eslint --fix` on the first would strip `standalone: false` from all 59
   components and break the build.
 

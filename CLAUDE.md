@@ -391,8 +391,9 @@ Read this before touching `package.json`.
 - **Security updates are grouped** into one pull request via the `npm-security`
   group rather than one per advisory.
 - **Never move an Angular-coupled package on its own.** Angular,
-  `@angular-devkit`, `@angular-eslint`, `@openng/*`, `ng-bootstrap`,
-  `ng-select`, `ngx-*` and `zone.js` move together or not at all.
+  `@angular-devkit`, `@angular-eslint` / `angular-eslint`, `@openng/*`,
+  `ng-bootstrap`, `ng-select`, `ngx-*` and `zone.js` move together or not at
+  all.
 - **PrimeNG became Optimus UI.** PrimeNG 22 is no longer MIT (PrimeUI licence
   key, invalid-licence banner), so the components come from
   [Optimus UI](https://github.com/openng-org/optimus-ui) (`@openng/optimus-ui`,
@@ -470,15 +471,14 @@ Worth reading before attempting 22:
   with HTML, check this first.
 
 - **`npm install` triggers the `postinstall` prettier script**, which reformats
-  unrelated files that have drifted — `src/app/about/*.html` and
-  `.eslintrc.json` in particular. Use `npm install --ignore-scripts`, as CI
-  does, or the diff fills with noise. Reverting a whole directory to clean it up
+  unrelated files that have drifted — `src/app/about/*.html` in particular.
+  Use `npm install --ignore-scripts`, as CI does, or the diff fills with noise. Reverting a whole directory to clean it up
   will also throw away that directory's legitimate migration, which happened
   twice during this upgrade.
 
 ### Two angular-eslint rules are switched off on purpose
 
-Both are recorded with their reasons in `.eslintrc.json`. Do not run
+Both are recorded with their reasons in `eslint.config.js`. Do not run
 `eslint --fix` expecting them to be harmless:
 
 - **`prefer-standalone`** (arrived in angular-eslint 19) reports all 59
@@ -489,9 +489,14 @@ Both are recorded with their reasons in `.eslintrc.json`. Do not run
   refactor, not a version bump. The schematic is
   `ng generate @angular/core:inject` if it is ever taken on deliberately.
 
-ESLint itself is still **8.57 with `.eslintrc.json`**. `angular-eslint` 21 peers
-`eslint ^8.57.0 || ^9.0.0 || ^10.0.0`, so the flat-config migration was never
-forced and remains available as its own change.
+ESLint is **10 with a flat config** (`eslint.config.js`, UI #420 Step 1c),
+through the `angular-eslint` meta-package and `typescript-eslint` 8. The
+`.eslintrc.json` / `.eslintignore` files are gone; do not add them back. The
+rule sets are the same as before; `typescript-eslint` 8 renamed some rules
+(`ban-types` became `no-empty-object-type`, `no-unsafe-function-type` and
+`no-wrapper-object-types`), so an `eslint-disable` comment must use the new
+name. `angular-eslint` moves with Angular (it pins `@angular/cli`); ESLint and
+`typescript-eslint` do not.
 
 ### Deprecated packages still in use
 
