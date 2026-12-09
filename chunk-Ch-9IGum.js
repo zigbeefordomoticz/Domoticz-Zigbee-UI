@@ -1,0 +1,74 @@
+import{An as Qe,Br as nx,Bt as Dd,Cr as hi,Dn as Pu,En as PC,Et as $J,Ft as Bv,Jn as Wl,Mr as lL,On as Pv,Ot as $u,Pn as Rv,Qn as YD,Yt as Gn,Zn as Y,Zt as He,ii as xD,in as JE,ir as ZJ,jn as Qu,kt as AD,lr as aL,mr as cL,o,on as J_,pr as by,qt as GR,rn as JD,wt as $,xn as OD,zr as nte,zt as D1}from"./main-74FBOS6Q.js";var J=(n,d)=>d.role;function U(n,d){if(n&1&&(YD(0,`
+        `),Qu(1,`li`,5),aL(2,`translate`),YD(3,`
+      `)),n&2){let r=d.$implicit,a=OD();PC(),Pv(`innerHTML`,cL(2,1,r,a.links),GR)}}function V(n,d){if(n&1&&(YD(0,`
+        `),Pu(1,`li`),YD(2),aL(3,`translate`),Rv(),YD(4,`
+      `)),n&2){let r=d.$implicit,a=OD();PC(2),JD(``,lL(3,2,r.role),` `,a.describe(r))}}var W=[{path:``,component:(()=>{class n{i18nService;apiService;version$;year=(/* @__PURE__ */ new Date()).getFullYear();links={wiki:`https://zigbeefordomoticz.github.io/wiki/`,englishForum:`https://forum.domoticz.com/viewforum.php?f=68`,frenchForum:`https://easydomoticz.com/forum/viewforum.php?f=28`,keybase:`https://keybase.io/team/zigate`,zigate:`https://zigate.fr/`,electrolama:`https://shop.electrolama.com/`,elelabs:`https://elelabs.com/`,casaia:`https://casaia.fr/boutique/`};paypal=`https://www.paypal.com/paypalme/pipiche`;manufacturers=[`about.thanks.lixee`,`about.thanks.electrolama`,`about.thanks.elelabs`,`about.thanks.legrand`,`about.thanks.casaia`];credits=[{role:`about.credits.plugin`,groups:[{names:[`zaraki673`,`Pipiche38`,`2m2`,`d2e2n2o`,`karstenbakker`,`ricky74`,`sbhc68`,`thiklop`,`deufo`,`badz`]}]},{role:`about.credits.webui`,groups:[{names:[`ben33880`]}]},{role:`about.credits.webuiTranslation`,groups:[{names:[`gemies`,`marktn`],language:`nl`},{names:[`martial83`,`hydci`,`jp-keros`],language:`fr`}]},{role:`about.credits.wiki`,groups:[{names:[`Pipiche38`,`jp-keros`]}]},{role:`about.credits.wikiTranslation`,groups:[{names:[`karstenbakker`],language:`nl`},{names:[`jp-keros`,`newturtle`],language:`fr`},{names:[`erwan`],language:`es`}]}];constructor(r,a){this.i18nService=r,this.apiService=a}ngOnInit(){let r=JSON.parse(sessionStorage.getItem(`plugin`));this.version$=this.apiService.getPlugin().pipe($(o),Y(()=>Qe),Dd(r?o(r):``))}describe(r){let a=this.i18nService.language,m=new Intl.ListFormat(a,{type:`conjunction`}),Y=new Intl.DisplayNames(a,{type:`language`});return r.groups.map(b=>{let M=m.format(b.names.map(q=>`@`+q));return b.language?`${M} (${Y.of(b.language)})`:M}).join(`, `)}static ɵfac=function(a){return new(a||n)(He(nx),He(nte))};static ɵcmp=$u({type:n,selectors:[[`app-about`]],standalone:!1,decls:141,vars:17,consts:[[1,`text-center`],[`translate`,``],[1,`far`,`fa-bookmark`],[1,`mt-5`,`row`],[1,`col-sm`,`text-center`],[3,`innerHTML`],[1,`mt-3`,`row`],[`translate`,``,1,`mt-3`],[1,`col-sm-2`],[1,`col-sm`],[`target`,`_blank`,`translate`,``,3,`href`]],template:function(a,m){a&1&&(Pu(0,`div`,0),YD(1,`
+  `),Pu(2,`h1`),YD(3,`
+    `),Pu(4,`span`,1),YD(5,`APP_NAME`),Rv(),YD(6,`
+  `),Rv(),YD(7,`
+  `),Pu(8,`p`),Qu(9,`i`,2),YD(10,` `),Pu(11,`span`,1),YD(12,`Version`),Rv(),YD(13),aL(14,`async`),Rv(),YD(15,`
+`),Rv(),YD(16,`
+`),Pu(17,`div`,3),YD(18,`
+  `),Pu(19,`div`,4),YD(20,`
+    `),Pu(21,`p`,1),YD(22,`about.intro`),Rv(),YD(23,`
+    `),Qu(24,`p`,5),aL(25,`translate`),YD(26,`
+  `),Rv(),YD(27,`
+`),Rv(),YD(28,`
+`),Pu(29,`div`,6),YD(30,`
+  `),Pu(31,`div`,4),YD(32,`
+    `),Pu(33,`h3`,7),YD(34,`about.support.title`),Rv(),YD(35,`
+  `),Rv(),YD(36,`
+`),Rv(),YD(37,`
+`),Pu(38,`div`,6),YD(39,`
+  `),Qu(40,`div`,8),YD(41,`
+  `),Pu(42,`div`,9),YD(43,`
+    `),Pu(44,`ul`),YD(45,`
+      `),Pu(46,`li`,1),YD(47,`about.support.logs`),Rv(),YD(48,`
+      `),Qu(49,`li`,5),aL(50,`translate`),YD(51,`
+    `),Rv(),YD(52,`
+  `),Rv(),YD(53,`
+  `),Qu(54,`div`,8),YD(55,`
+`),Rv(),YD(56,`
+`),Pu(57,`div`,6),YD(58,`
+  `),Pu(59,`div`,4),YD(60,`
+    `),Pu(61,`h3`,7),YD(62,`about.chat.title`),Rv(),YD(63,`
+  `),Rv(),YD(64,`
+`),Rv(),YD(65,`
+`),Pu(66,`div`,6),YD(67,`
+  `),Qu(68,`div`,8),YD(69,`
+  `),Pu(70,`div`,9),YD(71,`
+    `),Pu(72,`p`,1),YD(73,`about.chat.team`),Rv(),YD(74,`
+    `),Qu(75,`p`,5),aL(76,`translate`),YD(77,`
+  `),Rv(),YD(78,`
+  `),Qu(79,`div`,8),YD(80,`
+`),Rv(),YD(81,`
+`),Qu(82,`hr`),YD(83,`
+`),Pu(84,`div`,6),YD(85,`
+  `),Pu(86,`div`,4),YD(87,`
+    `),Pu(88,`h3`,7),YD(89,`about.thanks.title`),Rv(),YD(90,`
+  `),Rv(),YD(91,`
+`),Rv(),YD(92,`
+`),Pu(93,`div`,6),YD(94,`
+  `),Qu(95,`div`,8),YD(96,`
+  `),Pu(97,`div`,9),YD(98,`
+    `),Pu(99,`p`,1),YD(100,`about.thanks.manufacturers`),Rv(),YD(101,`
+    `),Pu(102,`ul`),YD(103,`
+      `),AD(104,U,4,4,null,null,J_),Rv(),YD(106,`
+    `),Pu(107,`p`,1),YD(108,`about.thanks.contributors`),Rv(),YD(109,`
+    `),Pu(110,`ul`),YD(111,`
+      `),AD(112,V,5,4,null,null,J),Rv(),YD(114,`
+    `),Pu(115,`p`,1),YD(116,`about.thanks.community`),Rv(),YD(117,`
+    `),Pu(118,`p`,1),YD(119,`about.thanks.donors`),Rv(),YD(120,`
+  `),Rv(),YD(121,`
+  `),Qu(122,`div`,8),YD(123,`
+`),Rv(),YD(124,`
+`),Pu(125,`div`,6),YD(126,`
+  `),Pu(127,`div`,4),YD(128,`
+    `),Pu(129,`a`,10),YD(130,`about.donate`),Rv(),YD(131,`
+  `),Rv(),YD(132,`
+`),Rv(),YD(133,`
+
+`),Qu(134,`hr`),YD(135,`
+`),Pu(136,`div`,0),YD(137),Rv(),YD(138,`
+`),Qu(139,`br`),YD(140,`
+`)),a&2&&(PC(13),Bv(` `,lL(14,6,m.version$)),PC(11),Pv(`innerHTML`,cL(25,8,`about.wiki`,m.links),GR),PC(25),Pv(`innerHTML`,cL(50,11,`about.support.forum`,m.links),GR),PC(26),Pv(`innerHTML`,cL(76,14,`about.chat.keybase`,m.links),GR),PC(29),xD(m.manufacturers),PC(8),xD(m.credits),PC(17),Pv(`href`,m.paypal,JE),PC(8),Bv(`@pipiche38 - 2018 - `,m.year))},dependencies:[$J,D1,ZJ],encapsulation:2,changeDetection:1})}return n})(),data:{title:`About`}}];var O=(()=>{class n{static ɵfac=function(a){return new(a||n)};static ɵmod=hi({type:n});static ɵinj=Gn({imports:[by.forChild(W),by]})}return n})();var ce=(()=>{class n{static ɵfac=function(a){return new(a||n)};static ɵmod=hi({type:n});static ɵinj=Gn({imports:[Wl,O]})}return n})();export{ce as AboutModule};
