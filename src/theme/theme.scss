@@ -26,6 +26,13 @@ $switch-thumb-padding: 2px !default;
 $switch-focus-box-shadow: 0 0 0 $input-btn-focus-width rgba(map.get($theme-colors, "primary"), 0.25);
 $switch-transition: 0.2s all !default;
 
+// Font Awesome 7 gives every icon a fixed 1.25em box (Font Awesome 6 sized
+// each icon to its glyph). The layout was built on 6's widths, so keep them;
+// `fa-fw` sets --fa-width on its own element and still fixes the width.
+:root {
+  --fa-width: auto;
+}
+
 .switch {
   font-size: $font-size-base;
   position: relative;
