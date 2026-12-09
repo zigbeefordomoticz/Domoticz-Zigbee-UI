@@ -8,9 +8,11 @@ import {
   OnChanges,
   SimpleChanges,
   ViewChild,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
+  effect
 } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { Theme, ThemeService } from '@app/core/theme.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import {
   TopologyRelationship,
@@ -57,6 +59,17 @@ const COLOUR_END_DEVICE = '#20c997';
 const COLOUR_UNKNOWN = '#868e96';
 
 const COLOUR_STALE = '#ffc107';
+
+/**
+ * The graph's own neutrals, per theme: node border, label text, the chip
+ * behind a label, and the border of the selected node. Light is Bootstrap's
+ * light body; dark is its dark body ($body-color-dark / $body-bg-dark), so
+ * the graph sits on the page's background instead of a white panel.
+ */
+const GRAPH_NEUTRALS: Record<Theme, { border: string; label: string; chip: string; selected: string }> = {
+  light: { border: '#495057', label: '#212529', chip: '#fff', selected: '#212529' },
+  dark: { border: '#adb5bd', label: '#dee2e6', chip: '#212529', selected: '#dee2e6' }
+};
 
 /** Health values of `/zdevice-name`, which the scan repeats per node. */
 
@@ -210,9 +223,15 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
     private formBuilder: FormBuilder,
     private translate: TranslateService,
     private zone: NgZone,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private themeService: ThemeService
   ) {
     super();
+    // Restyle a drawn graph when the theme changes; layout and zoom are kept.
+    effect(() => {
+      this.themeService.theme();
+      this.cy?.style(this.stylesheet());
+    });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -937,6 +956,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
   }
 
   private stylesheet(): cytoscape.StylesheetJson {
+    const neutral = GRAPH_NEUTRALS[this.themeService.theme()];
     return [
       {
         selector: 'node',
@@ -944,7 +964,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
           shape: 'ellipse',
           'background-color': COLOUR_UNKNOWN,
           'border-width': 2,
-          'border-color': '#495057',
+          'border-color': neutral.border,
           width: 22,
           height: 22,
           label: 'data(label)',
@@ -952,10 +972,10 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
           'font-size': 9,
           'text-valign': 'bottom',
           'text-margin-y': 3,
-          'text-background-color': '#fff',
+          'text-background-color': neutral.chip,
           'text-background-opacity': 0.75,
           'text-background-padding': '1px',
-          color: '#212529'
+          color: neutral.label
         }
       },
       // Shape and fill say what a node is; the border says how it is doing.
@@ -1088,7 +1108,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
         style: { 'border-color': COLOUR_PATH, 'border-width': 4, 'border-style': 'solid', 'z-index': 100 }
       },
 
-      { selector: 'node:selected', style: { 'border-color': '#212529', 'border-width': 4 } },
+      { selector: 'node:selected', style: { 'border-color': neutral.selected, 'border-width': 4 } },
       { selector: 'edge:selected', style: { opacity: 1, width: 5 } },
       { selector: '.highlighted', style: { opacity: 1, 'font-weight': 'bold' } },
       { selector: '.faded', style: { opacity: 0.12, 'text-opacity': 0 } },
