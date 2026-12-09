@@ -10,23 +10,23 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "noImplicitAny": true,
-    "ignoreDeprecations": "5.0",
+    "strict": false,
     "target": "ES2022",
     "typeRoots": ["node_modules/@types"],
-    "baseUrl": "src",
     "paths": {
-      "@app/*": ["app/*"],
-      "@core": ["app/@core"],
-      "@core/*": ["app/@core/*"],
-      "@shared": ["app/@shared"],
-      "@shared/*": ["app/@shared/*"],
-      "@env/*": ["environments/*"]
+      "@app/*": ["./src/app/*"],
+      "@core": ["./src/app/@core"],
+      "@core/*": ["./src/app/@core/*"],
+      "@shared": ["./src/app/@shared"],
+      "@shared/*": ["./src/app/@shared/*"],
+      "@env/*": ["./src/environments/*"]
     }
   },
   "exclude": ["src/**/*.spec.ts", "worklog"],
   "angularCompilerOptions": {
     "fullTemplateTypeCheck": true,
     "strictInjectionParameters": true,
-    "preserveWhitespaces": true
+    "preserveWhitespaces": true,
+    "strictTemplates": false
   }
 }

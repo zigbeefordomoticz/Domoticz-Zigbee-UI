@@ -18,7 +18,7 @@
         <div class="order-first p-2 text-white ms-2">
           <span translate="dashboard.health.starttime"></span
           >{{
-            fork.pluginStats?.StartTime * 1000
+            $safeNavigationMigration(fork.pluginStats?.StartTime) * 1000
               | date
                 : 'dd/MM/yyyy
             HH:mm:ss'

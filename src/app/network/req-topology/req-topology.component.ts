@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { VersionService } from '@app/services/version-service';
 import { PluginStats } from '@app/shared/models/plugin-stats';
@@ -10,6 +10,7 @@ import { Observable } from 'rxjs';
   selector: 'app-req-topology',
   templateUrl: './req-topology.component.html',
   styleUrls: ['./req-topology.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ReqTopologyComponent {

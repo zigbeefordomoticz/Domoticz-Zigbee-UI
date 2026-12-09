@@ -1,4 +1,4 @@
-import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { HeaderService } from '@app/services/header-service';
 import { Setting, Settings } from '@app/shared/models/setting';
@@ -88,6 +88,7 @@ const MODE_KEY = 'z4d.settings.mode';
   selector: 'app-settings',
   templateUrl: './settings.component.html',
   styleUrls: ['../shared/page-tabs.scss', './settings.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SettingsComponent implements OnInit {

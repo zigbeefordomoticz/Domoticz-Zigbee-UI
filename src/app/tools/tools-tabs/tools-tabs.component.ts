@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { HeaderService } from '@app/services/header-service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
@@ -15,6 +15,7 @@ import { debugState, DebugState } from '../debug-state';
   selector: 'app-tools-tabs',
   templateUrl: './tools-tabs.component.html',
   styleUrls: ['../../shared/page-tabs.scss', './tools-tabs.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ToolsTabsComponent extends UnsubscribeOnDestroyAdapter implements OnInit {

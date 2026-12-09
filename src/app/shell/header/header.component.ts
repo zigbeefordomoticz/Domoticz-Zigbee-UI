@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { I18nService, Language, THEME_PREFERENCES, ThemePreference, ThemeService } from '@app/core';
 import { HeaderService } from '@app/services/header-service';
@@ -17,6 +17,7 @@ import { Setting } from '../../shared/models/setting';
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnInit {

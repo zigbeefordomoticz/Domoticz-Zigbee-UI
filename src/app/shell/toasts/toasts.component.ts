@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Toast, ToastService, ToastType } from '@app/core/toast.service';
 
 /** Milliseconds a toast stays, as ngx-toastr's timeOut did. */
@@ -19,6 +19,7 @@ const ICONS: Record<ToastType, string> = {
   selector: 'app-toasts',
   templateUrl: './toasts.component.html',
   styleUrls: ['./toasts.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ToastsComponent {

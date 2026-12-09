@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { TopologyScanSummary } from '@app/shared/models/topology-scan';
 import { countDevices, isDisabled } from '@app/shared/utils/device-state';
@@ -17,6 +17,7 @@ import { coordinatorTone, devicesTone, Tone } from '@app/shared/utils/status-ton
   selector: 'app-network-tabs',
   templateUrl: './network-tabs.component.html',
   styleUrls: ['../../shared/page-tabs.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class NetworkTabsComponent implements OnInit {

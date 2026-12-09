@@ -439,7 +439,10 @@
 
           @if (confirmDelete) {
             <div class="confirm-row danger" role="alertdialog">
-              <span>{{ 'group.page.delete.confirm' | translate: { name: selectedRow?.group.GroupName } }}</span>
+              <span>{{
+                'group.page.delete.confirm'
+                  | translate: { name: $safeNavigationMigration(selectedRow?.group.GroupName) }
+              }}</span>
               <span class="d-flex gap-2">
                 <button type="button" class="btn btn-outline-secondary btn-sm" (click)="confirmDelete = false">
                   {{ 'group.page.cancel' | translate }}

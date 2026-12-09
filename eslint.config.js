@@ -36,6 +36,14 @@ module.exports = defineConfig([
       // schematic to do it is `ng generate @angular/core:inject` if it is
       // ever taken on as its own change.
       '@angular-eslint/prefer-inject': 'off',
+      // Angular 22 made OnPush the default change detection. The v22
+      // migration therefore set `ChangeDetectionStrategy.Eager` on every
+      // component, which keeps Angular 21's behaviour, and angular-eslint 22
+      // reports each of them. The components assign fields inside
+      // subscriptions and rely on zone.js to redraw: under OnPush those
+      // screens would silently stop updating. Moving to OnPush (with signals
+      // or markForCheck) is a project of its own, component by component.
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
       '@angular-eslint/component-class-suffix': [
         'error',
         {

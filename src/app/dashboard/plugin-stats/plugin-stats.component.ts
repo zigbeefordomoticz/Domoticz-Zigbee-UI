@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import { PluginStats } from '@app/shared/models/plugin-stats';
@@ -9,6 +9,7 @@ import { Chart } from '@app/shared/chart';
   selector: 'app-plugin-stats',
   templateUrl: './plugin-stats.component.html',
   styleUrls: ['./plugin-stats.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class PluginStatsComponent extends UnsubscribeOnDestroyAdapter implements OnInit {

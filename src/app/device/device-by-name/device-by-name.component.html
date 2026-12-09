@@ -67,7 +67,7 @@
                 type="search"
                 class="form-control"
                 (input)="dt1.filterGlobal($event.target.value, 'contains')"
-                [value]="$any(dt1.filters['global'])?.value"
+                [value]="$safeNavigationMigration($any(dt1.filters['global'])?.value)"
                 [attr.aria-label]="'device.byname.search' | translate"
                 placeholder="{{ 'device.byname.search' | translate }}" />
             </div>

@@ -3,7 +3,7 @@
 # Zigbee for Domoticz — Web UI
 
 The web user interface for the [Zigbee for Domoticz](https://github.com/zigbeefordomoticz/Domoticz-Zigbee)
-plugin: an Angular 21 single-page application for managing a Zigbee network from
+plugin: an Angular 22 single-page application for managing a Zigbee network from
 Domoticz — devices, groups, topology, firmware updates over the air, plugin
 settings and diagnostics.
 
@@ -32,8 +32,8 @@ plugin serves the UI from.
 
 ## Requirements
 
-- **Node.js 22** — the version CI builds with. Angular 21 requires
-  `^20.19.0 || ^22.12.0 || >=24.0.0`; Node 20 reached end of life in April 2026.
+- **Node.js 22** — the version CI builds with. Angular 22 requires
+  `^22.22.3 || ^24.15.0 || >=26.0.0`; Node 20 reached end of life in April 2026.
 - npm 10 or later.
 
 ## Getting started

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { HeaderService } from '@app/services/header-service';
 import { Plugin } from '@app/shared/models/plugin';
@@ -20,6 +20,7 @@ type UpgradeState = 'idle' | 'running' | 'done' | 'failed';
   selector: 'app-admin-plugin',
   templateUrl: './admin-plugin.component.html',
   styleUrls: ['./admin-plugin.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AdminPluginComponent implements OnInit {

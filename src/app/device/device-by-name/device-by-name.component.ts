@@ -1,4 +1,14 @@
-import { Component, ElementRef, Input, OnChanges, OnInit, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Input,
+  OnChanges,
+  OnInit,
+  SimpleChanges,
+  TemplateRef,
+  ViewChild,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { Logger } from '@app/core';
 import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
@@ -92,6 +102,7 @@ interface DeviceRow {
   selector: 'app-device-by-name',
   templateUrl: './device-by-name.component.html',
   styleUrls: ['../../shared/page-tabs.scss', './device-by-name.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implements OnChanges, OnInit {

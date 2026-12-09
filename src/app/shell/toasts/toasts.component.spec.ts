@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ToastService } from '@app/core/toast.service';
 import { NgbConfig } from '@ng-bootstrap/ng-bootstrap';
@@ -8,6 +8,7 @@ import { TOAST_DELAY } from './toasts.component';
 
 @Component({
   template: '<app-toasts></app-toasts>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ShellModule]
 })
 class HostComponent {}

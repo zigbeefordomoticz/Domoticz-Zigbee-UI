@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { HeaderService } from '@app/services/header-service';
 import { pluginLabel } from '@app/shared/utils/plugin-identity';
 import { environment } from '@env/environment';
@@ -34,6 +34,7 @@ const STATUS_BAR_HEIGHT = '--z4d-status-bar-height';
   selector: 'app-version',
   templateUrl: './version.component.html',
   styleUrls: ['./version.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class VersionComponent extends UnsubscribeOnDestroyAdapter implements OnInit, OnDestroy {

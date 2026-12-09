@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import { ZDevices } from '@app/shared/models/device';
@@ -47,6 +47,7 @@ interface JoinedDevice {
   selector: 'app-admin-provisioning',
   templateUrl: './admin-provisioning.component.html',
   styleUrls: ['./admin-provisioning.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AdminProvisioningComponent extends UnsubscribeOnDestroyAdapter implements OnInit {

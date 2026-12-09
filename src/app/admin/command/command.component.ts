@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { Capabilities } from '@app/shared/models/capabilities';
 import { ZDevices } from '@app/shared/models/device';
@@ -30,6 +30,7 @@ interface SentCommand {
   selector: 'app-command',
   templateUrl: './command.component.html',
   styleUrls: ['./command.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class CommandComponent implements OnInit {

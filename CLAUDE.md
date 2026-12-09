@@ -13,7 +13,7 @@ most often.
 
 ## Project Overview
 
-`Domoticz-Zigbee-UI` is the Angular 21 web interface for the
+`Domoticz-Zigbee-UI` is the Angular 22 web interface for the
 [Zigbee for Domoticz](https://github.com/zigbeefordomoticz/Domoticz-Zigbee)
 plugin. It is a pure client: every piece of data comes from the plugin's REST
 API, and the repository contains no Zigbee, Domoticz or device logic.
@@ -103,7 +103,7 @@ src/
 npm install
 ```
 
-**Node.js 22.** Angular 21 requires `^20.19.0 || ^22.12.0 || >=24.0.0`, and CI
+**Node.js 22.** Angular 22 requires `^22.22.3 || ^24.15.0 || >=26.0.0`, and CI
 builds on 22. Node 20 reached end of life on 2026-04-30; do not use it.
 
 > **A local build's output is not comparable to CI's.** On a newer Node the
@@ -339,13 +339,16 @@ and Italian additions, so the extension's coverage view is incomplete. Adding
 
 Read this before touching `package.json`.
 
-- **Angular 21.2, on Node 22.** The 17 → 21 upgrade landed in October 2026 as
-  five pull requests (#259, #260, #261, #262 and the merge to `beta`).
+- **Angular 22.3, on Node 22 and TypeScript 6.0.** The 17 → 21 upgrade landed
+  in October 2026 as five pull requests (#259, #260, #261, #262 and the merge
+  to `beta`); 21 → 22 in December 2026, one manual `ng update` prepared by the
+  Step 1 pull requests of #420 (see below).
 - **There are no open advisories against `@angular/core`, `common`, `compiler`
   or `router`.** That was the point of the upgrade, and it worked. Before it
   there were 23.
-- **Most new advisories can be fixed on Angular 21.** On 2026-10-31, all 26
-  open Dependabot alerts were cleared without Angular 22, as follows:
+- **Most new advisories can be fixed within the current Angular major.** On
+  2026-10-31, all 26 open Dependabot alerts were cleared on Angular 21,
+  without Angular 22, as follows:
   - `@angular/cli` and `@angular-devkit/build-angular` 21.2.26 → 21.2.29
     brought `vite` 7.3.7, `undici` 7.30.1 and `@modelcontextprotocol/sdk`
     1.32.1.
@@ -402,35 +405,51 @@ Read this before touching `package.json`.
   instead of `providePrimeNG()`. Its 1.x line peers Angular 21 and 2.x Angular
   22, so it moves with Angular like PrimeNG did. Do not reinstall `primeng`.
 
-### Angular 22 is the next step: a manual move, planned in #420
+### Angular 22: what the move changed (#420)
 
-Angular 22 is current. This project is one major behind on purpose: the move
-is a manual `ng update` branch, prepared by changes that land on Angular 21
-first; UI #420 has the plan, the blockers and the order. `ngx-toastr`, which
-has no Angular 22 release, was one of them; toasts now go through our own
-`ToastService` on ng-bootstrap's `NgbToast` (#406).
+Done as one `ng update` with every Angular-coupled package pinned on the
+command line (`@angular/core`, `cli`, `cdk`, `@angular-eslint/schematics`,
+`ng-bootstrap`, `ng-select`, `@openng/optimus-ui`), after the Step 1 pull
+requests had removed what had no Angular 22 release (ngx-toastr,
+`angular-highcharts`, `@swimlane/ngx-charts`, PrimeNG's licence change). What
+it left in the code, all on purpose:
 
-Expect Dependabot to raise a red Angular 22 version-update pull request in the
-`angular-major` group. **That is not a bug and should not be suppressed** — it is the
-reminder that this is the next piece of work. Close it, or leave it, but do not
-add an `ignore` entry for it.
-
-The rest of the ecosystem has already moved, which is worth knowing:
-
-- `@ng-select/ng-select` is pinned to **exactly `23.0.0`**, with no range.
-  That is the only release in its 23.x line that peers Angular 21; 23.0.1
-  through 23.11.0 all peer `^22.0.0`. A caret range resolves to 23.11.0 and
-  fails `npm ci` with `ERESOLVE`.
-- `@openng/optimus-ui` (2.x), `@ng-bootstrap/ng-bootstrap` and `@angular/cdk`
-  all have Angular 22 releases ready.
-
-So the Angular 22 step should be small — one `ng update`, the coupled set moved
-together, and `ng-select` freed from its exact pin. What it still waits on is
-listed in #420.
+- **`changeDetection: ChangeDetectionStrategy.Eager` on every component.**
+  Angular 22 made OnPush the default; the migration pinned the old behaviour.
+  The components assign fields in subscriptions and rely on zone.js, so do not
+  remove it, and keep it on new components until a component is converted to
+  OnPush (signals or `markForCheck`) on purpose. angular-eslint 22's
+  `prefer-on-push-component-change-detection` is off in `eslint.config.js`
+  for that reason.
+- **`$safeNavigationMigration(...)` in three templates** (device-by-name,
+  group, version). Angular 22's `?.` yields `undefined` where 21 yielded
+  `null`; the wrapper keeps `null` where it reaches a pipe or arithmetic.
+- **`provideHttpClient(withXhr(), withInterceptorsFromDi())`** in
+  `core.module.ts`: Angular 22 defaults to the fetch backend; `withXhr()`
+  keeps XHR. The provider is still listed before the `HttpClient` override
+  (see the #265 lesson below).
+- **`tsconfig.app.json`:** `"strictTemplates": false` (Angular 22 turned it
+  on by default) and `"strict": false` (TypeScript 6.0 turned it on by
+  default, ~150 errors). Both keep the Angular 21 / TypeScript 5.9 checking;
+  turning either on is its own change. `baseUrl` is gone (deprecated in
+  TypeScript 6.0, removed in 7): `paths` are relative to the file, and
+  imports use `@app/...`, never a bare `app/...`. `tsconfig.spec.json` lists
+  `"types": ["node"]`, because TypeScript 6.0 no longer loads every
+  `@types/*` package.
+- **`@ng-select/ng-select` is `^23.11.0`, not 24.** 23.11.0 is ng-select's
+  "safe" 23 line for Angular 22. 24.0 renders the dropdown in a CDK overlay,
+  which breaks the `ng-select .ng-dropdown-panel` rules of `theme/theme.scss`;
+  moving to 24 is its own change, with a look at every select in light and
+  dark.
+- **`ngx-color-picker` was removed.** It was imported but never used, and 16.x
+  calls `ComponentFactoryResolver`, which Angular 22 removed.
+- The webpack `browser` builder still works on 22 but is deprecated. Moving to
+  `@angular/build:application` changes the `dist/` layout the plugin serves,
+  so it is its own change; `ng update` lists it as an optional migration.
 
 ### What the 17 → 21 upgrade taught, for next time
 
-Worth reading before attempting 22:
+Worth reading before the next Angular major (they held for 22):
 
 - **Pin every `@angular/*` package to an exact version** on the `ng update`
   command line. Pinning only `core` and `cli` let the others resolve to the
@@ -476,9 +495,9 @@ Worth reading before attempting 22:
   will also throw away that directory's legitimate migration, which happened
   twice during this upgrade.
 
-### Two angular-eslint rules are switched off on purpose
+### Three angular-eslint rules are switched off on purpose
 
-Both are recorded with their reasons in `eslint.config.js`. Do not run
+All three are recorded with their reasons in `eslint.config.js`. Do not run
 `eslint --fix` expecting them to be harmless:
 
 - **`prefer-standalone`** (arrived in angular-eslint 19) reports all 59
@@ -488,6 +507,10 @@ Both are recorded with their reasons in `eslint.config.js`. Do not run
   injection sites across 52 files. Converting them is a codebase-wide style
   refactor, not a version bump. The schematic is
   `ng generate @angular/core:inject` if it is ever taken on deliberately.
+- **`prefer-on-push-component-change-detection`** (angular-eslint 22) reports
+  the `ChangeDetectionStrategy.Eager` the Angular 22 migration set on all 55
+  components to keep zone.js-driven change detection. See "Angular 22: what
+  the move changed" above.
 
 ESLint is **10 with a flat config** (`eslint.config.js`, UI #420 Step 1c),
 through the `angular-eslint` meta-package and `typescript-eslint` 8. The
@@ -535,6 +558,6 @@ It blocks nothing and is its own small change:
 
 - Default / integration branch: `beta` (deploys on push)
 - Published branch: `gh-pages`
-- Angular: 21.2
+- Angular: 22.3
 - Node: 22
 - Languages: en-US, fr-FR, de-DE, it-IT, nl-NL, es-ES

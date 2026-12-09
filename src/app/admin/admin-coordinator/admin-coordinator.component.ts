@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { Plugin } from '@app/shared/models/plugin';
 import { coordinatorChannel } from '@app/shared/utils/plugin-identity';
@@ -31,6 +31,7 @@ interface ChannelBar {
   selector: 'app-admin-coordinator',
   templateUrl: './admin-coordinator.component.html',
   styleUrls: ['./admin-coordinator.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AdminCoordinatorComponent implements OnInit {

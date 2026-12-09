@@ -1,4 +1,14 @@
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnDestroy,
+  OnInit,
+  Output,
+  SimpleChanges,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import {
@@ -23,6 +33,7 @@ const HIDE_EMPTY_KEY = 'z4d.tic.hideEmpty';
   selector: 'app-tic-meter',
   templateUrl: './tic-meter.component.html',
   styleUrls: ['./tic-meter.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TicMeterComponent implements OnInit, OnChanges, OnDestroy {

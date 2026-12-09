@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { GroupEndpoint } from '@app/shared/models/group';
 import { Scene, SceneDevice, SceneMember } from '@app/shared/models/scene';
 import { TranslateService } from '@ngx-translate/core';
@@ -18,6 +18,7 @@ const KNOWN_MEMBER_ERRORS = ['timeout', 'interrupted', 'absent', '89'];
   selector: 'app-scene-members',
   templateUrl: './scene-members.component.html',
   styleUrls: ['./scene-members.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SceneMembersComponent {

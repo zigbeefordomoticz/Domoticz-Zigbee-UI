@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { HeaderService } from '@app/services/header-service';
 import { DeviceByName } from '@app/shared/models/device-by-name';
@@ -206,6 +206,7 @@ interface Category {
   selector: 'app-debug-settings',
   templateUrl: './debug-settings.component.html',
   styleUrls: ['./debug-settings.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DebugSettingsComponent implements OnInit {

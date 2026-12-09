@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import {
@@ -25,6 +25,7 @@ import { MeshDeviceType, resolveDeviceType } from './mesh-device-type';
   selector: 'app-mesh',
   templateUrl: './mesh.component.html',
   styleUrls: ['./mesh.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class MeshComponent extends UnsubscribeOnDestroyAdapter implements OnInit {

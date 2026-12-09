@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { GroupEndpoint } from '@app/shared/models/group';
 import { SceneDevice } from '@app/shared/models/scene';
 import { sceneDeviceLabel, sceneMemberKey } from './scene-helpers';
@@ -12,6 +12,7 @@ import { sceneDeviceLabel, sceneMemberKey } from './scene-helpers';
   selector: 'app-scene-device-picker',
   templateUrl: './scene-device-picker.component.html',
   styleUrls: ['./scene-device-picker.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SceneDevicePickerComponent {

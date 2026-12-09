@@ -29,7 +29,7 @@ Before writing or proposing any code change, verify ALL of the following:
 
 ### Environment
 
-- [ ] Node.js **22** (Angular 21 needs `^20.19.0 || ^22.12.0 || >=24.0.0`; CI builds on 22; Node 20 is end-of-life)
+- [ ] Node.js **22** (Angular 22 needs `^22.22.3 || ^24.15.0 || >=26.0.0`; CI builds on 22; Node 20 is end-of-life)
 - [ ] Target branch is `beta`
 - [ ] `npm run lint` passes
 - [ ] `npm run test:ci` passes
@@ -62,7 +62,7 @@ Before writing or proposing any code change, verify ALL of the following:
 
 ## 📌 Project Overview
 
-- **What it is:** an Angular 21 single-page application, served by the plugin at
+- **What it is:** an Angular 22 single-page application, served by the plugin at
   `/z4d/`.
 - **What it is not:** it contains no Zigbee logic, no Domoticz integration and
   no device handling. It is a client of the plugin's REST API.
@@ -140,12 +140,13 @@ Rules:
 
 ## 📦 Dependency Discipline
 
-Angular was upgraded 17 → 21 in October 2026. The state below is current; do
-not treat the dependency set as free to move.
+Angular was upgraded 17 → 21 in October 2026 and 21 → 22 in December 2026.
+The state below is current; do not treat the dependency set as free to move.
 
-- Angular is at **21.2** on **Node 22**. There are **no open advisories against
-  `@angular/core`, `common`, `compiler` or `router`**.
-- **Most new advisories can be fixed without Angular 22.** Check each one: an
+- Angular is at **22.3** on **Node 22**, with TypeScript **6.0**. There are
+  **no open advisories against `@angular/core`, `common`, `compiler` or
+  `router`**.
+- **Most new advisories can be fixed without an Angular major.** Check each one: an
   Angular **patch** release (`@angular/cli`, `@angular-devkit/build-angular`)
   or an in-range `npm update <pkg>` usually clears it. Dependabot's grouped
   security PR often cannot install, because it reaches for a major
@@ -170,20 +171,25 @@ not treat the dependency set as free to move.
   the file).
 - **Never bump an Angular package on its own.** Angular, `@angular-devkit`,
   `@angular-eslint` / `angular-eslint`, `@openng/*`, `ng-bootstrap`,
-  `ng-select`, `ngx-*` and `zone.js` move together or not at all. A PR that moves part of
-  the set fails `npm ci` with `ERESOLVE`.
+  `ng-select`, `ngx-*` and `zone.js` move together or not at all. A PR that
+  moves part of the set fails `npm ci` with `ERESOLVE`.
 - **The table, slider and dialog components come from Optimus UI**
   (`@openng/optimus-ui`), the MIT-licensed community fork of PrimeNG 21. Do
   not bring `primeng` back: from 22 on it is no longer MIT (UI #420). Optimus
-  UI 1.x peers Angular 21, 2.x Angular 22.
-- **`@ng-select/ng-select` is pinned to exactly `23.0.0`** with no range. It is
-  the only release in its 23.x line that supports Angular 21. Do not widen it to
-  a caret — that resolves to 23.11.0, which requires Angular 22.
-- **Angular 22 is the next step**, a manual `ng update` planned in UI #420;
-  Dependabot cannot do it. Dependabot will raise a red Angular 22 pull request
-  (`angular-major` group); that is expected signal, not something to suppress.
-- **Two angular-eslint rules are off on purpose** — `prefer-standalone` and
-  `prefer-inject`, with reasons recorded in `eslint.config.js`. Running
+  UI 2.x peers Angular 22.
+- **`@ng-select/ng-select` stays on `^23.11.0`**, its pre-overlay line for
+  Angular 22. 24.x renders the dropdown in a CDK overlay, which breaks the
+  ng-select rules in `theme/theme.scss`; moving to it is its own change.
+- **Angular majors are manual `ng update` branches**, every coupled package
+  pinned on the command line (see `CLAUDE.md`). Dependabot cannot do them; its
+  red `angular-major` pull request is the reminder, not something to suppress.
+- **Keep `ChangeDetectionStrategy.Eager`** on components (Angular 22 defaults
+  to OnPush, and these components depend on zone.js), and keep
+  `"strict": false` / `"strictTemplates": false` in `tsconfig.app.json`.
+  Changing any of them is its own change.
+- **Three angular-eslint rules are off on purpose** — `prefer-standalone`,
+  `prefer-inject` and `prefer-on-push-component-change-detection`, with
+  reasons recorded in `eslint.config.js`. Running
   `eslint --fix` on the first would strip `standalone: false` from all 59
   components and break the build.
 

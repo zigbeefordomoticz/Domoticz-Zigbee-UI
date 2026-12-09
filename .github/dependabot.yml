@@ -32,20 +32,15 @@ updates:
       # The group forms normally again, and it does raise PRs. #264 appeared
       # within minutes of the upgrade reaching beta.
       #
-      # Expect those PRs to be red until Angular 22. The remaining advisories
-      # are development-scope and most trace back to braces, whose latest
-      # release (3.0.3) is itself the vulnerable one, so there is nothing to
-      # offer for those -- `npm audit fix` clears zero. Where a fix path does
-      # exist it runs through @angular-devkit/build-angular 22, which cannot
-      # install against Angular 21. #264 was exactly that: a one-line bump of
-      # build-angular from 21.2.26 to 22.2.2, failing npm ci with ERESOLVE.
+      # Such a PR is red when its fix path runs through the next Angular
+      # major: #264 was a one-line bump of build-angular from 21.2.26 to
+      # 22.2.2, failing npm ci with ERESOLVE against Angular 21. Note it
+      # arrives through THIS group, not the `angular-major` version-update
+      # group below, because Dependabot reaches it as a security fix.
       #
-      # Note it arrives through THIS group, not the `angular-major`
-      # version-update group below, because Dependabot reaches it as a security fix.
-      #
-      # Do not suppress it. It is honest signal: Angular 22 is a manual move
-      # (plan in UI #420), and this is the reminder that doing so is the next
-      # step. Close the PR when it appears. See the Angular section of CLAUDE.md.
+      # Do not suppress it. It is honest signal: an Angular major is a manual
+      # `ng update` (Angular 22 was UI #420), and this is the reminder. Close
+      # the PR when it appears. See "Dependency State" in CLAUDE.md.
       #
       # This is the same shape as the pre-upgrade problem but a far smaller one:
       # one package bumped rather than five, and no fan-out into per-advisory
@@ -77,15 +72,15 @@ updates:
       #    The two -major groups collect them instead.
       #
       # Expected result: angular, npm-development and npm-production stay
-      # green and mergeable. angular-major is the red Angular 22 PR, a manual
-      # move (see "Dependency State" in CLAUDE.md); leave it as the
+      # green and mergeable. angular-major is the red next-Angular-major PR, a
+      # manual move (see "Dependency State" in CLAUDE.md); leave it as the
       # reminder or close it, but do not suppress it. npm-major collects the
       # remaining majors (highcharts, stylelint, ...), each its own piece of work.
       #
       # The Angular-coupled set is the one AGENTS.md says must move together.
       # `@openng/*` belongs to it: Optimus UI, the MIT fork of PrimeNG 21,
-      # releases all its packages together, 1.x for Angular 21 and 2.x for
-      # Angular 22.
+      # releases all its packages together, one major per Angular major (2.x
+      # for Angular 22).
       # `angular-eslint` (the flat-config meta-package) is not matched by
       # '@angular*' and pins `@angular/cli`, so it is listed by name.
       # Keep the five lists below identical.
