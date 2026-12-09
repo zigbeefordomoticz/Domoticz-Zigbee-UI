@@ -5,7 +5,6 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { RouterModule } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { TranslateModule } from '@ngx-translate/core';
-import { NgxSpinnerModule } from 'ngx-spinner';
 import { CustomIconComponent } from './components/custom-icon.component';
 import { ManagementTabsComponent } from './components/management-tabs.component';
 import { WifiOverlapComponent } from './components/wifi-overlap.component';
@@ -37,7 +36,6 @@ import { SliderModule } from '@openng/optimus-ui/slider';
     CustomIconComponent,
     ManagementTabsComponent,
     WifiOverlapComponent,
-    NgxSpinnerModule,
     nl2brPipe,
     HealthLabelPipe
   ]
