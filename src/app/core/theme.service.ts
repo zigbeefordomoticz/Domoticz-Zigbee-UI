@@ -34,7 +34,7 @@ function readPreference(): ThemePreference {
  * one (header menu). The choice is kept per browser in localStorage.
  *
  * The theme is Bootstrap 5.3's colour mode: `data-bs-theme` on <html>. Every
- * Bootstrap component and `--bs-*` variable follows it; PrimeNG's dark tokens
+ * Bootstrap component and `--bs-*` variable follows it; Optimus UI's dark tokens
  * are keyed on the same attribute (app.module.ts) and charts read the `--bs-*`
  * variables when they are drawn (shared/chart/chart-theme.ts).
  */

@@ -11,11 +11,11 @@ import { ManagementTabsComponent } from './components/management-tabs.component'
 import { WifiOverlapComponent } from './components/wifi-overlap.component';
 import { nl2brPipe } from './utils/nl2br.pipe';
 import { HealthLabelPipe } from './utils/health-label.pipe';
-import { TableModule } from 'primeng/table';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { DialogModule } from 'primeng/dialog';
-import { SliderModule } from 'primeng/slider';
+import { TableModule } from '@openng/optimus-ui/table';
+import { ButtonModule } from '@openng/optimus-ui/button';
+import { InputTextModule } from '@openng/optimus-ui/inputtext';
+import { DialogModule } from '@openng/optimus-ui/dialog';
+import { SliderModule } from '@openng/optimus-ui/slider';
 
 @NgModule({
   imports: [CommonModule, FormsModule, NgSelectModule, TranslateModule, RouterModule],

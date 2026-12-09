@@ -24,14 +24,14 @@ $green: #28a745;
 $teal: #20c997;
 $cyan: #17a2b8;
 
-@layer bootstrap, primeng;
+@layer bootstrap, optimus;
 
 @import "bootstrap/scss/bootstrap";
 @import "@fortawesome/fontawesome-free/scss/fontawesome";
 @import "@fortawesome/fontawesome-free/scss/brands";
 @import "@fortawesome/fontawesome-free/scss/regular";
 @import "@fortawesome/fontawesome-free/scss/solid";
-@import "primeicons/primeicons";
+@import "@openng/icons/openng-icons";
 @import "@ng-select/ng-select/themes/default.theme.css";
 // Theme customization
 @import "theme/theme";
