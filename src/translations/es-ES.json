@@ -295,7 +295,7 @@
   "device.details.copy": "Copiar info del dispositivo",
   "device.details.copied": "Info del dispositivo copiada al portapapeles.",
   "device.details.remove": "Eliminar dispositivo",
-  "device.details.remove.help": "Solo se puede eliminar un dispositivo cuyo emparejamiento falló, que no está en Domoticz o sin widget.",
+  "device.details.remove.help": "Solo se puede eliminar un dispositivo sin widget. Para eliminar un dispositivo con widgets, borra su último widget en Domoticz.",
   "device.details.removed": "Dispositivo eliminado.",
   "device.details.row.open": "Detalles de {{name}}",
   "device.details.conf": "Según la configuración del dispositivo",

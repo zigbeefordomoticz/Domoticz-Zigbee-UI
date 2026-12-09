@@ -295,7 +295,7 @@
   "device.details.copy": "Copier les infos de l'objet",
   "device.details.copied": "Infos de l'objet copiées dans le presse-papiers.",
   "device.details.remove": "Supprimer l'objet",
-  "device.details.remove.help": "Seul un objet dont l'appairage a échoué, absent de Domoticz ou sans widget peut être supprimé.",
+  "device.details.remove.help": "Seul un objet sans widget peut être supprimé. Pour supprimer un objet qui a des widgets, supprime son dernier widget dans Domoticz.",
   "device.details.removed": "Objet supprimé.",
   "device.details.row.open": "Détails de {{name}}",
   "device.details.conf": "D'après la configuration de l'objet",
