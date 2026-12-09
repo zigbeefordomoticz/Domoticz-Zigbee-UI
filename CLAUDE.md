@@ -440,10 +440,21 @@ it left in the code, all on purpose:
   `core.module.ts`: Angular 22 defaults to the fetch backend; `withXhr()`
   keeps XHR. The provider is still listed before the `HttpClient` override
   (see the #265 lesson below).
-- **`tsconfig.app.json`:** `"strictTemplates": false` (Angular 22 turned it
-  on by default) and `"strict": false` (TypeScript 6.0 turned it on by
-  default, ~150 errors). Both keep the Angular 21 / TypeScript 5.9 checking;
-  turning either on is its own change. `baseUrl` is gone (deprecated in
+- **`tsconfig.app.json`:** the Angular 22 move set `"strictTemplates": false`
+  (Angular 22 turned it on by default) and `"strict": false` (TypeScript 6.0
+  turned it on by default) to keep the Angular 21 / TypeScript 5.9 checking.
+  Both are now on, in steps (December 2026):
+  1. `"strict": true` and `"strictTemplates": true`, with `strictNullChecks`
+     and `strictPropertyInitialization` still `false`. Measured on `beta`:
+     `noImplicitThis` 3 errors, the five other `strict` flags 0,
+     `strictTemplates` 3 (the Topology list).
+  2. Null safety area by area: `strictNullChecks` alone is 204 errors in the
+     app (+ 11 in specs, + the templates). A fix is valid with the flag off,
+     so each pull request fixes one area and shows it at 0 with
+     `npx tsc -p tsconfig.app.json --noEmit --strictNullChecks`.
+  3. `strictPropertyInitialization` (197 errors, "no initializer", mostly
+     mechanical), then drop both overrides.
+- **`baseUrl` is gone** (deprecated in
   TypeScript 6.0, removed in 7): `paths` are relative to the file, and
   imports use `@app/...`, never a bare `app/...`. `tsconfig.spec.json` lists
   `"types": ["node"]`, because TypeScript 6.0 no longer loads every

@@ -10,7 +10,9 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "noImplicitAny": true,
-    "strict": false,
+    "strict": true,
+    "strictNullChecks": false,
+    "strictPropertyInitialization": false,
     "target": "ES2022",
     "typeRoots": ["node_modules/@types"],
     "paths": {
@@ -27,6 +29,6 @@
     "fullTemplateTypeCheck": true,
     "strictInjectionParameters": true,
     "preserveWhitespaces": true,
-    "strictTemplates": false
+    "strictTemplates": true
   }
 }
