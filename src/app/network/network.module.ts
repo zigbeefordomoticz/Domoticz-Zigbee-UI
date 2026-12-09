@@ -1,12 +1,7 @@
 import { NgModule } from '@angular/core';
 import { SharedModule } from '@app/shared';
-import { ChartModule, registerHighchartsModules } from '@app/shared/chart';
-import * as more from 'highcharts/highcharts-more.src';
-import * as wheel from 'highcharts/modules/dependency-wheel.src';
-import * as exporting from 'highcharts/modules/exporting.src';
-import * as network from 'highcharts/modules/networkgraph.src';
-import * as offlineExporting from 'highcharts/modules/offline-exporting.src';
-import * as sankey from 'highcharts/modules/sankey.src';
+import { ChartModule } from '@app/shared/chart';
+import './highcharts-modules';
 import { NgScrollbarModule } from 'ngx-scrollbar';
 import { DetailTopologyComponent } from './detail-topology/detail-topology.component';
 import { MeshGraphComponent } from './mesh/mesh-graph/mesh-graph.component';
@@ -31,8 +26,4 @@ import { TopologyComponent } from './topology/topology.component';
     NetworkInterferenceComponent
   ]
 })
-export class NetworkModule {
-  constructor() {
-    registerHighchartsModules(more, exporting, offlineExporting, sankey, wheel, network);
-  }
-}
+export class NetworkModule {}

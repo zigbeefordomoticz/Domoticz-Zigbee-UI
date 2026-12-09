@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ThemeService } from '@app/core/theme.service';
 import { Chart } from './chart';
 import { chartThemeOptions } from './chart-theme';
-import { ChartModule, registerHighchartsModules } from './chart.module';
+import { ChartModule } from './chart.module';
 
 const lineOptions = (): Highcharts.Options => ({
   chart: { type: 'line', width: 400, height: 200 },
@@ -105,18 +105,6 @@ describe('ChartDirective', () => {
     theme.setPreference('system');
     localStorage.clear();
     fixture.destroy();
-  });
-});
-
-describe('registerHighchartsModules', () => {
-  it('hands the core Highcharts namespace to every module', () => {
-    const one = vi.fn();
-    const two = vi.fn();
-
-    registerHighchartsModules(one, two);
-
-    expect(one).toHaveBeenCalledWith(Highcharts);
-    expect(two).toHaveBeenCalledWith(Highcharts);
   });
 });
 
