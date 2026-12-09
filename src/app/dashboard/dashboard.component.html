@@ -34,7 +34,7 @@
                 context: { key: trendRate ? 'dashboard.trend.comment.rate' : 'dashboard.trend.comment', params: {} }
               "></ng-container>
           </div>
-          <div [chart]="chart"></div>
+          <div [appChart]="chart"></div>
           <div class="small text-body-secondary mt-1">
             {{ (trendRate ? 'dashboard.trend.caption.rate' : 'dashboard.trend.caption.average') | translate }}
           </div>

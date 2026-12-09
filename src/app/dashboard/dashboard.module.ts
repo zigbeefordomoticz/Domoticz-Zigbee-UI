@@ -3,8 +3,8 @@ import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedModule } from '@app/shared';
+import { ChartModule, registerHighchartsModules } from '@app/shared/chart';
 import { TranslateModule } from '@ngx-translate/core';
-import { ChartModule, HIGHCHARTS_MODULES } from 'angular-highcharts';
 import { FileSaverModule } from 'ngx-filesaver';
 import * as more from 'highcharts/highcharts-more.src';
 import * as exporting from 'highcharts/modules/exporting.src';
@@ -27,7 +27,10 @@ import { PluginStatsComponent } from './plugin-stats/plugin-stats.component';
     SharedModule,
     DeviceDetailsModule
   ],
-  declarations: [DashboardComponent, DashboardSummaryComponent, PluginStatsComponent],
-  providers: [{ provide: HIGHCHARTS_MODULES, useFactory: () => [more, exporting, offlineExporting] }]
+  declarations: [DashboardComponent, DashboardSummaryComponent, PluginStatsComponent]
 })
-export class DashboardModule {}
+export class DashboardModule {
+  constructor() {
+    registerHighchartsModules(more, exporting, offlineExporting);
+  }
+}

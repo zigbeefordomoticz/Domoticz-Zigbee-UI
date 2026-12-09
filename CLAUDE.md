@@ -360,8 +360,9 @@ Read this before touching `package.json`.
   interfaces, as `admin/firmware/firmware.component.ts` does.
 - **Still open after that:** `highcharts` 11.4.8. Its four advisories are about
   chart options, which this app writes itself, and the fix needs Highcharts 12,
-  a major bump that is its own change. `angular-highcharts` 17 does not peer on
-  `highcharts`; its 22.x needs Angular 22. `follow-redirects`, `glob` and `minimatch` remain
+  a major bump that is its own change. Charts go through our own `[appChart]`
+  directive (`shared/chart/`, #408), so no Angular wrapper constrains that
+  bump. `follow-redirects`, `glob` and `minimatch` remain
   too, all build-time. `npm audit fix` without `--force` rewrites the lockfile
   well beyond the advisory, so update the named package instead.
 - **`.github/dependabot.yml` no longer pins Angular.** The Angular `ignore`

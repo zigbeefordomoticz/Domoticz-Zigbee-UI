@@ -5,7 +5,7 @@
         <div class="card-header fw-bold" translate="network.topo.visu.header"></div>
         <div class="card-body">
           <p class="card-text" [innerHTML]="'network.topo.visu.subtitle' | translate"></p>
-          <div class="card-text" [chart]="chart1"></div>
+          <div class="card-text" [appChart]="chart1"></div>
         </div>
       </div>
     }
@@ -39,7 +39,7 @@
                 </ng-select>
               </form>
             </div>
-            <div [chart]="chart2"></div>
+            <div [appChart]="chart2"></div>
             @if (relationsSelected) {
               <div class="row">
                 <div class="col">
