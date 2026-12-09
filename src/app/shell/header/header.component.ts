@@ -1,13 +1,13 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { I18nService, Language, THEME_PREFERENCES, ThemePreference, ThemeService } from '@app/core';
-import { HeaderService } from '@app/services/header-service';
+import { HeaderService, STATUS_REFRESH } from '@app/services/header-service';
 import { Plugin } from '@app/shared/models/plugin';
 import { Settings } from '@app/shared/models/setting';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@app/core/toast.service';
-import { Observable, timer } from 'rxjs';
-import { filter, map, retry, share, switchMap, takeUntil } from 'rxjs/operators';
+import { EMPTY, Observable } from 'rxjs';
+import { catchError, exhaustMap, map } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import { ApiService } from '../../services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '../../shared/adapter/unsubscribe-adapter';
@@ -35,6 +35,9 @@ export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnIn
   plugin: Plugin;
   poll = false;
   readonly themePreferences = THEME_PREFERENCES;
+  /** Seconds between two refreshes, for the auto-refresh toggle's title. */
+  readonly fastRefreshSeconds = environment.refresh / 1000;
+  readonly statusRefreshSeconds = STATUS_REFRESH / 1000;
 
   constructor(
     private headerService: HeaderService,
@@ -95,25 +98,17 @@ export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnIn
 
     this.subs.add(this.headerService.logError.subscribe(logError => (this.logError = logError)));
 
-    this.subs.add(
-      this.headerService.polling.subscribe(poll => {
-        this.poll = poll;
-        this.subs.add(
-          timer(1, environment.refresh)
-            .pipe(
-              switchMap(() => this.getPermitToJoin()),
-              retry(),
-              share(),
-              takeUntil(this.headerService.polling.pipe(filter(val => val === false)))
-            )
-            .subscribe()
-        );
-      })
-    );
+    this.subs.add(this.headerService.polling.subscribe(poll => (this.poll = poll)));
 
-    if (!this.poll) {
-      this.getPermitToJoin().subscribe();
-    }
+    // Permit-to-join is read at start, then with the status bar: every
+    // environment.refresh with auto-refresh on, every STATUS_REFRESH with it
+    // off, not while the tab is hidden (UI #441).
+    this.getPermitToJoin().subscribe();
+    this.subs.add(
+      this.headerService.statusTick$
+        .pipe(exhaustMap(() => this.getPermitToJoin().pipe(catchError(() => EMPTY))))
+        .subscribe()
+    );
 
     this.apiService.getSettings().subscribe(res => {
       this.settings = res;
@@ -143,6 +138,10 @@ export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnIn
         this.toastr.success(this.translate.instant('admin.permittojoin.off.notify'));
       }
     });
+  }
+
+  toggleAutoRefresh() {
+    this.headerService.togglePolling();
   }
 
   toggleMenu() {

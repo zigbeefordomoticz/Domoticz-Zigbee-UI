@@ -1,9 +1,8 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { HeaderService } from '@app/services/header-service';
 import { pluginLabel } from '@app/shared/utils/plugin-identity';
-import { environment } from '@env/environment';
-import { forkJoin, Observable, Subscription, timer } from 'rxjs';
-import { filter, map, retry, share, switchMap, takeUntil } from 'rxjs/operators';
+import { EMPTY, forkJoin, Observable, Subscription, timer } from 'rxjs';
+import { catchError, exhaustMap, map, switchMap } from 'rxjs/operators';
 import { ApiService } from '../../services/api.service';
 import { VersionService } from '../../services/version-service';
 import { UnsubscribeOnDestroyAdapter } from '../../shared/adapter/unsubscribe-adapter';
@@ -12,11 +11,9 @@ import { UnsubscribeOnDestroyAdapter } from '../../shared/adapter/unsubscribe-ad
  * How often the footer re-reads `/plugin-health` while a topology scan is
  * running.
  *
- * The footer only refreshes on its own when auto-refresh is on, which it is
- * not by default — so without this the scan indicator would appear at the next
- * navigation and, worse, stay on screen long after the scan had finished. The
- * timer exists only while a scan does, so an idle plugin is polled exactly as
- * much as it was before.
+ * With auto-refresh off the footer refreshes only every STATUS_REFRESH (30 s,
+ * HeaderService.statusTick$), slow for a scan indicator that should clear soon
+ * after the scan ends. The timer exists only while a scan does.
  */
 const TOPOLOGY_REFRESH = 15000;
 
@@ -89,21 +86,17 @@ export class VersionComponent extends UnsubscribeOnDestroyAdapter implements OnI
       })
     );
 
-    this.subs.sink = this.headerService.polling.subscribe(poll => {
-      this.poll = poll;
-      this.subs.add(
-        timer(1, environment.refresh)
-          .pipe(
-            switchMap(() => this.fork$),
-            retry(),
-            share(),
-            takeUntil(this.headerService.polling.pipe(filter(val => val === false)))
-          )
-          .subscribe()
-      );
-    });
+    this.subs.sink = this.headerService.polling.subscribe(poll => (this.poll = poll));
 
-    this.versionService.reload.subscribe(() => {
+    // Keep the status bar, and the error indicator with it, up to date whether
+    // auto-refresh is on or not (UI #441). A failed call is already reported by
+    // ApiService; it must not end the polling. exhaustMap skips a tick while the
+    // previous one is still waiting for a slow plugin.
+    this.subs.sink = this.headerService.statusTick$
+      .pipe(exhaustMap(() => this.fork$.pipe(catchError(() => EMPTY))))
+      .subscribe();
+
+    this.subs.sink = this.versionService.reload.subscribe(() => {
       this.fork$.subscribe();
     });
   }

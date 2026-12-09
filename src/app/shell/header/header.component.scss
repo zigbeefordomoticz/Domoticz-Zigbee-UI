@@ -45,3 +45,12 @@ a:not([href]):not([tabindex]) {
     object-fit: contain;
   }
 }
+
+/* Auto-refresh toggle (UI #441): muted when off, the success colour when on */
+.auto-refresh {
+  color: var(--bs-secondary-color);
+
+  &.auto-refresh-on {
+    color: var(--bs-success);
+  }
+}

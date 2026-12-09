@@ -179,6 +179,22 @@
               <label class="mb-0" for="switch-sm" translate="admin.permittojoin.label"></label>
             </div>
           </div>
+          <div class="nav-item border-start">
+            <button
+              type="button"
+              id="auto-refresh"
+              class="nav-link px-3 auto-refresh"
+              [class.auto-refresh-on]="poll"
+              [attr.aria-pressed]="poll"
+              [title]="
+                (poll ? 'header.autorefresh.on' : 'header.autorefresh.off')
+                  | translate: { seconds: fastRefreshSeconds, status: statusRefreshSeconds }
+              "
+              [attr.aria-label]="'header.autorefresh.label' | translate"
+              (click)="toggleAutoRefresh()">
+              <i class="fa fa-arrows-rotate"></i>
+            </button>
+          </div>
           <div class="nav-item border-start" ngbDropdown placement="bottom-end">
             <button
               type="button"
@@ -221,6 +237,17 @@
       </div>
       <div class="d-xl-none">
         <div class="navbar-nav">
+          <div class="nav-item border-top mt-3 pt-2">
+            <div
+              class="switch switch-sm"
+              [title]="
+                (poll ? 'header.autorefresh.on' : 'header.autorefresh.off')
+                  | translate: { seconds: fastRefreshSeconds, status: statusRefreshSeconds }
+              ">
+              <input [checked]="poll" (change)="toggleAutoRefresh()" type="checkbox" id="switch-auto-refresh" />
+              <label class="mb-0" for="switch-auto-refresh" translate="header.autorefresh.label"></label>
+            </div>
+          </div>
           <div class="nav-item border-top mt-3" ngbDropdown placement="bottom-start">
             <button
               type="button"

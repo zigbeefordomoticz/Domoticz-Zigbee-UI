@@ -25,7 +25,6 @@ const WIKI_LINK_SELECTOR = 'a[href^="https://zigbeefordomoticz.github.io/wiki"]'
 })
 export class AppComponent extends UnsubscribeOnDestroyAdapter implements OnInit, OnDestroy {
   keysBoundActive = environment.keysBoundActive;
-  activateRefresh = false;
 
   //keep refs to subscriptions to be able to unsubscribe later
   private statusChangeSubscription!: Subscription;
@@ -86,8 +85,7 @@ export class AppComponent extends UnsubscribeOnDestroyAdapter implements OnInit,
     this.keysBoundActive.forEach(key => {
       this.subs.add(
         this.hotkeys.addSequenceShortcut({ keys: key }).subscribe(() => {
-          this.activateRefresh = !this.activateRefresh;
-          this.headerService.setPolling(this.activateRefresh);
+          this.headerService.togglePolling();
         })
       );
     });
