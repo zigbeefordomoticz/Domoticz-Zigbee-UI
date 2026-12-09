@@ -147,20 +147,18 @@ The state below is current; do not treat the dependency set as free to move.
   **no open advisories against `@angular/core`, `common`, `compiler` or
   `router`**.
 - **Most new advisories can be fixed without an Angular major.** Check each one: an
-  Angular **patch** release (`@angular/cli`, `@angular-devkit/build-angular`)
+  Angular **patch** release (`@angular/cli`, `@angular/build`)
   or an in-range `npm update <pkg>` usually clears it. Dependabot's grouped
   security PR often cannot install, because it reaches for a major
-  (`build-angular` 22, `vite` 8). Close it and do the in-range update by hand
+  (`vite` 8, for example). Close it and do the in-range update by hand
   instead. `npm audit fix` without `--force` is still not the tool: it rewrites
   the lockfile far beyond the advisory.
-- **One `overrides` entry exists:** `sockjs` → `uuid ^11.1.1`. `sockjs` (via
-  `webpack-dev-server`, `ng serve` only) pins `uuid ^8.3.2`, and only
-  `uuid.v4()` is used, which uuid 11's CommonJS build still exports. Remove the
-  entry once `webpack-dev-server` stops pulling `sockjs`.
-- **`build-angular` 21.2.28+ ships webpack 5.112**, which fails the build when
-  `@ngtools/webpack` keeps an interface import alive (angular/angular-cli#34580,
-  fix merged after 21.2.29). Use `import type` for interfaces that are
-  `extends`-ed or re-exported. See `admin/firmware/firmware.component.ts`.
+- **The build is `@angular/build:application` (esbuild), not webpack.** There
+  is no `@angular-devkit/build-angular`, webpack or `webpack-dev-server` in the
+  tree any more, and with them went both `overrides` entries (`sockjs` →
+  `uuid`, `http-proxy-middleware`). Do not bring webpack back.
+  `outputPath.browser` is `""` so `dist/` stays flat, with `index.html` at its
+  root, as the plugin serves `www/z4d/`.
 - `.github/dependabot.yml` **no longer pins Angular.** The Angular `ignore`
   block existed only because Angular was stuck at 17.3 and was removed with the
   upgrade. Do not reintroduce it without a reason that will still hold in six
@@ -234,10 +232,9 @@ builder (`ng test`), in Node with jsdom. Coverage is still small.
 - Specs are `src/**/*.spec.ts`, next to the file they test, compiled with
   `tsconfig.spec.json`. Import `describe` / `it` / `expect` from `vitest`;
   there are no globals.
-- The `test-build` target in `angular.json` exists only for the test builder
-  (it needs `@angular/build:application`). The production build still uses
-  `@angular-devkit/build-angular:browser`; do not switch it in a test PR, the
-  `dist/` layout would change.
+- The `test-build` target in `angular.json` exists only for the test builder:
+  the same `@angular/build:application` builder as `build`, with
+  `tsconfig.spec.json`.
 - `tsconfig.app.json` excludes `*.spec.ts` and the `worklog` symlink, so
   neither is compiled into the app.
 

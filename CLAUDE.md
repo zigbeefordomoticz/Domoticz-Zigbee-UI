@@ -173,10 +173,8 @@ file under test, compiled with `tsconfig.spec.json`; import `describe` / `it` /
 tested through a standalone host component that imports its module (see
 `shared/utils/health-label.pipe.spec.ts`).
 
-The `test` target builds through a separate `test-build` target
-(`@angular/build:application`), because the unit-test builder does not
-support the webpack `browser` builder. The production `build` target is
-unchanged, so `dist/` stays the same.
+The `test` target builds through a separate `test-build` target: the same
+`@angular/build:application` builder as `build`, with `tsconfig.spec.json`.
 
 Coverage is still small: a green `test:ci` says nothing about code no spec
 exercises. Name the specs that cover a change, or say that none do. For
@@ -368,16 +366,11 @@ Read this before touching `package.json`.
 
   Dependabot's grouped security PR could not do this: it reached for `vite` 8.
   Treat its PR as a list of advisories, not as the fix.
-- **`overrides`: `sockjs` → `uuid ^11.1.1`.** `sockjs` 0.3.24 (via
-  `webpack-dev-server`, used only by `ng serve`) pins `uuid ^8.3.2`. It calls
-  only `require('uuid').v4`, which uuid 11's CommonJS build still exports. Drop
-  the override when `webpack-dev-server` no longer depends on `sockjs`.
-- **webpack 5.112 (build-angular 21.2.28+) breaks on kept interface imports.**
-  `@ngtools/webpack`'s `elideImports` keeps an interface import when that
-  interface is `extends`-ed or re-exported, and webpack now errors with
-  `export 'X' was not found`. The upstream report is angular/angular-cli#34580;
-  the fix was merged after 21.2.29. Until it ships, use `import type` for such
-  interfaces, as `admin/firmware/firmware.component.ts` does.
+- **No `overrides` any more.** The `sockjs` → `uuid` and
+  `http-proxy-middleware` entries were for `webpack-dev-server` and
+  `@angular-devkit/build-angular`, both gone with the move to the application
+  builder (below). That move also cleared the last `npm audit` findings, which
+  were all in the webpack tool chain.
 - **Highcharts 13** (from 11.4.8, whose four advisories needed 12). Charts go
   through our own `[appChart]` directive (`shared/chart/`, #408), so no
   Angular wrapper constrains it. Three things the bump changed:
@@ -468,9 +461,24 @@ it left in the code, all on purpose:
   is already in `<body>`.
 - **`ngx-color-picker` was removed.** It was imported but never used, and 16.x
   calls `ComponentFactoryResolver`, which Angular 22 removed.
-- The webpack `browser` builder still works on 22 but is deprecated. Moving to
-  `@angular/build:application` changes the `dist/` layout the plugin serves,
-  so it is its own change; `ng update` lists it as an optional migration.
+- **The build moved from webpack to `@angular/build:application` (esbuild)**,
+  with `ng update @angular/cli --name use-application-builder`, as its own
+  change after the Angular 22 move. What it changed:
+  - `outputPath` is `{ "base": "dist", "browser": "" }`. Without `browser: ""`
+    the files would land in `dist/browser/`, and the plugin serves `www/z4d/`
+    flat, `index.html` at the root.
+  - File names: `main-XXXXXXXX.js`, `polyfills-…`, `styles-…`, lazy chunks
+    `chunk-…js` (mixed-case hashes); fonts go to `dist/media/`. The plugin's
+    `HASHED_FILENAME` (`Classes/WebServer/onMessage.py`) matches the
+    upper-case names; the mixed-case chunk names are revalidated rather than
+    cached for good.
+  - The inline scripts of `index.html` are unchanged, so the plugin's CSP
+    hashes still apply.
+  - `ng serve` is Vite-based; `proxy.conf.js` keeps working as it is.
+  - `@angular-devkit/build-angular` was replaced by `@angular/build`;
+    webpack 5.112's kept-interface-import failure
+    (angular/angular-cli#34580) no longer applies, though `import type` for
+    interfaces is still the clearer form.
 
 ### What the 17 → 21 upgrade taught, for next time
 

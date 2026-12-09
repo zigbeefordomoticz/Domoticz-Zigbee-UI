@@ -51,9 +51,9 @@
     "zone.js": "~0.16.3"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^22.3.0",
     "@angular-eslint/builder": "22.8.0",
     "@angular-eslint/schematics": "22.8.0",
+    "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.2",
     "@angular/language-service": "^22.3.2",
@@ -74,14 +74,5 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
-  },
-  "overrides": {
-    "@angular-devkit/build-angular": {
-      "http-proxy-middleware@3.0.7": "3.0.11"
-    },
-    "sockjs": {
-      "uuid": "^11.1.1",
-      "websocket-driver": "^0.8.3"
-    }
   }
 }
