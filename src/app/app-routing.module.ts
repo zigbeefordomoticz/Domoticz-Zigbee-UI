@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule, PreloadAllModules } from '@angular/router';
+import { ExtraOptions, Routes, RouterModule, PreloadAllModules } from '@angular/router';
 import { Shell } from '@app/shell/shell.service';
 
 const routes: Routes = [
@@ -20,8 +20,18 @@ const routes: Routes = [
   { path: '**', redirectTo: '', pathMatch: 'full' }
 ];
 
+export const routerOptions: ExtraOptions = {
+  preloadingStrategy: PreloadAllModules,
+  // Angular 22 changed the default to 'always': every route then inherits
+  // its parents' data, so each page inherited the Shell route's
+  // `reuse: true` and RouteReusableStrategy kept the current page on every
+  // menu click (the URL changed, the page did not). 'emptyOnly' is the
+  // Angular 21 behaviour: only componentless and empty-path routes inherit.
+  paramsInheritanceStrategy: 'emptyOnly'
+};
+
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })],
+  imports: [RouterModule.forRoot(routes, routerOptions)],
   exports: [RouterModule],
   providers: []
 })
