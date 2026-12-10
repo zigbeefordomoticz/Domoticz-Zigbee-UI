@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { Trend } from '@app/shared/models/plugin-stats';
-import { hasIntervalCounts, messagesPerMinute } from './traffic-rate';
+import { CountedTrend, hasIntervalCounts, messagesPerMinute } from './traffic-rate';
 
 /** n trend points every dt seconds; the first one's counts (999) go back before the window. */
-const points = (n: number, rx: number, tx: number, dt = 5): Trend[] =>
+const points = (n: number, rx: number, tx: number, dt = 5): CountedTrend[] =>
   Array.from(
     { length: n },
     (_, i) =>
@@ -15,7 +15,7 @@ const points = (n: number, rx: number, tx: number, dt = 5): Trend[] =>
         Time: 1000 + i * dt,
         RxCount: i === 0 ? 999 : rx,
         TxCount: i === 0 ? 999 : tx
-      }) as Trend
+      }) as CountedTrend
   );
 
 describe('messagesPerMinute', () => {

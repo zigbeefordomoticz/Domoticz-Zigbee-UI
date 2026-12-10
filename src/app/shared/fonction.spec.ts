@@ -19,11 +19,19 @@ describe('sortAsc', () => {
   it('puts a shorter prefix first', () => {
     expect(sorted(sortAsc, 'abc1', 'abc')).toEqual(['abc', 'abc1']);
   });
+
+  it('puts an empty value first instead of throwing', () => {
+    expect(sorted(sortAsc, 'Lamp 2', '', 'Lamp 1')).toEqual(['', 'Lamp 1', 'Lamp 2']);
+  });
 });
 
 describe('sortDesc', () => {
   it('is the reverse order', () => {
     expect(sorted(sortDesc, 'Lamp 1', 'Lamp 10', 'Lamp 2')).toEqual(['Lamp 10', 'Lamp 2', 'Lamp 1']);
     expect(sorted(sortDesc, 9, 100, 25)).toEqual([100, 25, 9]);
+  });
+
+  it('puts an empty value last instead of throwing', () => {
+    expect(sorted(sortDesc, '', 'Lamp 1', 'Lamp 2')).toEqual(['Lamp 2', 'Lamp 1', '']);
   });
 });

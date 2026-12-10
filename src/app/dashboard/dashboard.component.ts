@@ -18,7 +18,7 @@ import { forkJoin, of, timer } from 'rxjs';
 import { catchError, filter, map, retry, share, switchMap, takeUntil } from 'rxjs/operators';
 import { PluginStats, Trend } from '../shared/models/plugin-stats';
 import { DeviceListRequest, DeviceListRow, toDeviceListRow } from './device-list';
-import { hasIntervalCounts, messagesPerMinute } from './traffic-rate';
+import { CountedTrend, hasIntervalCounts, messagesPerMinute } from './traffic-rate';
 
 interface DeviceSegment {
   label: string;
@@ -176,12 +176,13 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
 
   createChart() {
     const trend = this.pluginStats.Trend ?? [];
-    this.trendRate = hasIntervalCounts(trend);
-    this.chart = new Chart(this.trendRate ? this.rateChartOptions(trend) : this.averageChartOptions(trend));
+    const counted = hasIntervalCounts(trend);
+    this.trendRate = counted;
+    this.chart = new Chart(counted ? this.rateChartOptions(trend) : this.averageChartOptions(trend));
     this.subs.add(this.chart.ref$.subscribe());
   }
 
-  private rateChartOptions(trend: Trend[]): any {
+  private rateChartOptions(trend: CountedTrend[]): any {
     const rates = messagesPerMinute(trend);
     return {
       chart: { type: 'line', height: 200 },
@@ -440,7 +441,7 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
 
   private buildSinceStart() {
     const stats = this.pluginStats;
-    const format = (value: number) => (value ?? 0).toLocaleString(this.translateService.getCurrentLang());
+    const format = (value: number) => (value ?? 0).toLocaleString(this.translateService.getCurrentLang() ?? undefined);
     this.sinceStart = [
       { label: 'dashboard.since.received', value: format(stats.Received) },
       { label: 'dashboard.since.sent', value: format(stats.Sent) },

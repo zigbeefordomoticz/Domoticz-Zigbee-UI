@@ -10,6 +10,9 @@ export interface RatePoint {
   load: number;
 }
 
+/** A trend point from a plugin that sends per-interval counts (see hasIntervalCounts). */
+export type CountedTrend = Trend & Required<Pick<Trend, 'Time' | 'RxCount' | 'TxCount'>>;
+
 /**
  * True when the plugin sends per-interval counts: RxCount / TxCount (messages since the previous
  * point) and Time (epoch) on each trend point. Older plugins send only Rxps / Txps, averages
@@ -18,7 +21,7 @@ export interface RatePoint {
  * Only a point without them shows an older plugin. With no point yet (the plugin records none
  * until its start-up is over), nothing says so, and the rate chart is drawn empty.
  */
-export function hasIntervalCounts(trend: Trend[]): boolean {
+export function hasIntervalCounts(trend: Trend[]): trend is CountedTrend[] {
   return trend.every(
     point => typeof point.Time === 'number' && typeof point.RxCount === 'number' && typeof point.TxCount === 'number'
   );
@@ -31,7 +34,7 @@ export function hasIntervalCounts(trend: Trend[]): boolean {
  * time reference: its counts go back to a point that is no longer kept, or to the plugin start.
  * Two points added in the same heartbeat simply share the window.
  */
-export function messagesPerMinute(trend: Trend[]): RatePoint[] {
+export function messagesPerMinute(trend: CountedTrend[]): RatePoint[] {
   const points = [...trend].sort((a, b) => a.Time - b.Time);
   const rates: RatePoint[] = [];
   let first = 1; // first point whose counts are inside the window
