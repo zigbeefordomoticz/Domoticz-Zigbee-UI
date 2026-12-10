@@ -10,15 +10,15 @@
               <div class="content-container">
                 <ng-scrollbar class="scroll-container">
                   <div class="scrollable-content">
-                    @for (topologie of topologies | keyvalue: sortDesc; track topologie) {
+                    @for (report of topologies; track report.key) {
                       <span class="d-sm-flex gap-2">
-                        <button class="btn btn-light" (click)="topologyByDate(topologie.value)">
-                          {{ topologie.value * 1000 | date: 'dd/MM/yyyy HH:mm:ss' }}
+                        <button class="btn btn-light" (click)="topologyByDate(report.key)">
+                          {{ report.seconds * 1000 | date: 'dd/MM/yyyy HH:mm:ss' }}
                         </button>
                         <button
                           class="btn btn-light"
                           title="{{ 'network.topo.visu.delete.button' | translate }}"
-                          (click)="deleteTopologyByDate(topologie.value)">
+                          (click)="deleteTopologyByDate(report.key)">
                           <i class="fa fa-trash"></i>
                         </button>
                       </span>

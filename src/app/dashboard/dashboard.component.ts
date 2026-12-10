@@ -13,6 +13,7 @@ import { environment } from '@env/environment';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Chart } from '@app/shared/chart';
+import type * as Highcharts from 'highcharts';
 import { forkJoin, of, timer } from 'rxjs';
 import { catchError, filter, map, retry, share, switchMap, takeUntil } from 'rxjs/operators';
 import { PluginStats, Trend } from '../shared/models/plugin-stats';
@@ -257,7 +258,7 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
       load.push({ x: datePlot, y: trend.Load });
     });
 
-    const chart: any = {
+    const chart: Highcharts.Options = {
       chart: {
         type: 'line',
         height: '150'

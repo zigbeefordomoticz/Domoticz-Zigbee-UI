@@ -241,7 +241,12 @@ export class ApiService {
     );
   }
 
-  getTopologie(): Observable<Array<string>> {
+  /**
+   * Timestamps of the saved topology reports, as the plugin keys them: integer seconds for the legacy
+   * reports, the report file's own keys (strings, possibly "1711537200.123456") for zigpy. Send one back
+   * unchanged to read or delete that report.
+   */
+  getTopologie(): Observable<Array<number | string>> {
     return this.httpClient.get(routes.topologie).pipe(
       map((body: any) => body),
       catchError(error => this.handleError(error))

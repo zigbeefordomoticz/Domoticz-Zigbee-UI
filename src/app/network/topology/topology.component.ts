@@ -1,8 +1,20 @@
-import { KeyValue } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
-import { sortDesc } from '@app/shared/fonction';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
+
+/** One saved topology report: the plugin's own key, sent back as is, and its time in seconds. */
+export interface TopologyReport {
+  key: string;
+  seconds: number;
+}
+
+/**
+ * The plugin's report keys, newest first. The key is kept verbatim: zigpy keys its report file
+ * with a float string the plugin matches exactly, so it must not go through a number and back.
+ */
+export function newestFirst(keys: Array<number | string>): TopologyReport[] {
+  return keys.map(key => ({ key: String(key), seconds: Number(key) })).sort((a, b) => b.seconds - a.seconds);
+}
 
 @Component({
   selector: 'app-topology',
@@ -13,7 +25,7 @@ import { Observable } from 'rxjs';
 })
 export class TopologyComponent implements OnInit {
   timeStamp: string;
-  topologies$: Observable<Array<string>>;
+  topologies$: Observable<TopologyReport[]>;
 
   constructor(
     private apiService: ApiService,
@@ -21,11 +33,11 @@ export class TopologyComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.topologies$ = this.apiService.getTopologie();
+    this.topologies$ = this.reports();
   }
 
-  sortDesc(a: KeyValue<string, any>, b: KeyValue<string, any>) {
-    return sortDesc(a, b);
+  private reports(): Observable<TopologyReport[]> {
+    return this.apiService.getTopologie().pipe(map(newestFirst));
   }
 
   topologyByDate(timeStamp: string) {
@@ -34,7 +46,7 @@ export class TopologyComponent implements OnInit {
 
   deleteTopologyByDate(timeStamp: string) {
     this.apiService.deleteTopologieByTimeStamp(timeStamp).subscribe(() => {
-      this.topologies$ = this.apiService.getTopologie();
+      this.topologies$ = this.reports();
       this.cdr.detectChanges();
     });
   }
