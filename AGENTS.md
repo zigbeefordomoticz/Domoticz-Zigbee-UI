@@ -184,8 +184,9 @@ The state below is current; do not treat the dependency set as free to move.
   pinned on the command line (see `CLAUDE.md`). Dependabot cannot do them; its
   red `angular-major` pull request is the reminder, not something to suppress.
 - **Keep `ChangeDetectionStrategy.Eager`** on components (Angular 22 defaults
-  to OnPush, and these components depend on zone.js). OnPush is planned only
-  for the heavy screens (device list, dashboard), one at a time.
+  to OnPush, and these components depend on zone.js). OnPush is only for the
+  heavy screens, one at a time: the device list is done (see `CLAUDE.md`),
+  the dashboard is next.
 - **`tsconfig.app.json` is `"strict": true` and `"strictTemplates": true`,
   except `strictNullChecks` and `strictPropertyInitialization`**, which are
   being turned on area by area (see `CLAUDE.md`). New code must compile with

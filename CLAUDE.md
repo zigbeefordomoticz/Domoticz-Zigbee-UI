@@ -433,6 +433,12 @@ it left in the code, all on purpose:
   OnPush (signals or `markForCheck`) on purpose. angular-eslint 22's
   `prefer-on-push-component-change-detection` is off in `eslint.config.js`
   for that reason.
+- **The device list (`DeviceByNameComponent`) is OnPush.** It is checked
+  when its inputs change (the parent replaces the arrays), on an event in its
+  own template, and where an answer changes it: removal, rename,
+  `refreshRow()` (also reached from the parameters offcanvas, outside its
+  view) and the language change call `markForCheck()`. A new asynchronous
+  path that changes the list must do the same, or the table stays as it was.
 - **`$safeNavigationMigration(...)` in three templates** (device-by-name,
   group, version). Angular 22's `?.` yields `undefined` where 21 yielded
   `null`; the wrapper keeps `null` where it reaches a pipe or arithmetic.
