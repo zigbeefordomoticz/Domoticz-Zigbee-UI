@@ -55,9 +55,9 @@ export class FirmwareComponent extends UnsubscribeOnDestroyAdapter implements On
   firmwaresByBrand: FirmwareManufacturer = {};
   brands: string[] = [];
   selectedBrand: string;
-  selectedFirmware: Firmware;
+  selectedFirmware: Firmware | null;
 
-  devices: FirmwareDevice[];
+  devices: FirmwareDevice[] | null;
   otherDevices: FirmwareDevice[] = [];
   showOtherDevices = false;
   // Devices the plugin never offers the selected file to, because of their model
@@ -195,11 +195,15 @@ export class FirmwareComponent extends UnsubscribeOnDestroyAdapter implements On
   }
 
   updateFirmware() {
+    const firmware = this.selectedFirmware;
+    if (!firmware) {
+      return;
+    }
     const devicesToUpdate: FirmwareUpdate[] = this.devicesModal.map(device => {
       const deviceToUpdate = new FirmwareUpdate();
       deviceToUpdate.Brand = this.selectedBrand;
       deviceToUpdate.Ep = device.Ep;
-      deviceToUpdate.FileName = this.selectedFirmware.FileName;
+      deviceToUpdate.FileName = firmware.FileName;
       deviceToUpdate.NwkId = device.Nwkid;
       deviceToUpdate.ForceUpdate = this.force;
       return deviceToUpdate;
@@ -227,7 +231,7 @@ export class FirmwareComponent extends UnsubscribeOnDestroyAdapter implements On
 
   /** Percentage of the image requested so far, from the bytes when the plugin gives them. */
   percent(request: OtaRequest): number {
-    if (request.Size > 0 && request.Offset !== undefined) {
+    if (request.Size !== undefined && request.Size > 0 && request.Offset !== undefined) {
       return Math.min(100, Math.round((request.Offset / request.Size) * 100));
     }
     const progress = parseInt(request.Progress, 10);
@@ -235,7 +239,7 @@ export class FirmwareComponent extends UnsubscribeOnDestroyAdapter implements On
   }
 
   /** Bytes per second since the transfer began, or null before there is anything to measure. */
-  speed(request: OtaRequest): number {
+  speed(request: OtaRequest): number | null {
     if (!request.StartTime || request.Offset === undefined) {
       return null;
     }
@@ -245,9 +249,11 @@ export class FirmwareComponent extends UnsubscribeOnDestroyAdapter implements On
   }
 
   /** Seconds left at the current speed, or null. */
-  timeLeft(request: OtaRequest): number {
+  timeLeft(request: OtaRequest): number | null {
     const speed = this.speed(request);
-    return speed ? (request.Size - request.Offset) / speed : null;
+    return speed && request.Size !== undefined && request.Offset !== undefined
+      ? (request.Size - request.Offset) / speed
+      : null;
   }
 
   kilobytes(bytes: number): string {
@@ -315,8 +321,9 @@ export class FirmwareComponent extends UnsubscribeOnDestroyAdapter implements On
     if (health?.OTAupdateTime) {
       this.clockOffset = health.OTAupdateTime - Date.now() / 1000;
     }
-    if (this.devices && this.selectedFirmware) {
-      this.devices = this.devices.map(device => this.withStatus(device, this.selectedFirmware));
+    const firmware = this.selectedFirmware;
+    if (this.devices && firmware) {
+      this.devices = this.devices.map(device => this.withStatus(device, firmware));
       this.devices.filter(device => !this.selectable(device)).forEach(device => this.selected.delete(device.Nwkid));
     }
   }

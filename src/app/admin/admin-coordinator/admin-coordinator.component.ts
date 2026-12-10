@@ -111,6 +111,9 @@ export class AdminCoordinatorComponent implements OnInit {
 
   private changeChannel() {
     const channel = this.selected;
+    if (channel === null) {
+      return;
+    }
     this.apiService.putChangeChannel(channel).subscribe(() => {
       this.toastr.success(this.translate.instant('admin.coordinator.switchchannel.notify'));
       this.selected = null;

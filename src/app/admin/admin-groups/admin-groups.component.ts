@@ -50,7 +50,7 @@ export class AdminGroupsComponent extends UnsubscribeOnDestroyAdapter implements
   search = '';
   filter: Filter = 'all';
 
-  private polling: Subscription;
+  private polling: Subscription | null = null;
 
   constructor(
     private apiService: ApiService,
@@ -151,7 +151,7 @@ export class AdminGroupsComponent extends UnsubscribeOnDestroyAdapter implements
       .subscribe(health => {
         this.scanning = health?.GroupStatus === 'scan';
         if (!this.scanning) {
-          this.polling.unsubscribe();
+          this.polling?.unsubscribe();
           this.polling = null;
           this.refresh();
         }

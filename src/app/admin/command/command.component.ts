@@ -39,8 +39,8 @@ export class CommandComponent implements OnInit {
   plugin: Plugin;
   devices: ZDevices[] = [];
   search = '';
-  device: ZDevices = null;
-  capabilities: Capabilities = null;
+  device: ZDevices | null = null;
+  capabilities: Capabilities | null = null;
   sent: SentCommand[] = [];
 
   level = 50;
@@ -167,6 +167,9 @@ export class CommandComponent implements OnInit {
   }
 
   send(command: string, type: string | null, value: number | string | null = null, color: string | null = null) {
+    if (!this.device) {
+      return;
+    }
     const body: any = {
       NwkId: this.device._NwkId,
       Command: command,
@@ -186,6 +189,9 @@ export class CommandComponent implements OnInit {
   }
 
   sendRaw() {
+    if (!this.device) {
+      return;
+    }
     const body = {
       TargetAddr: this.raw.GroupAddressFlag ? this.raw.group : this.device._NwkId,
       GroupAddressFlag: this.raw.GroupAddressFlag,
@@ -216,7 +222,7 @@ export class CommandComponent implements OnInit {
   private track(request: Observable<any>, text: string) {
     const entry: SentCommand = {
       time: new Date(),
-      device: this.device.ZDeviceName || this.device._NwkId,
+      device: this.device ? this.device.ZDeviceName || this.device._NwkId : '',
       text,
       ok: true
     };

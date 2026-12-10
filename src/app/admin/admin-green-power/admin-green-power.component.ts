@@ -26,7 +26,7 @@ const STATUS_OF_EVENT: Partial<Record<ZgpPairingEvent['Event'], JoinedStatus>> =
 
 interface JoinedGpd {
   ieee: string;
-  srcId: string;
+  srcId?: string;
   status: JoinedStatus;
   // /zgp-device-raw/<ieee>: model, device type, widgets
   record?: any;
@@ -184,7 +184,7 @@ export class AdminGreenPowerComponent extends UnsubscribeOnDestroyAdapter implem
     }
     this.log = [...this.log, ...answer.Events].slice(-LOG_LINES);
     this.since = answer.Seq;
-    answer.Events.filter(event => event.Seq > this.firstSeq).forEach(event => this.track(event));
+    answer.Events.filter(event => event.Seq > (this.firstSeq ?? 0)).forEach(event => this.track(event));
     // Keep the newest line in sight, as a terminal does
     setTimeout(() => {
       const element = this.terminal?.nativeElement;
@@ -196,19 +196,19 @@ export class AdminGreenPowerComponent extends UnsubscribeOnDestroyAdapter implem
 
   private track(event: ZgpPairingEvent) {
     const status = STATUS_OF_EVENT[event.Event];
-    if (!status || !event.IEEE) {
+    const ieee = event.IEEE;
+    if (!status || !ieee) {
       return;
     }
-    let item = this.joined.find(device => device.ieee === event.IEEE);
-    if (!item) {
-      item = { ieee: event.IEEE, srcId: event.SrcId, status };
-      this.joined.unshift(item);
+    let found = this.joined.find(device => device.ieee === ieee);
+    if (!found) {
+      found = { ieee, srcId: event.SrcId, status };
+      this.joined.unshift(found);
     }
+    const item = found;
     item.status = status;
     if (status === 'inDB' || status === 'Unexpected') {
-      this.apiService
-        .getRawZgpDevice(event.IEEE)
-        .subscribe(record => (item.record = record?.IEEE ? record : undefined));
+      this.apiService.getRawZgpDevice(ieee).subscribe(record => (item.record = record?.IEEE ? record : undefined));
     }
   }
 }
