@@ -2,7 +2,7 @@ import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } f
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { I18nService, Logger, ThemeService, untilDestroyed } from '@app/core';
-import { Plugin } from '@app/shared/models/plugin';
+import { storedPlugin } from '@app/shared/utils/plugin-identity';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
 import { merge, Subscription, forkJoin } from 'rxjs';
@@ -78,7 +78,7 @@ export class AppComponent extends UnsubscribeOnDestroyAdapter implements OnInit,
 
     this.apiService.getPlugin().subscribe(plugin => {
       sessionStorage.setItem('plugin', JSON.stringify(plugin));
-      this.titleService.setTitle(plugin?.Name.concat(' - ').concat(this.translateService.instant('dashboard')));
+      this.setTabTitle(plugin?.Name, 'dashboard');
       this.setTitle();
     });
 
@@ -116,6 +116,12 @@ export class AppComponent extends UnsubscribeOnDestroyAdapter implements OnInit,
     anchor.href = url.toString();
   }
 
+  /** "<hardware name> - <page>", or the page alone while the name is not known. */
+  private setTabTitle(name: string | undefined, pageKey: string) {
+    const page = this.translateService.instant(pageKey);
+    this.titleService.setTitle(name ? `${name} - ${page}` : page);
+  }
+
   private setTitle() {
     const onNavigationEnd = this.router.events.pipe(filter(event => event instanceof NavigationEnd));
 
@@ -136,8 +142,7 @@ export class AppComponent extends UnsubscribeOnDestroyAdapter implements OnInit,
       .subscribe(event => {
         const title = event['title'];
         if (title) {
-          const plugin: Plugin = JSON.parse(sessionStorage.getItem('plugin'));
-          this.titleService.setTitle(plugin?.Name.concat(' - ').concat(this.translateService.instant(title)));
+          this.setTabTitle(storedPlugin()?.Name, title);
         }
       });
   }

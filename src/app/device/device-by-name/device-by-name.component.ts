@@ -116,10 +116,10 @@ export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implement
   filters: { id: Filter; count: number }[] = [];
   filter: Filter = 'all';
   // The device whose name is being edited in its row, and the text typed so far
-  editingNwkId: string = null;
+  editingNwkId: string | null = null;
   nameDraft = '';
   saving = false;
-  rowToDelete: DeviceByName;
+  rowToDelete: DeviceByName | null = null;
   showRSSI = false;
 
   private readonly filterTests: { [id in Filter]: (row: DeviceRow) => boolean } = {
@@ -266,12 +266,16 @@ export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implement
   }
 
   delete() {
+    const device = this.rowToDelete;
+    if (!device) {
+      return;
+    }
     // A Green Power device is not in the plugin's device list: its own route, by IEEE
-    const removal = this.rowToDelete.GreenPower
-      ? this.apiService.deleteZgpDevice(this.rowToDelete.IEEE)
-      : this.apiService.deleteZDeviceName(this.rowToDelete._NwkId);
+    const removal = device.GreenPower
+      ? this.apiService.deleteZgpDevice(device.IEEE)
+      : this.apiService.deleteZDeviceName(device._NwkId);
     removal.subscribe(() => {
-      this.rows = this.rows.filter(row => row.device !== this.rowToDelete);
+      this.rows = this.rows.filter(row => row.device !== device);
       this.toastr.success(this.translate.instant('device.details.removed'));
       this.rowToDelete = null;
       this.applyFilter();
@@ -488,7 +492,7 @@ export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implement
   }
 
   /** Top-level keys of the device Param; a Param the editor cannot read still counts its quoted keys. */
-  private paramKeys(param: string): string[] {
+  private paramKeys(param: string | undefined): string[] {
     const parsed = parsePluginParam(param);
     return parsed.values
       ? Object.keys(parsed.values)

@@ -41,7 +41,7 @@ export class VersionComponent extends UnsubscribeOnDestroyAdapter implements OnI
 
   readonly pluginLabel = pluginLabel;
 
-  private topologyPoll: Subscription;
+  private topologyPoll?: Subscription;
   private statusBarSize?: ResizeObserver;
 
   /** The bar only exists once the plugin has answered, and follows its height from then on. */
