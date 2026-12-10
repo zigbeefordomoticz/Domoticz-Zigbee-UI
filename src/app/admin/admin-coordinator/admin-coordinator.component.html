@@ -44,7 +44,8 @@
         <p class="hint">
           {{
             'admin.coord.channel.energy'
-              | translate: { date: (scanTime * 1000 | date: 'dd/MM/yyyy HH:mm'), count: scanRouters }
+              | translate
+                : { date: scanTime === null ? null : (scanTime * 1000 | date: 'dd/MM/yyyy HH:mm'), count: scanRouters }
           }}
         </p>
         <ng-container [ngTemplateOutlet]="wifiBands"></ng-container>

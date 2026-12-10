@@ -116,11 +116,11 @@
                       }
                       @case ('busy') {
                         <span class="badge text-bg-primary">{{
-                          'admin.firmware.state.' + device.request.State | translate
+                          'admin.firmware.state.' + device.request?.State | translate
                         }}</span>
-                        @if (device.request.FileName !== selectedFirmware.FileName) {
+                        @if (device.request?.FileName !== selectedFirmware.FileName) {
                           <span class="ms-1 text-break">{{
-                            'admin.firmware.device.otherfile' | translate: { file: device.request.FileName }
+                            'admin.firmware.device.otherfile' | translate: { file: device.request?.FileName }
                           }}</span>
                         }
                       }
@@ -278,7 +278,8 @@
                   <span class="badge ms-2" [ngClass]="outcomeClass(request)">{{ outcome(request) }}</span>
                 </div>
                 <div class="text-truncate opacity-75">
-                  {{ request.EndTime * 1000 | date: 'dd/MM HH:mm' }} · {{ request.FileName }}
+                  {{ request.EndTime === undefined ? null : (request.EndTime * 1000 | date: 'dd/MM HH:mm') }} ·
+                  {{ request.FileName }}
                 </div>
               </div>
             }
@@ -295,7 +296,7 @@
     </div>
     <div class="modal-body">
       <div>{{ 'admin.firmware.alert.brand' | translate }} {{ selectedBrand }}</div>
-      <div class="mt-2">{{ 'admin.firmware.alert.filename' | translate }} {{ selectedFirmware.FileName }}</div>
+      <div class="mt-2">{{ 'admin.firmware.alert.filename' | translate }} {{ selectedFirmware?.FileName }}</div>
       @if (force) {
         <div class="mt-2 text-warning" translate="admin.firmware.force"></div>
       }

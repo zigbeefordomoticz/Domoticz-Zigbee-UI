@@ -57,14 +57,15 @@
           <p class="hint" role="status">
             <i class="fa fa-sync fa-spin me-1" aria-hidden="true"></i>
             {{
-              'group.scenes.check.running' | translate: { id: view.scan.capture.sceneId, name: view.scan.capture.name }
+              'group.scenes.check.running'
+                | translate: { id: view.scan?.capture?.sceneId, name: view.scan?.capture?.name }
             }}
           </p>
         } @else if (refusal) {
           <div class="alert alert-warning py-2" role="alert">
             {{
               'group.scenes.check.refused'
-                | translate: { id: view.scan.capture.sceneId, name: view.scan.capture.name, reason: refusal }
+                | translate: { id: view.scan?.capture?.sceneId, name: view.scan?.capture?.name, reason: refusal }
             }}
           </div>
         }

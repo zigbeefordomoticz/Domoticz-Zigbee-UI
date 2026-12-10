@@ -38,9 +38,12 @@
       class="figure"
       routerLink="/admin"
       [queryParams]="{ action: 'plugin' }"
-      [class.figure-warning]="restartNeeded > 0">
+      [class.figure-warning]="(restartNeeded ?? 0) > 0">
       <div class="figure-label">
-        <span class="dot" [class.dot-warning]="restartNeeded > 0" [class.dot-secondary]="!(restartNeeded > 0)"></span>
+        <span
+          class="dot"
+          [class.dot-warning]="(restartNeeded ?? 0) > 0"
+          [class.dot-secondary]="!((restartNeeded ?? 0) > 0)"></span>
         {{ 'settings.fig.pending' | translate }}
       </div>
       <div class="figure-value">

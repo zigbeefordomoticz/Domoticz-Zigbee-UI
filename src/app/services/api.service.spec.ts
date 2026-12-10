@@ -435,7 +435,7 @@ describe('ApiService', () => {
   });
 
   describe('errors', () => {
-    function fail(c: Call, body: unknown, status: number, statusText: string) {
+    function fail(c: Call, body: object | null, status: number, statusText: string) {
       let caught: any;
       let next: unknown = 'nothing';
       c.call(api).subscribe({ next: v => (next = v), error: e => (caught = e) });
