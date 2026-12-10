@@ -777,9 +777,7 @@ export class ApiService {
   }
 
   putConfigureReporting(_NwkId: string, clusters: Configure[]): Observable<void> {
-    const data = new Edit();
-    data.Nwkid = _NwkId;
-    data.Clusters = clusters;
+    const data: Edit = { Nwkid: _NwkId, Clusters: clusters };
     return this.httpClient.put(routes.configureReporting, data).pipe(
       map((body: any) => body),
       catchError(error => this.handleError(error))

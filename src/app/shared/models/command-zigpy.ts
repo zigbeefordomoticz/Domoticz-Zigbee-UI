@@ -1,4 +1,4 @@
-export class CommandZigpy {
+export interface CommandZigpy {
   TargetAddr: string;
   GroupAddressFlag: string;
   AckMode: string;

@@ -1,4 +1,4 @@
-export class DomoticzEnv {
+export interface DomoticzEnv {
   proto: string;
   host: string;
   port: string;

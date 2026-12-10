@@ -1,4 +1,4 @@
-export class DeviceBind {
+export interface DeviceBind {
   NwkId: string;
   IEEE: string;
   ZDeviceName: string;

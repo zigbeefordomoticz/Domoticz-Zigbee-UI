@@ -1,4 +1,4 @@
-export class CasaiaDevice {
+export interface CasaiaDevice {
   IEEE: string;
   IRCode: string;
   Model: string;

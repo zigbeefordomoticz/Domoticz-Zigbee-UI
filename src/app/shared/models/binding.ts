@@ -1,4 +1,4 @@
-export class Binding {
+export interface Binding {
   sourceIeee: string;
   sourceEp: string;
   destIeee: string;

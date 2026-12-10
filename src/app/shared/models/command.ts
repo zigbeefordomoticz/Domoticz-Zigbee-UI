@@ -1,4 +1,4 @@
-export class Command {
+export interface Command {
   NwkId: string;
   Command: string;
   Value: string;
