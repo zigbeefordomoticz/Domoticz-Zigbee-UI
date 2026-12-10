@@ -89,18 +89,18 @@ export class BindingComponent implements OnInit {
   plugin: Plugin;
   devices: ZDevices[] = [];
   search = '';
-  device: ZDevices = null;
+  device: ZDevices | null = null;
   rows: ClusterRow[] = [];
-  table: BindingTable = null;
-  reporting: Configure[] = null;
-  read: ReportingRead = null;
+  table: BindingTable | null = null;
+  reporting: Configure[] | null = null;
+  read: ReportingRead | null = null;
   bindable = new Set<string>();
-  coordinatorIeee: string = null;
+  coordinatorIeee: string | null = null;
   loading = false;
 
-  adding: ClusterRow = null;
+  adding: ClusterRow | null = null;
   targets: DeviceBind[] = [];
-  target: DeviceBind = null;
+  target: DeviceBind | null = null;
 
   constructor(
     private apiService: ApiService,
@@ -170,7 +170,10 @@ export class BindingComponent implements OnInit {
 
   // Asks the device, then reads what the plugin stored a few seconds later
   requestTable() {
-    const nwkId = this.device._NwkId;
+    const nwkId = this.device?._NwkId;
+    if (!nwkId) {
+      return;
+    }
     this.apiService.getBindingTableRequest(nwkId).subscribe(() => {
       this.toastr.success(this.translate.instant('tools.bind.table.asked'));
       timer(3000, 5000)
@@ -187,7 +190,10 @@ export class BindingComponent implements OnInit {
 
   // Asks the device how its attributes report, then reads what it answered so far
   requestReporting() {
-    const nwkId = this.device._NwkId;
+    const nwkId = this.device?._NwkId;
+    if (!nwkId) {
+      return;
+    }
     this.apiService.putReportingRead(nwkId).subscribe(() => {
       this.toastr.success(this.translate.instant('tools.bind.read.asked'));
       timer(3000, 5000)
@@ -207,12 +213,15 @@ export class BindingComponent implements OnInit {
     this.target = null;
     this.targets = [];
     this.apiService.getBindLSTdevice(row.id).subscribe(devices => {
-      this.targets = (devices ?? []).filter(device => device.NwkId !== this.device._NwkId);
+      this.targets = (devices ?? []).filter(device => device.NwkId !== this.device?._NwkId);
     });
   }
 
   bind() {
     const row = this.adding;
+    if (!row || !this.device || !this.target) {
+      return;
+    }
     this.apiService
       .putBinding({
         sourceIeee: this.device.IEEE,
@@ -228,6 +237,10 @@ export class BindingComponent implements OnInit {
   }
 
   unbind(row: ClusterRow, binding: Binding) {
+    // The button is only shown for a binding to a device
+    if (!this.device || !binding.destIeee) {
+      return;
+    }
     this.apiService
       .putUnBinding({
         sourceIeee: this.device.IEEE,
@@ -293,8 +306,11 @@ export class BindingComponent implements OnInit {
 
   // The plugin stores the configuration, and sends it to the device on request only
   saveReporting() {
-    const nwkId = this.device._NwkId;
-    this.apiService.putConfigureReporting(nwkId, this.reporting).subscribe(() => {
+    const nwkId = this.device?._NwkId;
+    if (!nwkId) {
+      return;
+    }
+    this.apiService.putConfigureReporting(nwkId, this.reporting ?? []).subscribe(() => {
       this.toastr.success(this.translate.instant('api.global.succes.saved.notify'));
       this.rows.forEach(row => row.reports.forEach(report => (report.original = { ...report.info })));
       this.sendReporting(nwkId);
@@ -305,16 +321,23 @@ export class BindingComponent implements OnInit {
     this.rows.forEach(row => row.reports.forEach(report => Object.assign(report.info, report.original)));
   }
 
-  sendReporting(nwkId = this.device._NwkId) {
+  sendReporting(nwkId = this.device?._NwkId) {
+    if (!nwkId) {
+      return;
+    }
     this.apiService
       .getTriggerConfigureReporting(nwkId)
       .subscribe(() => this.toastr.success(this.translate.instant('tools.bind.report.sent')));
   }
 
   resetReporting() {
-    this.apiService.deleteConfigureReporting(this.device._NwkId).subscribe(() => {
+    const device = this.device;
+    if (!device) {
+      return;
+    }
+    this.apiService.deleteConfigureReporting(device._NwkId).subscribe(() => {
       this.toastr.success(this.translate.instant('tools.bind.report.reset'));
-      this.select(this.device);
+      this.select(device);
     });
   }
 
@@ -335,17 +358,20 @@ export class BindingComponent implements OnInit {
   }
 
   deviceValue(record: ReportingRecord, field: ReadField): string {
-    const number = parseInt(record[field], 16);
+    const number = parseInt(record[field] ?? '', 16);
     return isNaN(number) ? '—' : String(number);
   }
 
   // The device does not report as saved in the plugin
   differs(report: ReportRow, record: ReportingRecord, field: ReadField): boolean {
-    return parseInt(report.original[field], 16) !== parseInt(record[field], 16);
+    return parseInt(report.original[field] ?? '', 16) !== parseInt(record[field] ?? '', 16);
   }
 
   private readReporting() {
-    const nwkId = this.device._NwkId;
+    const nwkId = this.device?._NwkId;
+    if (!nwkId) {
+      return;
+    }
     this.apiService.getReportingRead(nwkId).subscribe(read => {
       if (this.device?._NwkId !== nwkId) {
         return;
@@ -356,7 +382,10 @@ export class BindingComponent implements OnInit {
   }
 
   private readTable() {
-    const nwkId = this.device._NwkId;
+    const nwkId = this.device?._NwkId;
+    if (!nwkId) {
+      return;
+    }
     this.apiService.getBindingTable(nwkId).subscribe(table => {
       if (this.device?._NwkId !== nwkId) {
         return;
@@ -410,7 +439,7 @@ export class BindingComponent implements OnInit {
     // Reporting has no endpoint: shown under the first endpoint holding the cluster
     (this.reporting ?? []).forEach(cluster => {
       const holder = rows.find(row => row.id === cluster.ClusterId);
-      const row = holder ?? rowFor(this.device.Ep?.[0]?.Ep ?? '01', cluster.ClusterId);
+      const row = holder ?? rowFor(this.device?.Ep?.[0]?.Ep ?? '01', cluster.ClusterId);
       (cluster.Attributes ?? []).forEach(attribute => {
         const info = attribute.Infos?.[0];
         if (info) {

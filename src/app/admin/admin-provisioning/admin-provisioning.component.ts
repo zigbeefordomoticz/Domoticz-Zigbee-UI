@@ -53,16 +53,16 @@ interface JoinedDevice {
 export class AdminProvisioningComponent extends UnsubscribeOnDestroyAdapter implements OnInit {
   mode: 'all' | 'router' = 'all';
   routers: ZDevices[] = [];
-  router: string = null;
+  router: string | null = null;
   seconds: number | null = null;
   joined: JoinedDevice[] = [];
   devices: DeviceByName[] = [];
   // Of the list of devices already paired: the Zigbee ones, then the Green Power ones
   greenPower: DeviceByName[] = [];
   paired: DeviceByName[] = [];
-  device: string = null;
+  device: string | null = null;
 
-  private polling: Subscription;
+  private polling: Subscription | null = null;
 
   constructor(
     private apiService: ApiService,
@@ -92,7 +92,7 @@ export class AdminProvisioningComponent extends UnsubscribeOnDestroyAdapter impl
   }
 
   get open(): boolean {
-    return this.seconds > 0;
+    return (this.seconds ?? 0) > 0;
   }
 
   get permanent(): boolean {
@@ -140,6 +140,9 @@ export class AdminProvisioningComponent extends UnsubscribeOnDestroyAdapter impl
   }
 
   fullReset() {
+    if (!this.device) {
+      return;
+    }
     this.apiService
       .putPairingFullReset(this.device)
       .subscribe(() => this.toastr.success(this.translate.instant('admin.fullreset.notify')));
@@ -147,9 +150,15 @@ export class AdminProvisioningComponent extends UnsubscribeOnDestroyAdapter impl
 
   recreateWidgets() {
     const greenPower = this.greenPowerDevice;
+    const device = this.device;
     const request = greenPower
       ? this.apiService.putRecreateGreenPowerWidgets(greenPower.IEEE)
-      : this.apiService.putRecreateWidgets(this.device);
+      : device
+        ? this.apiService.putRecreateWidgets(device)
+        : null;
+    if (!request) {
+      return;
+    }
     request.subscribe(() => this.toastr.success(this.translate.instant('admin.recreate.notify')));
   }
 

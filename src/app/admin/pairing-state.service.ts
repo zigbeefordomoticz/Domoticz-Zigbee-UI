@@ -14,7 +14,7 @@ export const PERMIT_TO_JOIN_DURATION = 240;
 @Injectable({ providedIn: 'root' })
 export class PairingStateService {
   readonly seconds$ = new BehaviorSubject<number | null>(null);
-  private ticker: Subscription;
+  private ticker: Subscription | null = null;
 
   constructor(private apiService: ApiService) {}
 
@@ -33,19 +33,19 @@ export class PairingStateService {
         if (this.counting(left)) {
           this.seconds$.next(left - 1);
         } else {
-          this.ticker.unsubscribe();
+          this.ticker?.unsubscribe();
           this.ticker = null;
         }
       });
     }
   }
 
-  private counting(seconds: number): boolean {
-    return seconds > 0 && seconds !== PERMIT_TO_JOIN_PERMANENT;
+  private counting(seconds: number | null): seconds is number {
+    return seconds !== null && seconds > 0 && seconds !== PERMIT_TO_JOIN_PERMANENT;
   }
 }
 
-export function pairingLeft(seconds: number): string {
+export function pairingLeft(seconds: number | null): string {
   const s = Math.max(0, seconds ?? 0);
   return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 }

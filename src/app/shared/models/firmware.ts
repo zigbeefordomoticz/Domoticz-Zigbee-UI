@@ -41,7 +41,7 @@ export interface DevicesByManufacturer {
 export interface DeviceOtaImage {
   ImageType: string;
   ManufCode: string;
-  CurrentFileVersion: string;
+  CurrentFileVersion?: string;
 }
 
 export class FirmwareUpdate {
