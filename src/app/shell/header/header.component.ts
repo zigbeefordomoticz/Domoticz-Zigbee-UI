@@ -25,15 +25,15 @@ export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnIn
   menuHidden = true;
   permitToJoin: any;
   permitChecked = false;
-  restart: boolean;
-  showManufacturerCasaia: boolean;
-  showManufacturerZlinky: boolean;
-  showManufacturerGamma: boolean;
-  showManufacturerChameleon: boolean;
-  logError: boolean;
-  settings: Array<Settings>;
+  restart = false;
+  showManufacturerCasaia = false;
+  showManufacturerZlinky = false;
+  showManufacturerGamma = false;
+  showManufacturerChameleon = false;
+  logError = false;
+  settings?: Array<Settings>;
   settingsToSave: Array<Setting> = [];
-  plugin: Plugin | null;
+  plugin: Plugin | null = null;
   poll = false;
   readonly themePreferences = THEME_PREFERENCES;
   /** Seconds between two refreshes, for the auto-refresh toggle's title. */

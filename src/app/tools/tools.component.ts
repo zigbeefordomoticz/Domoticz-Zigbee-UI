@@ -39,8 +39,8 @@ interface SourceGroup {
   standalone: false
 })
 export class ToolsComponent implements OnInit {
-  @ViewChild('viewer') viewerRef: ElementRef<HTMLElement>;
-  @ViewChild('layout') layoutRef: ElementRef<HTMLElement>;
+  @ViewChild('viewer') viewerRef?: ElementRef<HTMLElement>;
+  @ViewChild('layout') layoutRef?: ElementRef<HTMLElement>;
 
   logFile: LogFile | null = null;
   groups: SourceGroup[] = [];
@@ -57,7 +57,7 @@ export class ToolsComponent implements OnInit {
   viewerWidth: number | null = readWidth();
   private dragFrom: { x: number; width: number } | null = null;
 
-  private sources: Record<string, Source>;
+  private sources!: Record<string, Source>;
 
   constructor(
     private apiService: ApiService,

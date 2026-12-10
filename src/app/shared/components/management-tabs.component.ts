@@ -14,7 +14,7 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
   standalone: false
 })
 export class ManagementTabsComponent {
-  @Input() active: 'device' | 'group';
+  @Input({ required: true }) active!: 'device' | 'group';
 
   readonly tabs: { path: 'device' | 'group'; label: string }[] = [
     { path: 'device', label: 'management.tabs.devices' },

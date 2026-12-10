@@ -14,8 +14,8 @@ import { catchError } from 'rxjs/operators';
   standalone: false
 })
 export class DeviceComponent implements OnInit {
-  form: FormGroup;
-  devices: DeviceByName[];
+  form!: FormGroup;
+  devices?: DeviceByName[];
   greenPower: DeviceByName[] = [];
 
   constructor(

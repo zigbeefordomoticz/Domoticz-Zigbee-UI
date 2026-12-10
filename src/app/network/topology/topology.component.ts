@@ -24,8 +24,8 @@ export function newestFirst(keys: Array<number | string>): TopologyReport[] {
   standalone: false
 })
 export class TopologyComponent implements OnInit {
-  timeStamp: string;
-  topologies$: Observable<TopologyReport[]>;
+  timeStamp?: string;
+  topologies$!: Observable<TopologyReport[]>;
 
   constructor(
     private apiService: ApiService,

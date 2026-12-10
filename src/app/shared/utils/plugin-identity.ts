@@ -28,7 +28,7 @@ export function storedPlugin(): Plugin | null {
  * Any other branch, or a detached HEAD, is known by its commit: the VERSION file there is the one
  * the branch started from, and would mislead.
  */
-export function pluginIdentity(plugin: Plugin): PluginIdentity {
+export function pluginIdentity(plugin: Plugin | null | undefined): PluginIdentity {
   const commit = plugin?.PluginCommit?.slice(0, SHORT_COMMIT_LENGTH) || null;
   const gitBranch = plugin?.PluginCommitBranch || null;
   return {

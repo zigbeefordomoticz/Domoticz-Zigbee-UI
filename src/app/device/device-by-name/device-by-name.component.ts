@@ -110,7 +110,7 @@ interface DeviceRow {
   standalone: false
 })
 export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implements OnChanges, OnInit {
-  @Input() devices: DeviceByName[];
+  @Input() devices?: DeviceByName[];
   // Green Power devices: removed from their details window when they have no widget, else with their last widget
   @Input() greenPower: DeviceByName[] = [];
   rows: DeviceRow[] = [];
@@ -138,7 +138,7 @@ export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implement
     greenpower: row => row.greenPower
   };
 
-  @ViewChild('content') private removeConfirm: TemplateRef<unknown>;
+  @ViewChild('content') private removeConfirm!: TemplateRef<unknown>;
 
   // Focus the name input as soon as a row switches to edit mode; select once ngModel has filled it
   @ViewChild('nameInput') set nameInput(input: ElementRef<HTMLInputElement>) {

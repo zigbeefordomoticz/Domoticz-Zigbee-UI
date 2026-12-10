@@ -92,10 +92,10 @@ const MODE_KEY = 'z4d.settings.mode';
   standalone: false
 })
 export class SettingsComponent implements OnInit {
-  @ViewChild('contentRestart') contentRestart: TemplateRef<any>;
-  @ViewChild('contentReset') contentReset: TemplateRef<any>;
-  @ViewChild('contentErase') contentErase: TemplateRef<any>;
-  @ViewChild('contentDanger') contentDanger: TemplateRef<any>;
+  @ViewChild('contentRestart') contentRestart!: TemplateRef<any>;
+  @ViewChild('contentReset') contentReset!: TemplateRef<any>;
+  @ViewChild('contentErase') contentErase!: TemplateRef<any>;
+  @ViewChild('contentDanger') contentDanger!: TemplateRef<any>;
 
   themes: Settings[] = [];
   rows: Row[] = [];

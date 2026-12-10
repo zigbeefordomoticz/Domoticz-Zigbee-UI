@@ -60,12 +60,13 @@ interface AttentionItem {
   standalone: false
 })
 export class DashboardSummaryComponent implements OnChanges {
-  @Input() pluginStats: PluginStats;
+  // Shown by the Dashboard once the plugin has answered
+  @Input({ required: true }) pluginStats!: PluginStats;
   @Input() devices: any[] = [];
   // Green Power devices: never polled, so no health status; counted as OK in "Devices live"
   @Input() greenPowerCount = 0;
   @Input() certified: any[] = [];
-  @Input() plugin: Plugin;
+  @Input() plugin?: Plugin;
   @Input() pluginHealth: any;
   @Input() groups: Group[] = [];
   @Input() coordinator: any;

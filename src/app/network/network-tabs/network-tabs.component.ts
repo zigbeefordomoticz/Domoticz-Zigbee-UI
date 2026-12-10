@@ -21,7 +21,7 @@ import { coordinatorTone, devicesTone, Tone } from '@app/shared/utils/status-ton
   standalone: false
 })
 export class NetworkTabsComponent implements OnInit {
-  @Input() active: string;
+  @Input({ required: true }) active!: string;
 
   channel: number | null = null;
   routers: number | null = null;

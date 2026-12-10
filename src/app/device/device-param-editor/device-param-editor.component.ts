@@ -27,8 +27,8 @@ interface Field {
   standalone: false
 })
 export class DeviceParamEditorComponent implements OnInit {
-  @Input() device: DeviceByName;
-  @Input() save: (param: string) => Observable<void>;
+  @Input() device!: DeviceByName;
+  @Input() save!: (param: string) => Observable<void>;
 
   enabled = true;
   fields: Field[] = [];

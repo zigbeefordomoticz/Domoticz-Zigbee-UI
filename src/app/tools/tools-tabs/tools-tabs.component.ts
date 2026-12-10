@@ -19,10 +19,10 @@ import { debugState, DebugState } from '../debug-state';
   standalone: false
 })
 export class ToolsTabsComponent extends UnsubscribeOnDestroyAdapter implements OnInit {
-  @Input() active: string;
+  @Input({ required: true }) active!: string;
 
-  plugin: Plugin;
-  identity: PluginIdentity;
+  plugin?: Plugin;
+  identity?: PluginIdentity;
   pluginTone: Tone = 'secondary';
   debug: DebugState | null = null;
   newErrors = false;

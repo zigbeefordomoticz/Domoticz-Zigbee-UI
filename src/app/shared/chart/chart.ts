@@ -14,9 +14,9 @@ import { AsyncSubject, Observable } from 'rxjs';
  */
 export class Chart {
   ref?: Highcharts.Chart;
-  ref$: Observable<Highcharts.Chart>;
+  ref$!: Observable<Highcharts.Chart>;
 
-  private refSubject: AsyncSubject<Highcharts.Chart>;
+  private refSubject!: AsyncSubject<Highcharts.Chart>;
 
   constructor(public options: Highcharts.Options = { series: [] }) {
     this.resetRef();

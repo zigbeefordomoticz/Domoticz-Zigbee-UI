@@ -54,10 +54,10 @@ export interface FirmwareDevice extends DevicesByManufacturer {
 export class FirmwareComponent extends UnsubscribeOnDestroyAdapter implements OnInit {
   firmwaresByBrand: FirmwareManufacturer = {};
   brands: string[] = [];
-  selectedBrand: string;
-  selectedFirmware: Firmware | null;
+  selectedBrand = '';
+  selectedFirmware: Firmware | null = null;
 
-  devices: FirmwareDevice[] | null;
+  devices: FirmwareDevice[] | null = null;
   otherDevices: FirmwareDevice[] = [];
   showOtherDevices = false;
   // Devices the plugin never offers the selected file to, because of their model
@@ -69,13 +69,13 @@ export class FirmwareComponent extends UnsubscribeOnDestroyAdapter implements On
   requests: OtaRequest[] = [];
   finished: OtaRequest[] = [];
   // Plugin older than the request list: only the joined footer fields exist
-  legacyDevice: string;
-  legacyProgress: string;
+  legacyDevice = '';
+  legacyProgress = '';
   // The plugin's clock minus the browser's (seconds): StartTime and EndTime are plugin times
   private clockOffset = 0;
 
-  devicesModal: FirmwareDevice[];
-  requestToCancel: OtaRequest;
+  devicesModal: FirmwareDevice[] = [];
+  requestToCancel: OtaRequest | null = null;
 
   constructor(
     private apiService: ApiService,

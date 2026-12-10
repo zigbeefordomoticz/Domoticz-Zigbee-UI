@@ -24,8 +24,8 @@ type UpgradeState = 'idle' | 'running' | 'done' | 'failed';
   standalone: false
 })
 export class AdminPluginComponent implements OnInit {
-  plugin: Plugin;
-  identity: PluginIdentity;
+  plugin?: Plugin;
+  identity?: PluginIdentity;
   state: UpgradeState = 'idle';
   output = '';
 

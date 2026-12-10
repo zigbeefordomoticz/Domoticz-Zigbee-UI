@@ -188,10 +188,12 @@ The state below is current; do not treat the dependency set as free to move.
   heavy screens, one at a time: the device list is done (see `CLAUDE.md`),
   the dashboard is next.
 - **`tsconfig.app.json` is `"strict": true` and `"strictTemplates": true`,
-  except `strictPropertyInitialization`**, which is next (see `CLAUDE.md`).
-  `strictNullChecks` is on, templates included. New code must also compile
-  with `strictPropertyInitialization` on: do not add code that relies on it
-  being off.
+  with no override.** Do not switch a strict flag off again. A field the
+  plugin's answer fills is optional (`plugin?: Plugin`) and read with a
+  guard; `!` is only for what is set before first use (`@ViewChild` of a
+  template outside any `@if`, a form built in `ngOnInit`, an input set right
+  after a modal opens). A mandatory template input is
+  `@Input({ required: true })`. See `CLAUDE.md`.
 - **Three angular-eslint rules are off on purpose** — `prefer-standalone`,
   `prefer-inject` and `prefer-on-push-component-change-detection`, with
   reasons recorded in `eslint.config.js`. Running

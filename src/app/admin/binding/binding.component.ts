@@ -82,11 +82,11 @@ interface ClusterRow {
   standalone: false
 })
 export class BindingComponent implements OnInit {
-  @ViewChild('panel') panelRef: ElementRef<HTMLElement>;
+  @ViewChild('panel') panelRef?: ElementRef<HTMLElement>;
 
   readonly readFields: ReadField[] = ['MinInterval', 'MaxInterval', 'Change'];
 
-  plugin: Plugin;
+  plugin?: Plugin;
   devices: ZDevices[] = [];
   search = '';
   device: ZDevices | null = null;

@@ -93,7 +93,7 @@ interface SignalChart {
   standalone: false
 })
 export class DeviceDetailsComponent implements OnInit {
-  @Input() device: DeviceByName;
+  @Input() device!: DeviceByName;
   @Input() canRemove = false;
   // The table's Health pill tone (health-success, -warning, -danger, -secondary in theme.scss)
   @Input() healthTone = 'secondary';

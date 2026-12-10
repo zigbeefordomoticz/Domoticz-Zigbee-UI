@@ -35,7 +35,7 @@ const STATUS_BAR_HEIGHT = '--z4d-status-bar-height';
   standalone: false
 })
 export class VersionComponent extends UnsubscribeOnDestroyAdapter implements OnInit, OnDestroy {
-  fork$: Observable<any>;
+  fork$!: Observable<any>;
   poll = false;
   fork: any;
 

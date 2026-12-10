@@ -20,7 +20,7 @@ interface Credit {
   standalone: false
 })
 export class AboutComponent implements OnInit {
-  version$: Observable<string>;
+  version$!: Observable<string>;
   readonly year = new Date().getFullYear();
 
   // Interpolated into the about.* translations, so each URL is written once
