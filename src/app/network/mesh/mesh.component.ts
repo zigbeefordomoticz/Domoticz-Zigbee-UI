@@ -31,8 +31,8 @@ import { MeshDeviceType, resolveDeviceType } from './mesh-device-type';
 export class MeshComponent extends UnsubscribeOnDestroyAdapter implements OnInit {
   /** Newest first, which is the reverse of what the endpoint sends. */
   scans: TopologyScanSummary[] = [];
-  selected: TopologyScanSummary;
-  scan: TopologyScan;
+  selected?: TopologyScanSummary;
+  scan?: TopologyScan;
 
   /**
    * What each node is, by nwkid, for the graph's node icons.
@@ -117,7 +117,8 @@ export class MeshComponent extends UnsubscribeOnDestroyAdapter implements OnInit
         this.scans = [...(scans ?? [])].sort((a, b) => b.timestamp - a.timestamp);
         this.loadingScans = false;
 
-        if (this.selected && !this.scans.some(scan => scan.timestamp === this.selected.timestamp)) {
+        const selected = this.selected;
+        if (selected && !this.scans.some(scan => scan.timestamp === selected.timestamp)) {
           this.selected = undefined;
           this.scan = undefined;
         }

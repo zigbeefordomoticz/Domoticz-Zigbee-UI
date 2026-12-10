@@ -191,7 +191,10 @@ export class NetworkInterferenceComponent extends UnsubscribeOnDestroyAdapter im
     const levels = this.average;
     this.quietest = levels
       ? CHANNELS.map((channel, index) => ({ channel, level: levels[index] }))
-          .filter(entry => entry.level !== null && entry.channel !== this.channel)
+          .filter(
+            (entry): entry is { channel: number; level: number } =>
+              entry.level !== null && entry.channel !== this.channel
+          )
           .sort((a, b) => a.level - b.level)
           .slice(0, 3)
       : [];
@@ -229,7 +232,7 @@ function levelsOf(stat: NwkStat): Levels | null {
 }
 
 function averageOf(rows: Array<Levels | null>): Levels | null {
-  const measured = rows.filter(row => row);
+  const measured = rows.filter((row): row is Levels => row !== null);
   if (!measured.length) {
     return null;
   }
