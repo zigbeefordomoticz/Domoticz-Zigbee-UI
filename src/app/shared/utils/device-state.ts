@@ -28,7 +28,7 @@ export function deviceState(device: DeviceLike): DeviceState {
 }
 
 /** The state told by a Health value alone (mesh graph, group members). */
-export function healthState(health: string | undefined): DeviceState {
+export function healthState(health: string | null | undefined): DeviceState {
   switch (health) {
     case 'Live':
       return 'live';

@@ -82,7 +82,7 @@ export class NetworkTabsComponent implements OnInit {
   }
 
   // IEEE 802.15.4, 2.4 GHz: channel 11 is 2405 MHz, then 5 MHz apart
-  get megahertz(): number {
-    return 2405 + 5 * (this.channel - 11);
+  get megahertz(): number | null {
+    return this.channel === null ? null : 2405 + 5 * (this.channel - 11);
   }
 }

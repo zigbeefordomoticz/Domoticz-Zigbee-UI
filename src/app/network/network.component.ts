@@ -27,7 +27,7 @@ export class NetworkComponent extends UnsubscribeOnDestroyAdapter implements OnI
     this.subs.sink = this.activatedRoute.queryParamMap.subscribe(params => {
       // The menu and the figures link here with ?view=mesh|topology|interference; none, or an unknown one, opens Mesh
       const view = params.get('view');
-      this.view = VIEWS.includes(view) ? view : 'mesh';
+      this.view = view && VIEWS.includes(view) ? view : 'mesh';
     });
   }
 }

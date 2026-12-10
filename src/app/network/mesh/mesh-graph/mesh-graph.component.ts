@@ -11,7 +11,7 @@ import {
   ChangeDetectionStrategy,
   effect
 } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup } from '@angular/forms';
 import { Theme, ThemeService } from '@app/core/theme.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import {
@@ -171,9 +171,9 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
   visibleHops = 0;
   visibleChildLinks = 0;
 
-  selectedNode: MeshNode;
+  selectedNode?: MeshNode;
   /** The selected node's ZDeviceID, when the device list has one for it. */
-  selectedDeviceType: MeshDeviceType;
+  selectedDeviceType?: MeshDeviceType;
   selectedNeighbours: MeshNeighbourRow[] = [];
   selectedRoutes: Array<TopologyScanRoute & { roles: string[] }> = [];
   /** Nodes that declare the selected node as one of their children. */
@@ -187,8 +187,8 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
    * second "this node was asked and declared no children".
    */
   selectedChildrenKnown = false;
-  selectedLink: MeshLink;
-  selectedHop: MeshRouteHop;
+  selectedLink?: MeshLink;
+  selectedHop?: MeshRouteHop;
 
   /** Exposed for the legend. */
   readonly lqiPoorMax = LQI_POOR_MAX;
@@ -203,7 +203,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
    */
   iconLegend: Array<{ family: MeshDeviceFamily; icon: string }> = [];
 
-  private cy: cytoscape.Core;
+  private cy?: cytoscape.Core;
   private viewReady = false;
   private nodesById = new Map<string, MeshNode>();
   private routeGraph: MeshRouteGraph;
@@ -363,7 +363,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
 
   /** The mode the edge selector is on. */
   get edgeMode(): EdgeMode {
-    return (this.form?.get('edges').value as EdgeMode) ?? 'neighbours';
+    return (this.form?.get('edges')?.value as EdgeMode) ?? 'neighbours';
   }
 
   /** True when the current mode draws neighbour links. */
@@ -387,7 +387,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
 
   /** True when the graph is drawing device icons rather than plain shapes. */
   get showsIcons(): boolean {
-    return !!this.form?.get('showIcons').value;
+    return !!this.form?.get('showIcons')?.value;
   }
 
   /** The Font Awesome class of a family's glyph, for the legend and the panel. */
@@ -456,7 +456,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
       // scan cannot draw must not be left selected against the old one: it
       // would show an empty graph and blame the mesh for it.
       if (this.modeForced || !this.modeAvailable(this.edgeMode)) {
-        this.form.get('edges').setValue(this.defaultMode(), { emitEvent: false });
+        this.control('edges').setValue(this.defaultMode(), { emitEvent: false });
         this.modeForced = true;
       }
       // A route is an answer about one scan. Carrying the chosen node over to
@@ -493,24 +493,24 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
       pathNode: [null]
     });
 
-    this.subs.sink = this.form.get('focusedNode').valueChanges.subscribe((nwkid: string) => this.focusNode(nwkid));
-    this.subs.sink = this.form.get('layout').valueChanges.subscribe(() => this.runLayout());
+    this.subs.sink = this.control('focusedNode').valueChanges.subscribe((nwkid: string) => this.focusNode(nwkid));
+    this.subs.sink = this.control('layout').valueChanges.subscribe(() => this.runLayout());
     // Only a user's change reaches here: every programmatic one above passes
     // `emitEvent: false`.
-    this.subs.sink = this.form.get('edges').valueChanges.subscribe(() => {
+    this.subs.sink = this.control('edges').valueChanges.subscribe(() => {
       this.modeForced = false;
       this.syncControlAvailability();
       this.applyFilters();
     });
     ['showTree', 'showSibling', 'showOther', 'showUnknown', 'lqiRange', 'hideEndDevices', 'hideIsolated'].forEach(
       name => {
-        this.subs.sink = this.form.get(name).valueChanges.subscribe(() => this.applyFilters());
+        this.subs.sink = this.control(name).valueChanges.subscribe(() => this.applyFilters());
       }
     );
     // Icons are a drawing choice, not a filter: nothing is added to or taken
     // off the graph, so applyFilters() has no part in it.
-    this.subs.sink = this.form.get('showIcons').valueChanges.subscribe(() => this.applyIcons());
-    this.subs.sink = this.form.get('pathNode').valueChanges.subscribe(() => this.updatePath());
+    this.subs.sink = this.control('showIcons').valueChanges.subscribe(() => this.applyIcons());
+    this.subs.sink = this.control('pathNode').valueChanges.subscribe(() => this.updatePath());
     this.syncControlAvailability();
   }
 
@@ -559,7 +559,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
   private syncControlAvailability(): void {
     const drawsLinks = this.drawsLinks;
     ['lqiRange', 'showTree', 'showSibling', 'showOther', 'showUnknown'].forEach(name => {
-      const control = this.form.get(name);
+      const control = this.control(name);
       // emitEvent: false, because enabling or disabling a control fires
       // valueChanges, and every one of these re-enters applyFilters().
       if (drawsLinks) {
@@ -650,7 +650,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
     });
 
     return Array.from(byPair.values()).map(link => {
-      const rows = [link.aReported, link.bReported].filter(Boolean);
+      const rows = [link.aReported, link.bReported].filter(row => row !== undefined);
       const readings = rows.map(row => row.lqi).filter((lqi): lqi is number => typeof lqi === 'number');
 
       link.lqi = readings.length ? Math.max(...readings) : null;
@@ -778,7 +778,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
     // move; keeping it out of the Angular zone avoids a change-detection pass
     // per frame. Handlers that touch component state re-enter with zone.run().
     this.zone.runOutsideAngular(() => {
-      this.cy = cytoscape({
+      const cy = cytoscape({
         container: this.graphContainer.nativeElement,
         elements: this.elements(),
         style: this.stylesheet(),
@@ -786,17 +786,18 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
         maxZoom: 4,
         wheelSensitivity: 0.2
       });
+      this.cy = cy;
 
-      this.cy.on('tap', 'node', event => {
+      cy.on('tap', 'node', event => {
         const id = event.target.id();
         this.zone.run(() => this.selectNode(id));
       });
-      this.cy.on('tap', 'edge', event => {
+      cy.on('tap', 'edge', event => {
         const id = event.target.id();
         this.zone.run(() => this.selectEdge(id));
       });
-      this.cy.on('tap', event => {
-        if (event.target === this.cy) {
+      cy.on('tap', event => {
+        if (event.target === cy) {
           this.zone.run(() => this.clearSelection());
         }
       });
@@ -923,11 +924,12 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
    * the selection and the filters alone.
    */
   private applyIcons(): void {
-    if (!this.cy) {
+    const cy = this.cy;
+    if (!cy) {
       return;
     }
-    this.cy.batch(() => {
-      this.cy.nodes().forEach(element => {
+    cy.batch(() => {
+      cy.nodes().forEach(element => {
         const node = this.nodesById.get(element.id());
         element.data('icon', node ? this.iconOf(node) : '');
       });
@@ -1127,14 +1129,15 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
    * what collapsed the drawn graph into a hairball around the coordinator.
    */
   private applyLayout(): void {
-    if (!this.cy) {
+    const cy = this.cy;
+    if (!cy) {
       return;
     }
-    const name = this.form.get('layout').value as string;
-    const drawn = this.cy.elements(':visible');
+    const name = this.control('layout').value as string;
+    const drawn = cy.elements(':visible');
     // Filters that leave nothing standing would otherwise lay out an empty
     // collection and leave every node where it was.
-    const eles = drawn.nodes().nonempty() ? drawn : this.cy.elements();
+    const eles = drawn.nodes().nonempty() ? drawn : cy.elements();
     const options: any = { name, animate: false, fit: true, padding: 30, eles, boundingBox: this.canvasBox() };
 
     if (name === 'cose') {
@@ -1156,7 +1159,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
       }
     }
 
-    this.cy.layout(options).run();
+    cy.layout(options).run();
   }
 
   /**
@@ -1178,8 +1181,12 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
    * on an empty box.
    */
   private canvasBox(): { x1: number; y1: number; w: number; h: number } | undefined {
-    const width = this.cy.width();
-    const height = this.cy.height();
+    const cy = this.cy;
+    if (!cy) {
+      return undefined;
+    }
+    const width = cy.width();
+    const height = cy.height();
     return width > 0 && height > 0 ? { x1: 0, y1: 0, w: width, h: height } : undefined;
   }
 
@@ -1217,28 +1224,29 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
   }
 
   private applyFilters(): void {
-    if (!this.cy) {
+    const cy = this.cy;
+    if (!cy) {
       return;
     }
     const drawsLinks = this.drawsLinks;
     const drawsHops = this.drawsHops;
     const drawsChildren = this.drawsChildren;
     const kinds: Record<MeshLinkKind, boolean> = {
-      tree: !!this.form.get('showTree').value,
-      sibling: !!this.form.get('showSibling').value,
-      other: !!this.form.get('showOther').value,
-      unknown: !!this.form.get('showUnknown').value
+      tree: !!this.control('showTree').value,
+      sibling: !!this.control('showSibling').value,
+      other: !!this.control('showOther').value,
+      unknown: !!this.control('showUnknown').value
     };
-    const [lqiMin, lqiMax] = (this.form.get('lqiRange').value as number[]) ?? [0, 255];
-    const hideEndDevices = !!this.form.get('hideEndDevices').value;
-    const hideIsolated = !!this.form.get('hideIsolated').value;
+    const [lqiMin, lqiMax] = (this.control('lqiRange').value as number[]) ?? [0, 255];
+    const hideEndDevices = !!this.control('hideEndDevices').value;
+    const hideIsolated = !!this.control('hideIsolated').value;
 
-    this.cy.batch(() => {
-      this.cy.nodes().forEach(node => {
+    cy.batch(() => {
+      cy.nodes().forEach(node => {
         node.toggleClass('hidden', hideEndDevices && node.data('type') === 'end_device');
       });
 
-      this.cy.edges().forEach(edge => {
+      cy.edges().forEach(edge => {
         const kind = edge.data('kind') as MeshLinkKind | 'route' | 'child' | 'path';
         let hidden: boolean;
 
@@ -1271,14 +1279,13 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
 
       // A node the path goes through is part of the answer, so no filter may
       // take it off the picture while the path is drawn.
-      this.cy.nodes('.on-path').removeClass('hidden');
+      cy.nodes('.on-path').removeClass('hidden');
 
       if (hideIsolated) {
         // Cytoscape's selector grammar has no `:not()`, and an unparsable
         // selector matches everything rather than failing, so the class is
         // subtracted with `not()` instead.
-        this.cy
-          .nodes()
+        cy.nodes()
           .not('.hidden')
           .forEach(node => {
             node.toggleClass('hidden', !node.hasClass('on-path') && node.connectedEdges().not('.hidden').empty());
@@ -1286,10 +1293,10 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
       }
     });
 
-    this.visibleNodes = this.cy.nodes().not('.hidden').length;
-    this.visibleLinks = this.cy.edges('[kind != "route"][kind != "child"][kind != "path"]').not('.hidden').length;
-    this.visibleHops = this.cy.edges('[kind = "route"]').not('.hidden').length;
-    this.visibleChildLinks = this.cy.edges('[kind = "child"]').not('.hidden').length;
+    this.visibleNodes = cy.nodes().not('.hidden').length;
+    this.visibleLinks = cy.edges('[kind != "route"][kind != "child"][kind != "path"]').not('.hidden').length;
+    this.visibleHops = cy.edges('[kind = "route"]').not('.hidden').length;
+    this.visibleChildLinks = cy.edges('[kind = "child"]').not('.hidden').length;
   }
 
   private selectEdge(id: string): void {
@@ -1325,9 +1332,13 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
     this.selectedChildren = node.associated_devices ?? [];
     this.selectedChildrenKnown = Array.isArray(node.associated_devices);
 
-    const element = this.cy.getElementById(nwkid);
-    this.cy.batch(() => {
-      this.cy.elements().addClass('faded').removeClass('highlighted');
+    const cy = this.cy;
+    if (!cy) {
+      return;
+    }
+    const element = cy.getElementById(nwkid);
+    cy.batch(() => {
+      cy.elements().addClass('faded').removeClass('highlighted');
       element.closedNeighborhood().removeClass('faded').addClass('highlighted');
     });
   }
@@ -1359,9 +1370,13 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
   }
 
   private highlightEdge(id: string): void {
-    const edge = this.cy.getElementById(id);
-    this.cy.batch(() => {
-      this.cy.elements().addClass('faded').removeClass('highlighted');
+    const cy = this.cy;
+    if (!cy) {
+      return;
+    }
+    const edge = cy.getElementById(id);
+    cy.batch(() => {
+      cy.elements().addClass('faded').removeClass('highlighted');
       edge.removeClass('faded').addClass('highlighted');
       edge.connectedNodes().removeClass('faded').addClass('highlighted');
     });
@@ -1380,21 +1395,23 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
     this.links
       .filter(link => link.a === nwkid || link.b === nwkid)
       .forEach(link => {
-        [link.aReported, link.bReported].filter(Boolean).forEach(row => {
-          const reported = row.reporter === nwkid;
-          const peer = reported ? row.neighbor : row.reporter;
-          rows.push({
-            peer,
-            peerLabel: this.label(peer),
-            direction: reported ? 'reported' : 'heard',
-            relationship: row.relationship,
-            device_type: row.device_type,
-            lqi: row.lqi,
-            depth: row.depth,
-            rx_on_when_idle: row.rx_on_when_idle,
-            permit_joining: row.permit_joining
+        [link.aReported, link.bReported]
+          .filter(row => row !== undefined)
+          .forEach(row => {
+            const reported = row.reporter === nwkid;
+            const peer = reported ? row.neighbor : row.reporter;
+            rows.push({
+              peer,
+              peerLabel: this.label(peer),
+              direction: reported ? 'reported' : 'heard',
+              relationship: row.relationship,
+              device_type: row.device_type,
+              lqi: row.lqi,
+              depth: row.depth,
+              rx_on_when_idle: row.rx_on_when_idle,
+              permit_joining: row.permit_joining
+            });
           });
-        });
       });
 
     return rows.sort((a, b) => (b.lqi ?? -1) - (a.lqi ?? -1));
@@ -1429,25 +1446,36 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
   }
 
   private focusNode(nwkid: string): void {
-    if (!nwkid || !this.cy) {
+    const cy = this.cy;
+    if (!nwkid || !cy) {
       return;
     }
-    const node = this.cy.getElementById(nwkid);
+    const node = cy.getElementById(nwkid);
     if (node.empty()) {
       return;
     }
-    this.cy.animate({ center: { eles: node }, zoom: 1.2, duration: 250 });
+    cy.animate({ center: { eles: node }, zoom: 1.2, duration: 250 });
     this.selectNode(nwkid);
   }
 
   private zoomBy(factor: number): void {
-    if (!this.cy) {
+    const cy = this.cy;
+    if (!cy) {
       return;
     }
-    this.cy.zoom({
-      level: this.cy.zoom() * factor,
-      renderedPosition: { x: this.cy.width() / 2, y: this.cy.height() / 2 }
+    cy.zoom({
+      level: cy.zoom() * factor,
+      renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 }
     });
+  }
+
+  /** A control of `form`: every name used in this component is one `ngOnInit` builds. */
+  private control(name: string): AbstractControl {
+    const control = this.form.get(name);
+    if (!control) {
+      throw new Error('Mesh form has no control ' + name);
+    }
+    return control;
   }
 
   private destroyGraph(): void {
@@ -1459,7 +1487,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
 
   /** The node the route view is centred on. */
   get pathNode(): string | null {
-    return (this.form?.get('pathNode').value as string) ?? null;
+    return (this.form?.get('pathNode')?.value as string) ?? null;
   }
 
   /**
@@ -1500,7 +1528,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
 
   /** From one device's route back to the coordinator's view of the whole mesh. */
   clearPath(): void {
-    this.form?.get('pathNode').setValue(this.scan?.coordinator ?? null);
+    this.form?.get('pathNode')?.setValue(this.scan?.coordinator ?? null);
   }
 
   /** Work the routes out again, against the scan on screen. */
@@ -1510,7 +1538,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
 
   /** Centre the route view on a node, from the node panel. */
   routeFrom(nwkid: string): void {
-    this.form?.get('pathNode').setValue(nwkid);
+    this.form?.get('pathNode')?.setValue(nwkid);
   }
 
   private resetPathNode(): void {
@@ -1518,7 +1546,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
     // field is the ordinary state rather than something to fill in, so the
     // choice is dropped rather than replaced with the coordinator.
     if (this.pathNode && !this.nodesById.has(this.pathNode)) {
-      this.form.get('pathNode').setValue(null, { emitEvent: false });
+      this.control('pathNode').setValue(null, { emitEvent: false });
     }
     this.paths = [];
   }
@@ -1568,7 +1596,8 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
    * somewhere, and the dash is reserved for a hop nothing reported.
    */
   private drawPath(): void {
-    if (!this.cy) {
+    const cy = this.cy;
+    if (!cy) {
       return;
     }
 
@@ -1586,12 +1615,12 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
     );
 
     this.zone.runOutsideAngular(() => {
-      this.cy.batch(() => {
-        this.cy.remove('edge[kind = "path"]');
-        this.cy.nodes().removeClass('on-path');
+      cy.batch(() => {
+        cy.remove('edge[kind = "path"]');
+        cy.nodes().removeClass('on-path');
 
         Array.from(edges.values()).forEach((edge, index) => {
-          this.cy.add({
+          cy.add({
             group: 'edges',
             data: {
               id: `path-${index}`,
@@ -1601,8 +1630,8 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
               estimated: edge.estimated
             }
           });
-          this.cy.getElementById(edge.from).addClass('on-path');
-          this.cy.getElementById(edge.to).addClass('on-path');
+          cy.getElementById(edge.from).addClass('on-path');
+          cy.getElementById(edge.to).addClass('on-path');
         });
       });
 

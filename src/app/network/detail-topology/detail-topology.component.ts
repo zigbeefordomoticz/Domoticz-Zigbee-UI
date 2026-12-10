@@ -37,10 +37,9 @@ export class DetailTopologyComponent extends UnsubscribeOnDestroyAdapter impleme
   }
 
   ngOnInit() {
-    this.form = this.formBuilder.group({
-      nodeToFilter: [null],
-      detail: [null]
-    });
+    const nodeToFilter = this.formBuilder.control<string | null>(null);
+    const detail = this.formBuilder.control(null);
+    this.form = this.formBuilder.group({ nodeToFilter, detail });
 
     this.apiService.getZDeviceName().subscribe(result => {
       this.devices = result;
@@ -57,14 +56,17 @@ export class DetailTopologyComponent extends UnsubscribeOnDestroyAdapter impleme
       this.devices.unshift(coordinator);
     });
 
-    this.subs.sink = this.form.get('nodeToFilter').valueChanges.subscribe((value: string) => {
-      this.createChart2(value);
+    this.subs.sink = nodeToFilter.valueChanges.subscribe(value => {
+      this.createChart2(value ?? undefined);
     });
 
     this.subs.add(
-      this.form.get('detail').valueChanges.subscribe(() => {
+      detail.valueChanges.subscribe(() => {
         const selected: any[] = [];
-        this.selectedPoint = this.chart2.ref.hoverPoint;
+        this.selectedPoint = this.chart2.ref?.hoverPoint;
+        if (!this.selectedPoint) {
+          return;
+        }
         const toSelected = this.selectedPoint.linksFrom.map((point: any) => point.options) as any[];
         toSelected.map(relation => {
           const to = this.devices.find(device => device.ZDeviceName === relation.to || device._NwkId === relation.to);
@@ -72,10 +74,10 @@ export class DetailTopologyComponent extends UnsubscribeOnDestroyAdapter impleme
             to: relation.to,
             from: relation.from,
             weight: relation.weight,
-            Model: to.Model,
-            Status: to.Status,
-            Health: to.Health,
-            Battery: to.Battery
+            Model: to?.Model,
+            Status: to?.Status,
+            Health: to?.Health,
+            Battery: to?.Battery
           });
         });
         const fromSelected = this.selectedPoint.linksTo.map((point: any) => point.options) as any[];
@@ -88,11 +90,11 @@ export class DetailTopologyComponent extends UnsubscribeOnDestroyAdapter impleme
             selected.push({
               to: relation.from,
               from: relation.from,
-              weight: from.LQI,
-              Model: from.Model,
-              Status: from.Status,
-              Health: from.Health,
-              Battery: from.Battery
+              weight: from?.LQI,
+              Model: from?.Model,
+              Status: from?.Status,
+              Health: from?.Health,
+              Battery: from?.Battery
             });
           } else {
           }
@@ -212,7 +214,7 @@ export class DetailTopologyComponent extends UnsubscribeOnDestroyAdapter impleme
   }
 
   test(series: any) {
-    const colors = Highcharts.getOptions().colors;
+    const colors = Highcharts.getOptions().colors ?? [];
     let i = 0;
     const nodes: Record<string, any> = {};
 
