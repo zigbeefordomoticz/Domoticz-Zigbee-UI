@@ -63,7 +63,7 @@ describe('sceneErrorText', () => {
 describe('sceneDeviceLabel', () => {
   const endpoints = new Map<string, GroupEndpoint>([
     ['00158d00-01', { widgets: ['Lamp', 'Lamp level'], deviceName: 'Bulb' } as GroupEndpoint],
-    ['00158d00-02', { widgets: [], deviceName: 'Bulb' } as GroupEndpoint]
+    ['00158d00-02', { widgets: [] as string[], deviceName: 'Bulb' } as GroupEndpoint]
   ]);
   const device = (endpoint: string, name = '') => ({ ieee: '00158d00', endpoint, name, capability: 'native' as const });
 

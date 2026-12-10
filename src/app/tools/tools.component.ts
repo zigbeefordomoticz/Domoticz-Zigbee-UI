@@ -42,15 +42,15 @@ export class ToolsComponent implements OnInit {
   @ViewChild('viewer') viewerRef: ElementRef<HTMLElement>;
   @ViewChild('layout') layoutRef: ElementRef<HTMLElement>;
 
-  logFile: LogFile = null;
+  logFile: LogFile | null = null;
   groups: SourceGroup[] = [];
   bundle: Source[] = [];
   bundleSelected = new Set<string>(['infos', 'plugin-health', 'plugin-stat', 'coordinator', 'settings', 'errors']);
   bundling = false;
 
-  viewed: Source = null;
+  viewed: Source | null = null;
   json: any = null;
-  readAt: Date = null;
+  readAt: Date | null = null;
   loading = false;
 
   // Viewer width in px, set by dragging the line on its left; null = the default share of the page
@@ -251,6 +251,9 @@ export class ToolsComponent implements OnInit {
 
   downloadLog() {
     const logFile = this.logFile;
+    if (!logFile) {
+      return;
+    }
     this.apiService.downloadLog(logFile.URL).subscribe(file => this.fileSaverService.save(file.body, logFile.Filename));
   }
 
@@ -283,7 +286,7 @@ const WIDTH_KEY = 'z4d.tools.viewerWidth';
 
 function readWidth(): number | null {
   try {
-    const width = parseInt(localStorage.getItem(WIDTH_KEY), 10);
+    const width = parseInt(localStorage.getItem(WIDTH_KEY) ?? '', 10);
     return width > 0 ? width : null;
   } catch {
     return null;

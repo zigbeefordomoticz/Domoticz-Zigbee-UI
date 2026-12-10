@@ -176,6 +176,7 @@ export class GroupScenesComponent extends UnsubscribeOnDestroyAdapter implements
 
   get canCreate(): boolean {
     return (
+      !!this.view &&
       !!this.newName.trim() &&
       this.validTransition(this.newTransition) &&
       this.validSceneId &&
@@ -203,7 +204,8 @@ export class GroupScenesComponent extends UnsubscribeOnDestroyAdapter implements
   }
 
   create(): void {
-    if (!this.canCreate) {
+    const view = this.view;
+    if (!view || !this.canCreate) {
       return;
     }
     const sceneId = this.newSceneId.trim().toLowerCase().padStart(2, '0');
@@ -211,7 +213,7 @@ export class GroupScenesComponent extends UnsubscribeOnDestroyAdapter implements
       name: this.newName.trim(),
       transitionTime: this.newTransition,
       comment: this.newComment.trim(),
-      members: this.kept(this.view.members, this.newLeftOut),
+      members: this.kept(view.members, this.newLeftOut),
       ...(this.newSceneId.trim() ? { sceneId } : {})
     };
     this.act(this.apiService.createScene(this.groupId, body), () => {
@@ -243,6 +245,9 @@ export class GroupScenesComponent extends UnsubscribeOnDestroyAdapter implements
   }
 
   recapture(): void {
+    if (!this.recapturing || !this.view) {
+      return;
+    }
     const { sceneId, transition, leftOut } = this.recapturing;
     const members = this.kept(this.view.members, leftOut);
     this.act(this.apiService.captureScene(this.groupId, sceneId, { transitionTime: transition, members }), () => {
@@ -256,6 +261,9 @@ export class GroupScenesComponent extends UnsubscribeOnDestroyAdapter implements
   }
 
   edit(): void {
+    if (!this.editing) {
+      return;
+    }
     const { scene, name, comment, leftOut } = this.editing;
     const changes = { name: name.trim(), comment: comment.trim(), members: this.kept(scene.members, leftOut) };
     this.act(this.apiService.editScene(this.groupId, scene.sceneId, changes), () => {
@@ -270,6 +278,9 @@ export class GroupScenesComponent extends UnsubscribeOnDestroyAdapter implements
 
   delete(): void {
     const sceneId = this.deleting;
+    if (sceneId === null) {
+      return;
+    }
     this.act(this.apiService.deleteScene(this.groupId, sceneId), () => {
       this.deleting = null;
     });
@@ -325,13 +336,13 @@ export class GroupScenesComponent extends UnsubscribeOnDestroyAdapter implements
       return;
     }
     this.restartNeeded = false;
-    this.view = view;
+    this.view = view ?? null;
     if (this.scrollTo) {
       const sceneId = this.scrollTo;
       this.scrollTo = null;
       setTimeout(() => document.getElementById('scene-' + sceneId)?.scrollIntoView({ block: 'center' }));
     }
-    if (sceneWorkRunning(view)) {
+    if (view && sceneWorkRunning(view)) {
       this.poll = timer(POLL_WHILE_PENDING_MS).subscribe(() => this.read());
     }
   }

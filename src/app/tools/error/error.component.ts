@@ -53,8 +53,8 @@ export class ErrorComponent implements OnInit {
   loaded = false;
   search = '';
   module = '';
-  selected: ErrorEntry = null;
-  selectedSession: Session = null;
+  selected: ErrorEntry | null = null;
+  selectedSession: Session | null = null;
 
   constructor(
     private apiService: ApiService,
@@ -127,6 +127,9 @@ export class ErrorComponent implements OnInit {
   // Markdown for a GitHub issue: what happened, where, with which versions; no device record
   copyIssue() {
     const error = this.selected;
+    if (!error) {
+      return;
+    }
     const session = this.selectedSession;
     const lines = [
       `**Error**: ${error.message}`,
