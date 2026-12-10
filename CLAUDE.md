@@ -439,6 +439,14 @@ it left in the code, all on purpose:
   `refreshRow()` (also reached from the parameters offcanvas, outside its
   view) and the language change call `markForCheck()`. A new asynchronous
   path that changes the list must do the same, or the table stays as it was.
+- **The dashboard (`DashboardComponent`, `DashboardSummaryComponent`) is
+  OnPush.** The Dashboard calls `markForCheck()` where a plugin answer
+  changes it: the end of `getStats()` (the first load, the auto-refresh timer
+  and the Refresh button all go through it), the settings, coordinator and
+  firmware answers, and the auto-refresh switch. The summary builds
+  everything in `ngOnChanges` from its inputs, so it needs none. The device
+  list window is an `ng-template` NgbModal attaches to the application, so it
+  is checked on its own.
 - **`$safeNavigationMigration(...)` in three templates** (device-by-name,
   group, version). Angular 22's `?.` yields `undefined` where 21 yielded
   `null`; the wrapper keeps `null` where it reaches a pipe or arithmetic.
