@@ -256,11 +256,14 @@ export class FirmwareComponent extends UnsubscribeOnDestroyAdapter implements On
       : null;
   }
 
-  kilobytes(bytes: number): string {
-    return (bytes / 1024).toFixed(1);
+  kilobytes(bytes: number | undefined): string {
+    return ((bytes ?? 0) / 1024).toFixed(1);
   }
 
-  duration(seconds: number): string {
+  duration(seconds: number | null): string {
+    if (seconds === null) {
+      return '';
+    }
     const minutes = Math.max(1, Math.round(seconds / 60));
     return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
   }

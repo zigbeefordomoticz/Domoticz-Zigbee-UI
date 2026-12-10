@@ -381,8 +381,8 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
     return this.hasAssociatedDevices && this.edgeMode === 'children';
   }
 
-  label(nwkid: string): string {
-    return this.nodesById.get(nwkid)?.label ?? nwkid;
+  label(nwkid: string | null): string {
+    return nwkid === null ? '' : (this.nodesById.get(nwkid)?.label ?? nwkid);
   }
 
   /** True when the graph is drawing device icons rather than plain shapes. */

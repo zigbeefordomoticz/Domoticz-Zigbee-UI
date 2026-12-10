@@ -187,9 +187,10 @@ The state below is current; do not treat the dependency set as free to move.
   to OnPush, and these components depend on zone.js). OnPush is planned only
   for the heavy screens (device list, dashboard), one at a time.
 - **`tsconfig.app.json` is `"strict": true` and `"strictTemplates": true`,
-  except `strictNullChecks` and `strictPropertyInitialization`**, which are
-  being turned on area by area (see `CLAUDE.md`). New code must compile with
-  them on: do not add code that relies on them being off.
+  except `strictPropertyInitialization`**, which is next (see `CLAUDE.md`).
+  `strictNullChecks` is on, templates included. New code must also compile
+  with `strictPropertyInitialization` on: do not add code that relies on it
+  being off.
 - **Three angular-eslint rules are off on purpose** — `prefer-standalone`,
   `prefer-inject` and `prefer-on-push-component-change-detection`, with
   reasons recorded in `eslint.config.js`. Running

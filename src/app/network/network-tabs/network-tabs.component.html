@@ -6,7 +6,7 @@
   </a>
   <div class="figure">
     <div class="figure-label"><span class="dot dot-{{ devicesTone }}"></span>{{ 'network.status.devices' | translate }}</div>
-    <div class="figure-value">{{ routers !== null ? routers + endDevices : '—' }}</div>
+    <div class="figure-value">{{ routers !== null && endDevices !== null ? routers + endDevices : '—' }}</div>
     <div class="figure-detail">
       @if (routers !== null) {
         {{ 'network.status.devices.detail' | translate: { routers: routers, others: endDevices } }}

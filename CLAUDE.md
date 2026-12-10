@@ -448,10 +448,11 @@ it left in the code, all on purpose:
      and `strictPropertyInitialization` still `false`. Measured on `beta`:
      `noImplicitThis` 3 errors, the five other `strict` flags 0,
      `strictTemplates` 3 (the Topology list).
-  2. Null safety area by area: `strictNullChecks` alone is 204 errors in the
-     app (+ 11 in specs, + the templates). A fix is valid with the flag off,
-     so each pull request fixes one area and shows it at 0 with
-     `npx tsc -p tsconfig.app.json --noEmit --strictNullChecks`.
+  2. Null safety area by area: `strictNullChecks` alone was 204 errors in
+     the app (+ 11 in specs). Each pull request fixed one area and showed it
+     at 0 with `npx tsc -p tsconfig.app.json --noEmit --strictNullChecks`;
+     the last one turned the flag on and fixed the 24 template errors
+     `tsc` cannot see (only `ng build` checks templates). It is now on.
   3. `strictPropertyInitialization` (197 errors, "no initializer", mostly
      mechanical), then drop both overrides.
 - **`baseUrl` is gone** (deprecated in
