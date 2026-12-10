@@ -95,7 +95,7 @@ export class DashboardSummaryComponent implements OnChanges {
     if (item.route) {
       this.router.navigate([item.route]);
     } else {
-      this.viewDevices.emit({ title: item.title, color: 'var(--bs-' + item.tone + ')', devices: item.devices });
+      this.viewDevices.emit({ title: item.title, color: 'var(--bs-' + item.tone + ')', devices: item.devices ?? [] });
     }
   }
 

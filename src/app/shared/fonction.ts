@@ -7,12 +7,12 @@ export function sortDesc(aKv: KeyValue<string, any>, bKv: KeyValue<string, any>)
   const as: string = aKv.value;
   const bs: string = bKv.value;
 
-  const a: RegExpMatchArray = String(as).match(rx);
-  const b: RegExpMatchArray = String(bs).match(rx);
+  const a: string[] = String(as).match(rx) ?? [];
+  const b: string[] = String(bs).match(rx) ?? [];
 
-  while (a.length && b.length) {
-    const a1: string = a.shift();
-    const b1: string = b.shift();
+  for (let i = 0; i < Math.min(a.length, b.length); i++) {
+    const a1 = a[i];
+    const b1 = b[i];
     if (rd.test(a1) || rd.test(b1)) {
       if (!rd.test(a1)) {
         return -1;
@@ -39,12 +39,12 @@ export function sortAsc(aKv: KeyValue<string, any>, bKv: KeyValue<string, any>) 
   const as: string = aKv.value;
   const bs: string = bKv.value;
 
-  const a: RegExpMatchArray = String(as).match(rx);
-  const b: RegExpMatchArray = String(bs).match(rx);
+  const a: string[] = String(as).match(rx) ?? [];
+  const b: string[] = String(bs).match(rx) ?? [];
 
-  while (a.length && b.length) {
-    const a1: string = a.shift();
-    const b1: string = b.shift();
+  for (let i = 0; i < Math.min(a.length, b.length); i++) {
+    const a1 = a[i];
+    const b1 = b[i];
     if (rd.test(a1) || rd.test(b1)) {
       if (!rd.test(a1)) {
         return 1;

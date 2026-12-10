@@ -84,7 +84,7 @@ export class WifiChannelsService {
 
   /** Wi-Fi channels drawn (both rows) that a Zigbee channel sits under. */
   under(channel: number | null): number[] {
-    return this.underMap.get(channel) ?? [];
+    return channel === null ? [] : (this.underMap.get(channel) ?? []);
   }
 
   underAp(channel: number | null): boolean {

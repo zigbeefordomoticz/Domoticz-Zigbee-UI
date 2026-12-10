@@ -5,7 +5,7 @@ import { Pipe, PipeTransform } from '@angular/core';
   standalone: false
 })
 export class nl2brPipe implements PipeTransform {
-  transform(value: string): string {
+  transform(value: string | null | undefined): string | null {
     return value ? value.replace(/\n/g, '<br/>') : null;
   }
 }

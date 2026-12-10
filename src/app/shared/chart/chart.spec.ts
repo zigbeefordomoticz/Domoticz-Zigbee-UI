@@ -117,16 +117,16 @@ describe('chartThemeOptions', () => {
       style({ '--bs-body-color': '#dee2e6', '--bs-body-bg': '#212529', '--bs-border-color': '#495057' })
     );
 
-    expect(options.chart.backgroundColor).toBe('#212529');
-    expect(options.title.style.color).toBe('#dee2e6');
+    expect(options.chart?.backgroundColor).toBe('#212529');
+    expect(options.title?.style?.color).toBe('#dee2e6');
     expect((options.xAxis as Highcharts.XAxisOptions).gridLineColor).toBe('#495057');
-    expect(options.navigation.menuItemStyle.color).toBe('#dee2e6');
+    expect(options.navigation?.menuItemStyle?.color).toBe('#dee2e6');
   });
 
   it('falls back to Bootstrap light values when a variable is missing', () => {
     const options = chartThemeOptions(style({}));
 
-    expect(options.chart.backgroundColor).toBe('#ffffff');
-    expect(options.title.style.color).toBe('#212529');
+    expect(options.chart?.backgroundColor).toBe('#ffffff');
+    expect(options.title?.style?.color).toBe('#212529');
   });
 });
