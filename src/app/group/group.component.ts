@@ -423,14 +423,21 @@ export class GroupComponent extends UnsubscribeOnDestroyAdapter implements OnIni
   }
 
   toggleRemove(member: DraftMember): void {
+    const draft = this.draft;
+    if (!draft) {
+      return;
+    }
     if (member.status === 'added') {
-      this.draft.members = this.draft.members.filter(other => other !== member);
+      draft.members = draft.members.filter(other => other !== member);
     } else {
       member.status = member.status === 'removed' ? 'kept' : 'removed';
     }
   }
 
   add(endpoint: Endpoint): void {
+    if (!this.draft) {
+      return;
+    }
     this.draft.members.push({ ...endpoint, status: 'added' });
     // The list stays open on the next one, to add several in a row
     this.addSearch = '';
@@ -446,10 +453,10 @@ export class GroupComponent extends UnsubscribeOnDestroyAdapter implements OnIni
   }
 
   save(): void {
-    if (!this.valid || this.saving) {
+    const draft = this.draft;
+    if (!draft || !this.valid || this.saving) {
       return;
     }
-    const draft = this.draft;
     // A new group goes alone: the plugin reads nothing after it
     const body = draft.id
       ? this.rows.map(row => (row.group._GroupId === draft.id ? this.payloadOfDraft(draft) : this.payloadOf(row)))
@@ -613,7 +620,7 @@ export class GroupComponent extends UnsubscribeOnDestroyAdapter implements OnIni
     };
   }
 
-  private endpoint(nwkId: string, ep: string, ieee: string, groupable: boolean): Endpoint {
+  private endpoint(nwkId: string, ep: string, ieee: string | undefined, groupable: boolean): Endpoint {
     const device = this.devices.get(nwkId);
     return {
       key: endpointKey(nwkId, ep),

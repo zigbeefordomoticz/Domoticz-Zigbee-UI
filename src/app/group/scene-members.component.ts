@@ -44,14 +44,14 @@ export class SceneMembersComponent {
     if (member.status !== 'failed') {
       return null;
     }
-    return KNOWN_MEMBER_ERRORS.includes(member.error)
+    return KNOWN_MEMBER_ERRORS.includes(member.error ?? '')
       ? this.translate.instant('group.scenes.failed.' + member.error)
       : this.translate.instant('group.scenes.failed.code', { code: member.error });
   }
 
   state(member: SceneMember): string {
     const snapshot = member.snapshot;
-    if (snapshot?.lift !== undefined || snapshot?.tilt !== undefined) {
+    if (snapshot && (snapshot.lift !== undefined || snapshot.tilt !== undefined)) {
       return this.position(snapshot);
     }
     if (!snapshot || (snapshot.onOff === null && snapshot.level === null)) {
@@ -68,12 +68,14 @@ export class SceneMembersComponent {
       : this.translate.instant('group.scenes.direct.level', { percent: Math.round((snapshot.level * 100) / 254) });
   }
 
-  private position(snapshot: SceneMember['snapshot']): string {
-    const lift = snapshot.lift !== undefined ? ['group.scenes.direct.lift', snapshot.lift] : null;
-    const tilt = snapshot.tilt !== undefined ? ['group.scenes.direct.tilt', snapshot.tilt] : null;
+  private position(snapshot: NonNullable<SceneMember['snapshot']>): string {
+    const lift: [string, number] | null =
+      snapshot.lift !== undefined ? ['group.scenes.direct.lift', snapshot.lift] : null;
+    const tilt: [string, number] | null =
+      snapshot.tilt !== undefined ? ['group.scenes.direct.tilt', snapshot.tilt] : null;
     return [lift, tilt]
-      .filter(part => part)
-      .map(([key, percent]) => this.translate.instant(key as string, { percent }))
+      .filter((part): part is [string, number] => part !== null)
+      .map(([key, percent]) => this.translate.instant(key, { percent }))
       .join(' · ');
   }
 }
