@@ -1,4 +1,4 @@
-export class Capabilities {
+export interface Capabilities {
   Capabilities: Capability[];
   NwkId: string;
   Types: string[];

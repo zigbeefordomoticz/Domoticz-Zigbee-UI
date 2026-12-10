@@ -1,6 +1,6 @@
 import { DeviceByName } from './device-by-name';
 
-export class NewHardware {
+export interface NewHardware {
   NwkId: string;
   ProvisionStatus: string;
   ProvisionStatusDesc: string;
@@ -29,6 +29,6 @@ export interface Ep {
   Clusters: Cluster[];
 }
 
-export class NewDevice {
+export interface NewDevice {
   NewDevices: NewHardware[];
 }

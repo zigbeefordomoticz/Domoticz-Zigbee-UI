@@ -1,4 +1,4 @@
-export class Info {
+export interface Info {
   DataType: string;
   MinInterval: string;
   MaxInterval: string;
@@ -6,22 +6,22 @@ export class Info {
   Change: string;
 }
 
-export class Attribute {
+export interface Attribute {
   Attribute: string;
   Infos: Info[];
 }
 
-export class Configure {
+export interface Configure {
   ClusterId: string;
   Attributes: Attribute[];
 }
 
-export class Edit {
+export interface Edit {
   Nwkid: string;
   Clusters: Configure[];
 }
 
-export class ClusterToDisplay {
+export interface ClusterToDisplay {
   clusterId: string;
   attributeId: string;
   dataType: string;

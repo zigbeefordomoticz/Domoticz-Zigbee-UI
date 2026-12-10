@@ -199,15 +199,13 @@ export class FirmwareComponent extends UnsubscribeOnDestroyAdapter implements On
     if (!firmware) {
       return;
     }
-    const devicesToUpdate: FirmwareUpdate[] = this.devicesModal.map(device => {
-      const deviceToUpdate = new FirmwareUpdate();
-      deviceToUpdate.Brand = this.selectedBrand;
-      deviceToUpdate.Ep = device.Ep;
-      deviceToUpdate.FileName = firmware.FileName;
-      deviceToUpdate.NwkId = device.Nwkid;
-      deviceToUpdate.ForceUpdate = this.force;
-      return deviceToUpdate;
-    });
+    const devicesToUpdate: FirmwareUpdate[] = this.devicesModal.map(device => ({
+      Brand: this.selectedBrand,
+      Ep: device.Ep,
+      FileName: firmware.FileName,
+      NwkId: device.Nwkid,
+      ForceUpdate: this.force
+    }));
 
     this.apiService.putOtaFirmware(devicesToUpdate).subscribe(answer => {
       this.reportResults(answer);

@@ -1,5 +1,5 @@
 /** GET /gamma-troniques-ticmeter, one entry per TICMeter (plugin rest_Gammatroniques). */
-export class Gamma {
+export interface Gamma {
   Nwkid: string;
   ZDeviceName: string;
   Identifiant: string;

@@ -1,4 +1,4 @@
-export class Group {
+export interface Group {
   _GroupId: string;
   GroupName: string;
   Devices: Array<Device>;
@@ -29,12 +29,12 @@ export interface GroupEndpoint {
   groupable: boolean;
 }
 
-export class DevicesAvailable {
+export interface DevicesAvailable {
   _NwkId: string;
   WidgetList: Array<DeviceAvailable>;
 }
 
-export class DeviceAvailable {
+export interface DeviceAvailable {
   _ID: string;
   ZDeviceName: string;
   IEEE: string;

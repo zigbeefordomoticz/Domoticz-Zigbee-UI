@@ -1,5 +1,5 @@
 /** GET /chameleon-ticmeter, one entry per Chameleon ERL / MWA1-TIC (plugin rest_Chameleon). */
-export class Chameleon {
+export interface Chameleon {
   Nwkid: string;
   ZDeviceName: string;
   Identifiant: string;

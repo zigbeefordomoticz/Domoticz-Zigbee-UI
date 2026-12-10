@@ -1,4 +1,4 @@
-export class Relation {
+export interface Relation {
   Child: string;
   DeviceType: string;
   Father: string;

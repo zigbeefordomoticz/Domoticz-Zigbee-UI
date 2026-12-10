@@ -1,4 +1,4 @@
-export class LogFile {
+export interface LogFile {
   Filename: string;
   URL: string;
 }

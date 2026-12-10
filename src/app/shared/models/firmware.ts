@@ -44,12 +44,12 @@ export interface DeviceOtaImage {
   CurrentFileVersion?: string;
 }
 
-export class FirmwareUpdate {
-  'NwkId': string;
-  'Ep': string;
-  'Brand': string;
-  'FileName': string;
-  'ForceUpdate': boolean;
+export interface FirmwareUpdate {
+  NwkId: string;
+  Ep: string;
+  Brand: string;
+  FileName: string;
+  ForceUpdate: boolean;
 }
 
 export interface FirmwareUpdateResult {
