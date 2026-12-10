@@ -1,4 +1,5 @@
 import {
+  ChangeDetectorRef,
   Component,
   ElementRef,
   Input,
@@ -103,7 +104,9 @@ interface DeviceRow {
   selector: 'app-device-by-name',
   templateUrl: './device-by-name.component.html',
   styleUrls: ['../../shared/page-tabs.scss', './device-by-name.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  // OnPush: the list is drawn again when its inputs change, on an event in it, and where an answer from the plugin
+  // changes it (markForCheck below). Not on every timer or poll elsewhere in the app, which redrew the whole table.
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false
 })
 export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implements OnChanges, OnInit {
@@ -148,14 +151,18 @@ export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implement
     private translate: TranslateService,
     private modalService: NgbModal,
     private offcanvas: NgbOffcanvas,
-    private toastr: ToastService
+    private toastr: ToastService,
+    private cdr: ChangeDetectorRef
   ) {
     super();
   }
 
   // The figures are translated once built: again in another language
   ngOnInit(): void {
-    this.subs.sink = this.translate.onLangChange.subscribe(() => (this.figures = this.buildFigures()));
+    this.subs.sink = this.translate.onLangChange.subscribe(() => {
+      this.figures = this.buildFigures();
+      this.cdr.markForCheck();
+    });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -279,6 +286,7 @@ export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implement
       this.toastr.success(this.translate.instant('device.details.removed'));
       this.rowToDelete = null;
       this.applyFilter();
+      this.cdr.markForCheck();
     });
   }
 
@@ -312,9 +320,13 @@ export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implement
         this.saving = false;
         this.editingNwkId = null;
         this.toastr.success(this.translate.instant('device.byname.name.saved', { name: name || row.device._NwkId }));
+        this.cdr.markForCheck();
       },
       // The error is already toasted by ApiService; keep the input so the name can be retried
-      error: () => (this.saving = false)
+      error: () => {
+        this.saving = false;
+        this.cdr.markForCheck();
+      }
     });
   }
 
@@ -338,6 +350,8 @@ export class DeviceByNameComponent extends UnsubscribeOnDestroyAdapter implement
     if (index > -1) {
       this.rows[index] = this.toRow(device);
       this.applyFilter();
+      // Also reached from the parameters panel, outside this view
+      this.cdr.markForCheck();
     }
   }
 
