@@ -35,7 +35,7 @@ interface ChannelBar {
   standalone: false
 })
 export class AdminCoordinatorComponent implements OnInit {
-  plugin: Plugin;
+  plugin?: Plugin;
   coordinator: any;
   channel: number | null = null;
   selected: number | null = null;

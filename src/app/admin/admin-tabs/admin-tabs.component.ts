@@ -29,11 +29,11 @@ import { pairingLeft, PairingStateService, PERMIT_TO_JOIN_PERMANENT } from '../p
   standalone: false
 })
 export class AdminTabsComponent extends UnsubscribeOnDestroyAdapter implements OnInit, OnChanges, AfterViewInit {
-  @Input() active: string;
-  @ViewChild('tabBar') tabBar: ElementRef<HTMLElement>;
+  @Input({ required: true }) active!: string;
+  @ViewChild('tabBar') tabBar?: ElementRef<HTMLElement>;
 
-  plugin: Plugin;
-  identity: PluginIdentity;
+  plugin?: Plugin;
+  identity?: PluginIdentity;
   pluginTone: Tone = 'secondary';
   coordinatorTone: Tone = 'secondary';
   channel: number | null = null;
@@ -96,7 +96,7 @@ export class AdminTabsComponent extends UnsubscribeOnDestroyAdapter implements O
     setTimeout(() => {
       const bar = this.tabBar?.nativeElement;
       const tab = bar?.querySelector<HTMLElement>('.active');
-      if (tab) {
+      if (bar && tab) {
         const offset = tab.getBoundingClientRect().left - bar.getBoundingClientRect().left;
         bar.scrollLeft += offset - (bar.clientWidth - tab.clientWidth) / 2;
       }

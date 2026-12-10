@@ -45,8 +45,8 @@ interface Session {
   standalone: false
 })
 export class ErrorComponent implements OnInit {
-  @ViewChild('detail') detailRef: ElementRef<HTMLElement>;
-  @ViewChild('clearModal') clearModal: TemplateRef<any>;
+  @ViewChild('detail') detailRef?: ElementRef<HTMLElement>;
+  @ViewChild('clearModal') clearModal!: TemplateRef<any>;
 
   sessions: Session[] = [];
   raw: any = null;

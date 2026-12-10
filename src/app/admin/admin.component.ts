@@ -12,9 +12,9 @@ import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-ada
   standalone: false
 })
 export class AdminComponent extends UnsubscribeOnDestroyAdapter implements OnInit {
-  action: string;
+  action = 'plugin';
   // Pairing tab: Zigbee and Zigbee 3.0 devices, or Zigbee Green Power (?pairing=greenpower)
-  pairing: string;
+  pairing = 'zigbee';
   // Null until /plugin answers: a ?pairing=greenpower link then waits instead of showing the Zigbee page first
   greenPowerSupported: boolean | null = null;
 

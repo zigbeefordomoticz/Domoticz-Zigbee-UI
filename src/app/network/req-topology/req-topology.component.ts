@@ -14,7 +14,7 @@ import { Observable } from 'rxjs';
   standalone: false
 })
 export class ReqTopologyComponent {
-  stats$: Observable<PluginStats>;
+  stats$!: Observable<PluginStats>;
 
   /**
    * Whether to offer the Associated Devices collection beside the full scan.

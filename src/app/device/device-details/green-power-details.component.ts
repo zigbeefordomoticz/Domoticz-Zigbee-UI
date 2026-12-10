@@ -52,7 +52,7 @@ export type GreenPowerDetailsAction = 'remove' | 'type';
   standalone: false
 })
 export class GreenPowerDetailsComponent implements OnInit {
-  @Input() device: DeviceByName;
+  @Input() device!: DeviceByName;
   // Remove and the device type close the window for Device Management to act on
   @Input() actions = true;
 

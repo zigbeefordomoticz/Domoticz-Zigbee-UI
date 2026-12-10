@@ -34,9 +34,9 @@ interface SentCommand {
   standalone: false
 })
 export class CommandComponent implements OnInit {
-  @ViewChild('panel') panelRef: ElementRef<HTMLElement>;
+  @ViewChild('panel') panelRef?: ElementRef<HTMLElement>;
 
-  plugin: Plugin;
+  plugin?: Plugin;
   devices: ZDevices[] = [];
   search = '';
   device: ZDevices | null = null;

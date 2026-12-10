@@ -12,7 +12,7 @@ import { ToastService } from '@app/core/toast.service';
   standalone: false
 })
 export class RawCommandComponent implements OnInit {
-  form: FormGroup;
+  form!: FormGroup;
 
   constructor(
     private toastr: ToastService,

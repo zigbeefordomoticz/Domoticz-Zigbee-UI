@@ -79,17 +79,17 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
   listSearch = '';
   // Above this many lines the window offers a search
   readonly listSearchFrom = 10;
-  @ViewChild('deviceList') private deviceList: TemplateRef<unknown>;
+  @ViewChild('deviceList') private deviceList!: TemplateRef<unknown>;
   settingsToSave: Array<Setting> = [];
   // Plugin HealthTimeOut, in hours, for the health card's definitions (plugin default 6 h)
   healthTimeOutHours = 6;
 
   poll = false;
-  chart: Chart;
+  chart?: Chart;
   // The plugin sends per-interval counts: the chart shows messages per minute, else averages since start
   trendRate = false;
   devices: any;
-  certified: DeviceByName[];
+  certified: DeviceByName[] = [];
   routers: any;
   healthsLive: any;
   healthsDisabled: any;
@@ -99,7 +99,7 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
   healthsOthers: any = {};
   // Green Power devices (/zgp-device-raw): never polled, so no health status of their own
   greenPower: any[] = [];
-  pluginStats: PluginStats;
+  pluginStats?: PluginStats;
   devicesOther: any;
   certifiedDevices: any;
   notCertifiedDevices: any;
@@ -113,7 +113,7 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
   getScreenWidth: any;
   getScreenHeight: any;
 
-  plugin: Plugin;
+  plugin?: Plugin;
   pluginHealth: any;
   groups: Group[] = [];
   // Loaded once: static, and /ota-firmware-available logs a Status line per device on every call
@@ -174,8 +174,8 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
     this.getScreenHeight = window.innerHeight;
   }
 
-  createChart() {
-    const trend = this.pluginStats.Trend ?? [];
+  createChart(stats: PluginStats) {
+    const trend = stats.Trend ?? [];
     const counted = hasIntervalCounts(trend);
     this.trendRate = counted;
     this.chart = new Chart(counted ? this.rateChartOptions(trend) : this.averageChartOptions(trend));
@@ -344,7 +344,7 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
 
   /** Lists the devices, sorted by name; the Details window needs the /zdevice-name record. */
   showDevices(request: DeviceListRequest) {
-    const byNwkId = new Map((this.certified ?? []).map(device => [device._NwkId, device]));
+    const byNwkId = new Map(this.certified.map(device => [device._NwkId, device]));
     const rows = (request.devices ?? []).map(device => toDeviceListRow(device, byNwkId.get(device._NwkId) ?? null));
     rows.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base', numeric: true }));
     this.list = { title: request.title, color: request.color, rows };
@@ -439,8 +439,7 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
     ];
   }
 
-  private buildSinceStart() {
-    const stats = this.pluginStats;
+  private buildSinceStart(stats: PluginStats) {
     const format = (value: number) => (value ?? 0).toLocaleString(this.translateService.getCurrentLang() ?? undefined);
     this.sinceStart = [
       { label: 'dashboard.since.received', value: format(stats.Received) },
@@ -478,7 +477,7 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
         if (this.coordinator && this.coordinator.Channel == null) {
           this.apiService.getCoordinator().subscribe(coordinator => (this.coordinator = coordinator));
         }
-        this.createChart();
+        this.createChart(pluginStats);
 
         const enabled = this.devices.filter((device: any) => !isDisabled(device));
         const inState = (state: DeviceState) => this.devices.filter((device: any) => deviceState(device) === state);
@@ -510,7 +509,7 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
         this.notCertifiedDevices = enabledCertified.filter((device: any) => !device.CertifiedDevice);
 
         this.buildDeviceGroups();
-        this.buildSinceStart();
+        this.buildSinceStart(pluginStats);
         this.headerService.setError(pluginStats.Error);
       })
     );

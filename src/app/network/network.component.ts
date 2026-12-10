@@ -17,7 +17,7 @@ const VIEWS = ['mesh', 'topology', 'interference'];
   standalone: false
 })
 export class NetworkComponent extends UnsubscribeOnDestroyAdapter implements OnInit {
-  view: string;
+  view = 'mesh';
 
   constructor(private activatedRoute: ActivatedRoute) {
     super();

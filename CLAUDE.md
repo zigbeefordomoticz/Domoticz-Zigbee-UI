@@ -459,8 +459,20 @@ it left in the code, all on purpose:
      at 0 with `npx tsc -p tsconfig.app.json --noEmit --strictNullChecks`;
      the last one turned the flag on and fixed the 24 template errors
      `tsc` cannot see (only `ng build` checks templates). It is now on.
-  3. `strictPropertyInitialization` (197 errors, "no initializer", mostly
-     mechanical), then drop both overrides.
+  3. `strictPropertyInitialization`: 185 errors. 98 were REST model
+     classes, now interfaces (`shared/models/`; only `UpdateCasaiaDevice`
+     is still a class, for its constructor). The 87 component fields were
+     then sorted one by one, and the override removed: `tsconfig.app.json`
+     is plain `"strict": true`. The rules that came out of it:
+     - a field the plugin's answer fills is optional (`plugin?: Plugin`),
+       or gets the value the code already fell back to (`= []`, `= ''`,
+       `= false`, a default view);
+     - `!` only where the value is set before first use: a `@ViewChild` of
+       a template outside any `@if`, a form or observable built in
+       `ngOnInit`, an input set right after a modal opens;
+     - a `@ViewChild` inside an `@if`, already read with `?.`, is optional;
+     - a template input without which the component makes no sense is
+       `@Input({ required: true })`, so `ng build` checks every binding.
 - **`baseUrl` is gone** (deprecated in
   TypeScript 6.0, removed in 7): `paths` are relative to the file, and
   imports use `@app/...`, never a bare `app/...`. `tsconfig.spec.json` lists

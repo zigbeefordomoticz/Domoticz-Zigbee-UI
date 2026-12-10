@@ -108,7 +108,7 @@ type NodeState = 'unreachable' | 'timeout' | 'not_scanned' | 'stale' | 'ok';
   standalone: false
 })
 export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements OnChanges, AfterViewInit {
-  @Input() scan: TopologyScan;
+  @Input({ required: true }) scan!: TopologyScan;
   /**
    * What each node is, by nwkid, joined in from `/zdevice` by the page.
    *
@@ -117,11 +117,11 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
    * graph draws without icons and retints itself when they arrive.
    */
   @Input() deviceTypes = new Map<string, MeshDeviceType>();
-  @ViewChild('graph') graphContainer: ElementRef<HTMLDivElement>;
+  @ViewChild('graph') graphContainer?: ElementRef<HTMLDivElement>;
   /** The element that goes fullscreen: the graph and the controls it carries. */
-  @ViewChild('graphShell') graphShell: ElementRef<HTMLDivElement>;
+  @ViewChild('graphShell') graphShell?: ElementRef<HTMLDivElement>;
 
-  form: FormGroup;
+  form!: FormGroup;
   layouts = ['cose', 'concentric', 'breadthfirst', 'circle', 'grid'];
 
   nodes: MeshNode[] = [];
@@ -206,7 +206,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
   private cy?: cytoscape.Core;
   private viewReady = false;
   private nodesById = new Map<string, MeshNode>();
-  private routeGraph: MeshRouteGraph;
+  private routeGraph?: MeshRouteGraph;
   /** Every node that claims a given nwkid as its child, by that child's nwkid. */
   private parentsById = new Map<string, string[]>();
   /**
@@ -769,7 +769,8 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
   }
 
   private render(): void {
-    if (!this.viewReady || !this.graphContainer || !this.nodes.length) {
+    const container = this.graphContainer?.nativeElement;
+    if (!this.viewReady || !container || !this.nodes.length) {
       return;
     }
     this.destroyGraph();
@@ -779,7 +780,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
     // per frame. Handlers that touch component state re-enter with zone.run().
     this.zone.runOutsideAngular(() => {
       const cy = cytoscape({
-        container: this.graphContainer.nativeElement,
+        container,
         elements: this.elements(),
         style: this.stylesheet(),
         minZoom: 0.1,

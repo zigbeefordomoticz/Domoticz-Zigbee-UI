@@ -13,8 +13,8 @@ import { Chart } from '@app/shared/chart';
   standalone: false
 })
 export class PluginStatsComponent extends UnsubscribeOnDestroyAdapter implements OnInit {
-  plugin: PluginStats;
-  chart1: Chart;
+  plugin?: PluginStats;
+  chart1?: Chart;
 
   constructor(
     private apiService: ApiService,

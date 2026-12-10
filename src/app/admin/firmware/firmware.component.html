@@ -327,9 +327,9 @@
       <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
     </div>
     <div class="modal-body">
-      <div>{{ requestToCancel.Name }} - Nwkid : {{ requestToCancel.NwkId }}</div>
-      <div class="mt-2">{{ 'admin.firmware.alert.filename' | translate }} {{ requestToCancel.FileName }}</div>
-      @if (requestToCancel.State === 'Transfer') {
+      <div>{{ requestToCancel?.Name }} - Nwkid : {{ requestToCancel?.NwkId }}</div>
+      <div class="mt-2">{{ 'admin.firmware.alert.filename' | translate }} {{ requestToCancel?.FileName }}</div>
+      @if (requestToCancel?.State === 'Transfer') {
         <div class="mt-2" translate="admin.firmware.cancel.transfer"></div>
       }
       <div class="mt-2 small text-muted" translate="admin.firmware.cancel.again"></div>

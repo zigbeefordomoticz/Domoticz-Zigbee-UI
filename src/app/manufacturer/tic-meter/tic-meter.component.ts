@@ -52,7 +52,7 @@ export class TicMeterComponent implements OnInit, OnChanges, OnDestroy {
   total = 0;
 
   private rows: TicRow[] = [];
-  private langChange: Subscription;
+  private langChange!: Subscription;
 
   constructor(private translate: TranslateService) {}
 

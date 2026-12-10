@@ -16,16 +16,16 @@ import * as Highcharts from 'highcharts';
   standalone: false
 })
 export class DetailTopologyComponent extends UnsubscribeOnDestroyAdapter implements OnInit, OnChanges {
-  @Input() timeStamp: string;
-  chart1: Chart;
-  chart2: Chart;
-  form: FormGroup;
-  datas: Relation[];
-  devices: DeviceByName[];
+  @Input({ required: true }) timeStamp!: string;
+  chart1?: Chart;
+  chart2?: Chart;
+  form!: FormGroup;
+  datas: Relation[] = [];
+  devices: DeviceByName[] = [];
   showDetail = false;
-  device: DeviceByName;
-  data: Relation;
-  relationsSelected: any[];
+  device?: DeviceByName;
+  data?: Relation;
+  relationsSelected: any[] = [];
   selectedPoint: any;
 
   constructor(
@@ -63,7 +63,7 @@ export class DetailTopologyComponent extends UnsubscribeOnDestroyAdapter impleme
     this.subs.add(
       detail.valueChanges.subscribe(() => {
         const selected: any[] = [];
-        this.selectedPoint = this.chart2.ref?.hoverPoint;
+        this.selectedPoint = this.chart2?.ref?.hoverPoint;
         if (!this.selectedPoint) {
           return;
         }

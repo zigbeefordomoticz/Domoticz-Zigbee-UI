@@ -59,7 +59,7 @@ interface ReadResult {
   standalone: false
 })
 export class GroupScenesComponent extends UnsubscribeOnDestroyAdapter implements OnInit, OnChanges, OnDestroy {
-  @Input() groupId: string;
+  @Input({ required: true }) groupId!: string;
   // Changes whenever the page reads the groups again: members may have changed
   @Input() revision: unknown;
   @Input() enabled = false;

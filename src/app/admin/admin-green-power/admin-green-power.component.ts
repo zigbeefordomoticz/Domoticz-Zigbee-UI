@@ -49,7 +49,7 @@ interface JoinedGpd {
   standalone: false
 })
 export class AdminGreenPowerComponent extends UnsubscribeOnDestroyAdapter implements OnInit {
-  @ViewChild('terminal') terminal: ElementRef<HTMLElement>;
+  @ViewChild('terminal') terminal?: ElementRef<HTMLElement>;
 
   models: ZgpModel[] = [];
   // Picked device type, null: automatic, undefined: none picked yet (Open stays disabled)

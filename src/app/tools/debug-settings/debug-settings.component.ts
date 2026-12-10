@@ -210,7 +210,7 @@ interface Category {
   standalone: false
 })
 export class DebugSettingsComponent implements OnInit {
-  @ViewChild(ToolsTabsComponent) tabs: ToolsTabsComponent;
+  @ViewChild(ToolsTabsComponent) tabs?: ToolsTabsComponent;
 
   settings: Setting[] = [];
   categories: Category[] = [];

@@ -22,7 +22,7 @@ const KNOWN_MEMBER_ERRORS = ['timeout', 'interrupted', 'absent', '89'];
   standalone: false
 })
 export class SceneMembersComponent {
-  @Input() scene: Scene;
+  @Input({ required: true }) scene!: Scene;
   // What the Groups page knows of an endpoint and the scene view does not: widgets, model, health
   @Input() endpoints: Map<string, GroupEndpoint> = new Map();
   // Off where several tables follow each other, and the page says it once
