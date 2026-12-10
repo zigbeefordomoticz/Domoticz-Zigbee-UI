@@ -1,4 +1,12 @@
-import { Component, HostListener, OnInit, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  HostListener,
+  OnInit,
+  TemplateRef,
+  ViewChild
+} from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { HeaderService } from '@app/services/header-service';
 import { VersionService } from '@app/services/version-service';
@@ -70,7 +78,10 @@ function toGreenPowerDevice(record: any) {
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  // OnPush: checked on an event in the page and where an answer from the plugin changes it (markForCheck below),
+  // not on every poll, timer or event elsewhere in the app. The device list window is a template attached to the
+  // application by NgbModal, so it is checked on its own.
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false
 })
 export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements OnInit {
@@ -125,7 +136,8 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
     private versionService: VersionService,
     private headerService: HeaderService,
     private translateService: TranslateService,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private cdr: ChangeDetectorRef
   ) {
     super();
   }
@@ -145,10 +157,12 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
           this.healthTimeOutHours = Math.round((seconds / 3600) * 10) / 10;
         }
       }
+      this.cdr.markForCheck();
     });
 
     this.subs.sink = this.headerService.polling.subscribe(poll => {
       this.poll = poll;
+      this.cdr.markForCheck();
       this.subs.add(
         timer(1, environment.refresh)
           .pipe(
@@ -164,8 +178,11 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
     if (!this.poll) {
       this.getStats().subscribe();
     }
-    this.apiService.getCoordinator().subscribe(coordinator => (this.coordinator = coordinator));
-    this.apiService.getOtaFirmwareAvailable().subscribe(firmware => (this.firmwareAvailable = firmware ?? []));
+    this.apiService.getCoordinator().subscribe(coordinator => this.setCoordinator(coordinator));
+    this.apiService.getOtaFirmwareAvailable().subscribe(firmware => {
+      this.firmwareAvailable = firmware ?? [];
+      this.cdr.markForCheck();
+    });
   }
 
   @HostListener('window:resize')
@@ -475,7 +492,7 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
         this.greenPower = (Array.isArray(greenPower) ? greenPower : []).map(toGreenPowerDevice);
         // While the radio starts, the plugin answers without a channel: ask again until it has one
         if (this.coordinator && this.coordinator.Channel == null) {
-          this.apiService.getCoordinator().subscribe(coordinator => (this.coordinator = coordinator));
+          this.apiService.getCoordinator().subscribe(coordinator => this.setCoordinator(coordinator));
         }
         this.createChart(pluginStats);
 
@@ -511,7 +528,14 @@ export class DashboardComponent extends UnsubscribeOnDestroyAdapter implements O
         this.buildDeviceGroups();
         this.buildSinceStart(pluginStats);
         this.headerService.setError(pluginStats.Error);
+        // Every refresh goes through here: the first load, the polling timer and the Refresh button
+        this.cdr.markForCheck();
       })
     );
+  }
+
+  private setCoordinator(coordinator: any) {
+    this.coordinator = coordinator;
+    this.cdr.markForCheck();
   }
 }

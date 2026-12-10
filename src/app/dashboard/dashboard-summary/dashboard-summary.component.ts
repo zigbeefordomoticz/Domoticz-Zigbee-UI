@@ -56,7 +56,8 @@ interface AttentionItem {
   selector: 'app-dashboard-summary',
   templateUrl: './dashboard-summary.component.html',
   styleUrls: ['./dashboard-summary.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  // OnPush: everything shown is built in ngOnChanges from the inputs; the exports only save files
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false
 })
 export class DashboardSummaryComponent implements OnChanges {

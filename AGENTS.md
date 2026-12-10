@@ -185,8 +185,8 @@ The state below is current; do not treat the dependency set as free to move.
   red `angular-major` pull request is the reminder, not something to suppress.
 - **Keep `ChangeDetectionStrategy.Eager`** on components (Angular 22 defaults
   to OnPush, and these components depend on zone.js). OnPush is only for the
-  heavy screens, one at a time: the device list is done (see `CLAUDE.md`),
-  the dashboard is next.
+  heavy screens: the device list and the dashboard are (see `CLAUDE.md`).
+  Moving any other component is its own change.
 - **`tsconfig.app.json` is `"strict": true` and `"strictTemplates": true`,
   with no override.** Do not switch a strict flag off again. A field the
   plugin's answer fills is optional (`plugin?: Plugin`) and read with a
