@@ -2155,5 +2155,7 @@
   "header.autorefresh.off": "Actualisation automatique désactivée : seule la barre d'état se met à jour, toutes les {{status}} s. Cliquer pour mettre à jour la page toutes les {{seconds}} s.",
   "device.details.firmware": "Firmware",
   "network.mesh.routesonly": "Ancienne adresse, aucun équipement",
-  "network.mesh.routesonly.help": "Aucun équipement n'a cette adresse : seule une table de routage la mentionne. C'est en général l'ancien identifiant réseau d'un équipement qui a rejoint le réseau depuis, resté dans une ancienne route d'un routeur. Elle disparaît quand le routeur reconstruit cette route."
+  "network.mesh.routesonly.help": "Aucun équipement n'a cette adresse : seule une table de routage la mentionne. C'est en général l'ancien identifiant réseau d'un équipement qui a rejoint le réseau depuis, resté dans une ancienne route d'un routeur. Elle disparaît quand le routeur reconstruit cette route.",
+  "admin.gp.proxy.note": "Avec un coordinateur Texas Instruments, un routeur déjà présent dans votre réseau doit relayer l'appareil : appairez-le près d'un routeur sur secteur compatible Green Power. Une fois l'appareil appairé, cliquez sur Arrêter avant de l'utiliser.",
+  "admin.gp.proxy.link": "Comment trouver un tel routeur"
 }

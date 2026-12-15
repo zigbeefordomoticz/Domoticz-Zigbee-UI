@@ -3,6 +3,17 @@
     <div class="card-body">
       <h2 class="card-title" translate="admin.gp.pair.title"></h2>
       <p class="hint" translate="admin.gp.pair.subtitle"></p>
+      @if (needsProxy) {
+        <div class="alert alert-info small" role="note">
+          {{ 'admin.gp.proxy.note' | translate }}
+          <a
+            href="https://zigbeefordomoticz.github.io/wiki/en-eng/HowTo_Pair-Green-Power-device#with-a-texas-instruments-z-stack-coordinator"
+            target="_blank"
+            rel="noopener"
+            >{{ 'admin.gp.proxy.link' | translate }}</a
+          >
+        </div>
+      }
 
       <!-- Automatic first and always in view; the device types under it scroll when there are many -->
       <div class="modes" role="radiogroup" [attr.aria-label]="'admin.gp.type.title' | translate">

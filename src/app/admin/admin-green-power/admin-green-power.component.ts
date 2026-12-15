@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import { ZgpModel, ZgpPairing, ZgpPairingEvent } from '@app/shared/models/zgp-pairing';
@@ -49,6 +49,9 @@ interface JoinedGpd {
   standalone: false
 })
 export class AdminGreenPowerComponent extends UnsubscribeOnDestroyAdapter implements OnInit {
+  // The coordinator hears Green Power devices only through a router: say so (ZNP)
+  @Input() needsProxy = false;
+
   @ViewChild('terminal') terminal?: ElementRef<HTMLElement>;
 
   models: ZgpModel[] = [];
