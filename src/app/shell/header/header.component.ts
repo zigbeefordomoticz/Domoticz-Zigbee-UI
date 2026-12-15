@@ -14,6 +14,9 @@ import { ApiService } from '../../services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '../../shared/adapter/unsubscribe-adapter';
 import { Setting } from '../../shared/models/setting';
 
+// How long the pairing switch opens pairing
+const PAIRING_SECONDS = 240;
+
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
@@ -23,7 +26,6 @@ import { Setting } from '../../shared/models/setting';
 })
 export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnInit {
   menuHidden = true;
-  permitToJoin: any;
   permitChecked = false;
   restart = false;
   showManufacturerCasaia = false;
@@ -120,24 +122,14 @@ export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnIn
   }
 
   permit(event: any) {
-    if (event.currentTarget.checked) {
-      this.permitToJoin.PermitToJoin = 240;
-    } else {
-      this.permitToJoin.PermitToJoin = 0;
-    }
-    this.startStopPermitToJoin(this.permitToJoin);
-  }
-
-  private startStopPermitToJoin(permitToJoin: any) {
-    this.apiService.putPermitToJoin(permitToJoin).subscribe(() => {
-      if (permitToJoin.PermitToJoin === 240) {
-        permitToJoin.PermitToJoin = 0;
-        setTimeout(() => this.startStopPermitToJoin(permitToJoin), 240000);
-        this.toastr.success(this.translate.instant('admin.permittojoin.on.notify'));
-      } else {
-        this.getPermitToJoin().subscribe();
-        this.toastr.success(this.translate.instant('admin.permittojoin.off.notify'));
-      }
+    const open = event.currentTarget.checked;
+    // The plugin ends the pairing by itself after this time: a close sent from here
+    // later would also close a pairing opened in the meantime
+    this.apiService.putPermitToJoin({ PermitToJoin: open ? PAIRING_SECONDS : 0 }).subscribe(() => {
+      this.getPermitToJoin().subscribe();
+      this.toastr.success(
+        this.translate.instant(open ? 'admin.permittojoin.on.notify' : 'admin.permittojoin.off.notify')
+      );
     });
   }
 
@@ -182,7 +174,6 @@ export class HeaderComponent extends UnsubscribeOnDestroyAdapter implements OnIn
   private getPermitToJoin(): Observable<any> {
     return this.apiService.getPermitToJoin().pipe(
       map(result => {
-        this.permitToJoin = result;
         this.permitChecked = result.PermitToJoin !== 0;
       })
     );
