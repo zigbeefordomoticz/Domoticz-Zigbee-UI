@@ -77,6 +77,24 @@
           {{ loading ? '…' : '—' }}
         }
       </dd>
+      <dt>{{ 'device.details.firmware' | translate }}</dt>
+      <dd>
+        @if (firmware) {
+          @if (firmware.build) {
+            {{ firmware.build }}
+          }
+          @if (firmware.images.length) {
+            <span class="text-body-secondary">
+              @if (firmware.build) {
+                ·
+              }
+              OTA <span class="font-monospace">{{ firmware.images.join(', ') }}</span></span
+            >
+          }
+        } @else {
+          {{ loading ? '…' : '—' }}
+        }
+      </dd>
       <dt>{{ 'device.details.profile' | translate }}</dt>
       <dd>
         @if (profileId) {
