@@ -31,6 +31,9 @@ import {
 /** Zigbee caps a link cost at 7 (nwkcMaxLinkCost). */
 export const MAX_LINK_COST = 7;
 
+/** 0xFFF8-0xFFFF are broadcast and reserved addresses, never a device. */
+const FIRST_RESERVED_NWKID = 0xfff8;
+
 /** Hops to follow before deciding the tables are pointing in a circle. */
 const MAX_HOPS = 16;
 
@@ -138,6 +141,17 @@ export function linkCost(lqi: number | null): number {
   }
   const p = Math.max(lqi / 255, 0.01);
   return Math.min(MAX_LINK_COST, Math.round(1 / Math.pow(p, 4)));
+}
+
+/**
+ * True when a routing row names an actual next hop.
+ *
+ * A radio puts `fffe` there while it is still discovering the route. Such a row
+ * has no hop to draw, and the scan lists no node for it: that is the expected
+ * state of the row, not a row naming a node that has gone missing.
+ */
+export function hasNextHop(row: TopologyScanRoute): boolean {
+  return parseInt(row.next_hop, 16) < FIRST_RESERVED_NWKID;
 }
 
 /**

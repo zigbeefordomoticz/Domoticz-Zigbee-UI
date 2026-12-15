@@ -2142,5 +2142,7 @@
   "header.autorefresh.label": "Aggiornamento automatico",
   "header.autorefresh.on": "Aggiornamento automatico attivo: la pagina si aggiorna ogni {{seconds}} s. Clicca per disattivarlo.",
   "header.autorefresh.off": "Aggiornamento automatico disattivato: si aggiorna solo la barra di stato, ogni {{status}} s. Clicca per aggiornare la pagina ogni {{seconds}} s.",
-  "device.details.firmware": "Firmware"
+  "device.details.firmware": "Firmware",
+  "network.mesh.routesonly": "Vecchio indirizzo, nessun dispositivo",
+  "network.mesh.routesonly.help": "Nessun dispositivo ha questo indirizzo: lo indica solo una tabella di routing. Di solito è il precedente identificativo di rete di un dispositivo che nel frattempo è rientrato nella rete, rimasto in una vecchia rotta di un router. Scompare quando il router ricostruisce quella rotta."
 }

@@ -82,6 +82,11 @@ export interface TopologyScanNode {
   logical_type: TopologyDeviceType;
   rx_on_when_idle: TopologyFlag;
   scan_status: TopologyScanStatus;
+  /**
+   * True when nothing but a routing table names this address: not a device,
+   * usually the old nwkid of one that rejoined. Absent from an older plugin.
+   */
+  routes_only?: boolean;
   /** These five are the device's values *now*, not as of the scan. */
   health: string | null;
   model: string | null;
@@ -114,7 +119,10 @@ export interface TopologyScanNeighbour {
 export interface TopologyScanRoute {
   reporter: string;
   destination: string;
-  /** The node a frame for `destination` is handed to next. Equal to `destination` on a one-hop route. */
+  /**
+   * The node a frame for `destination` is handed to next. Equal to
+   * `destination` on a one-hop route, and `fffe` while there is none yet.
+   */
   next_hop: string;
   status: TopologyRouteStatus;
   many_to_one: boolean;

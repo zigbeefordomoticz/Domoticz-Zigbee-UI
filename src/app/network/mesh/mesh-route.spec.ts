@@ -5,7 +5,7 @@ import {
   TopologyScanNeighbour,
   TopologyScanRoute
 } from '@app/shared/models/topology-scan';
-import { buildRouteGraph, computePath, computePathsFrom, linkCost, MAX_LINK_COST } from './mesh-route';
+import { buildRouteGraph, computePath, computePathsFrom, hasNextHop, linkCost, MAX_LINK_COST } from './mesh-route';
 
 const link = (reporter: string, neighbor: string, lqi: number | null) =>
   ({ reporter, neighbor, lqi }) as TopologyScanNeighbour;
@@ -53,6 +53,19 @@ describe('linkCost', () => {
     [null, MAX_LINK_COST]
   ])('LQI %j costs %i', (lqi, cost) => {
     expect(linkCost(lqi)).toBe(cost);
+  });
+});
+
+describe('hasNextHop', () => {
+  it.each([
+    ['0000', true],
+    ['ba91', true],
+    ['fff7', true],
+    ['fff8', false],
+    ['fffe', false],
+    ['FFFF', false]
+  ])('%s: %s', (nextHop, expected) => {
+    expect(hasNextHop(route('aaaa', 'bbbb', nextHop))).toBe(expected);
   });
 });
 

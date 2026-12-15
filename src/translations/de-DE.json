@@ -2142,5 +2142,7 @@
   "header.autorefresh.label": "Automatisch aktualisieren",
   "header.autorefresh.on": "Automatische Aktualisierung an: die Seite wird alle {{seconds}} s aktualisiert. Klicken zum Ausschalten.",
   "header.autorefresh.off": "Automatische Aktualisierung aus: nur die Statusleiste wird aktualisiert, alle {{status}} s. Klicken, um die Seite alle {{seconds}} s zu aktualisieren.",
-  "device.details.firmware": "Firmware"
+  "device.details.firmware": "Firmware",
+  "network.mesh.routesonly": "Alte Adresse, kein Gerät",
+  "network.mesh.routesonly.help": "Kein Gerät hat diese Adresse: Nur eine Routing-Tabelle nennt sie. Meist ist es die frühere Netzwerk-ID eines Geräts, das dem Netz inzwischen neu beigetreten ist, und sie steht noch in einer alten Route eines Routers. Sie verschwindet, wenn der Router diese Route neu aufbaut."
 }

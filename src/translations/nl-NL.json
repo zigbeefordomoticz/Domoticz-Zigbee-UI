@@ -2142,5 +2142,7 @@
   "header.autorefresh.label": "Automatisch vernieuwen",
   "header.autorefresh.on": "Automatisch vernieuwen aan: de pagina wordt elke {{seconds}} s bijgewerkt. Klik om het uit te zetten.",
   "header.autorefresh.off": "Automatisch vernieuwen uit: alleen de statusbalk wordt bijgewerkt, elke {{status}} s. Klik om de pagina elke {{seconds}} s bij te werken.",
-  "device.details.firmware": "Firmware"
+  "device.details.firmware": "Firmware",
+  "network.mesh.routesonly": "Oud adres, geen apparaat",
+  "network.mesh.routesonly.help": "Geen enkel apparaat heeft dit adres: alleen een routeringstabel noemt het. Meestal is het de vorige netwerk-id van een apparaat dat intussen opnieuw is toegetreden, achtergebleven in een oude route van een router. Het verdwijnt wanneer de router die route opnieuw opbouwt."
 }
