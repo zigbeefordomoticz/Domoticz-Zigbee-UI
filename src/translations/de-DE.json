@@ -2144,5 +2144,7 @@
   "header.autorefresh.off": "Automatische Aktualisierung aus: nur die Statusleiste wird aktualisiert, alle {{status}} s. Klicken, um die Seite alle {{seconds}} s zu aktualisieren.",
   "device.details.firmware": "Firmware",
   "network.mesh.routesonly": "Alte Adresse, kein Gerät",
-  "network.mesh.routesonly.help": "Kein Gerät hat diese Adresse: Nur eine Routing-Tabelle nennt sie. Meist ist es die frühere Netzwerk-ID eines Geräts, das dem Netz inzwischen neu beigetreten ist, und sie steht noch in einer alten Route eines Routers. Sie verschwindet, wenn der Router diese Route neu aufbaut."
+  "network.mesh.routesonly.help": "Kein Gerät hat diese Adresse: Nur eine Routing-Tabelle nennt sie. Meist ist es die frühere Netzwerk-ID eines Geräts, das dem Netz inzwischen neu beigetreten ist, und sie steht noch in einer alten Route eines Routers. Sie verschwindet, wenn der Router diese Route neu aufbaut.",
+  "admin.gp.proxy.note": "Mit einem Texas-Instruments-Koordinator muss ein Router, der bereits in Ihrem Netzwerk ist, das Gerät weiterleiten: lernen Sie es in der Nähe eines netzbetriebenen Routers mit Green-Power-Unterstützung an. Klicken Sie nach dem Anlernen auf Stoppen, bevor Sie es verwenden.",
+  "admin.gp.proxy.link": "So finden Sie einen solchen Router"
 }

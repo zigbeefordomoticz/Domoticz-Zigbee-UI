@@ -2144,5 +2144,7 @@
   "header.autorefresh.off": "Aggiornamento automatico disattivato: si aggiorna solo la barra di stato, ogni {{status}} s. Clicca per aggiornare la pagina ogni {{seconds}} s.",
   "device.details.firmware": "Firmware",
   "network.mesh.routesonly": "Vecchio indirizzo, nessun dispositivo",
-  "network.mesh.routesonly.help": "Nessun dispositivo ha questo indirizzo: lo indica solo una tabella di routing. Di solito è il precedente identificativo di rete di un dispositivo che nel frattempo è rientrato nella rete, rimasto in una vecchia rotta di un router. Scompare quando il router ricostruisce quella rotta."
+  "network.mesh.routesonly.help": "Nessun dispositivo ha questo indirizzo: lo indica solo una tabella di routing. Di solito è il precedente identificativo di rete di un dispositivo che nel frattempo è rientrato nella rete, rimasto in una vecchia rotta di un router. Scompare quando il router ricostruisce quella rotta.",
+  "admin.gp.proxy.note": "Con un coordinatore Texas Instruments, un router già presente nella tua rete deve ritrasmettere il dispositivo: associalo vicino a un router alimentato dalla rete elettrica e compatibile con Green Power. Una volta associato, clicca su Ferma prima di usarlo.",
+  "admin.gp.proxy.link": "Come trovare un router di questo tipo"
 }

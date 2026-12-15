@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ApiService } from '@app/services/api.service';
-import { greenPowerSupported } from '@app/shared/models/plugin';
+import { greenPowerNeedsProxy, greenPowerSupported } from '@app/shared/models/plugin';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 
 @Component({
@@ -17,6 +17,7 @@ export class AdminComponent extends UnsubscribeOnDestroyAdapter implements OnIni
   pairing = 'zigbee';
   // Null until /plugin answers: a ?pairing=greenpower link then waits instead of showing the Zigbee page first
   greenPowerSupported: boolean | null = null;
+  greenPowerNeedsProxy = false;
 
   constructor(
     private activatedRoute: ActivatedRoute,
@@ -32,7 +33,10 @@ export class AdminComponent extends UnsubscribeOnDestroyAdapter implements OnIni
       this.pairing = params.get('pairing') || 'zigbee';
     });
     this.subs.sink = this.apiService.getPlugin().subscribe({
-      next: plugin => (this.greenPowerSupported = greenPowerSupported(plugin)),
+      next: plugin => {
+        this.greenPowerSupported = greenPowerSupported(plugin);
+        this.greenPowerNeedsProxy = greenPowerNeedsProxy(plugin);
+      },
       error: () => (this.greenPowerSupported = false)
     });
   }

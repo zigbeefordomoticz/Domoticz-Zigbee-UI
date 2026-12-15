@@ -121,7 +121,7 @@ export class ToolsComponent implements OnInit {
       'battery-state'
     );
     this.apiService.getLog().subscribe(logFile => (this.logFile = logFile?.URL ? logFile : null));
-    // No Green Power device data to look at on a coordinator that cannot pair them (ZNP); the bundle keeps it
+    // No Green Power device data to look at on a coordinator that cannot pair them (ZiGate); the bundle keeps it
     this.apiService.getPlugin().subscribe(plugin => {
       if (!greenPowerSupported(plugin)) {
         this.groups.forEach(group => (group.sources = group.sources.filter(item => item.key !== 'zgp-device-raw')));
