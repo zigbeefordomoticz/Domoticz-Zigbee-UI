@@ -22,9 +22,7 @@
                   <ng-template ng-option-tmp let-item="item">
                     <span
                       >{{ item.label }}
-                      <small class="text-muted"
-                        >— {{ item.nwkid }} · {{ valueLabel('device_type', item.logical_type) }}</small
-                      ></span
+                      <small class="text-muted">— {{ item.nwkid }} · {{ nodeTypeLabel(item) }}</small></span
                     >
                   </ng-template>
                 </ng-select>
@@ -87,7 +85,7 @@
               <div class="col-12 col-lg-5">
                 <label class="form-label mb-1" translate="network.mesh.path.node"></label>
                 <ng-select
-                  [items]="nodes"
+                  [items]="deviceNodes"
                   [multiple]="false"
                   [closeOnSelect]="true"
                   [searchable]="true"
@@ -99,9 +97,7 @@
                   <ng-template ng-option-tmp let-item="item">
                     <span
                       >{{ item.label }}
-                      <small class="text-muted"
-                        >— {{ item.nwkid }} · {{ valueLabel('device_type', item.logical_type) }}</small
-                      ></span
+                      <small class="text-muted">— {{ item.nwkid }} · {{ nodeTypeLabel(item) }}</small></span
                     >
                   </ng-template>
                 </ng-select>
@@ -252,6 +248,13 @@
               ><span class="legend-shape legend-unknownnode"></span
               >{{ 'network.mesh.value.device_type.unknown' | translate }}</span
             >
+            <!-- Listed only when the scan has one, like the icons below. -->
+            @if (deviceNodes.length < nodes.length) {
+              <span title="{{ 'network.mesh.routesonly.help' | translate }}"
+                ><span class="legend-shape legend-unknownnode legend-routesonly"></span
+                >{{ 'network.mesh.routesonly' | translate }}</span
+              >
+            }
           </div>
           <span class="text-muted">
             {{ 'network.mesh.counts.nodes' | translate: { visible: visibleNodes, total: nodes.length } }}
@@ -549,17 +552,22 @@
                 <!-- The common move is to ask the same question of one device
                      after another, so this sets the source and leaves the
                      destination where it is. -->
-                <button
-                  type="button"
-                  class="btn btn-sm btn-light"
-                  (click)="routeFrom(selectedNode.nwkid)"
-                  title="{{ 'network.mesh.path.from.here.title' | translate }}">
-                  <i class="fa fa-route me-1"></i><span translate="network.mesh.path.from.here"></span>
-                </button>
+                @if (!selectedNode.routes_only) {
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-light"
+                    (click)="routeFrom(selectedNode.nwkid)"
+                    title="{{ 'network.mesh.path.from.here.title' | translate }}">
+                    <i class="fa fa-route me-1"></i><span translate="network.mesh.path.from.here"></span>
+                  </button>
+                }
                 <button type="button" class="btn-close" (click)="clearSelection()"></button>
               </span>
             </div>
             <div class="card-body">
+              @if (selectedNode.routes_only) {
+                <p class="small mb-2" translate="network.mesh.routesonly.help"></p>
+              }
               <dl class="row mb-2">
                 <dt class="col-sm-3" translate="network.mesh.node.nwkid"></dt>
                 <dd class="col-sm-3">{{ selectedNode.nwkid }}</dd>
@@ -567,7 +575,7 @@
                 <dd class="col-sm-3">{{ selectedNode.ieee || '-' }}</dd>
 
                 <dt class="col-sm-3" translate="network.mesh.node.type"></dt>
-                <dd class="col-sm-3">{{ valueLabel('device_type', selectedNode.logical_type) }}</dd>
+                <dd class="col-sm-3">{{ nodeTypeLabel(selectedNode) }}</dd>
                 <dt class="col-sm-3" translate="network.mesh.node.model"></dt>
                 <dd class="col-sm-3">{{ selectedNode.model || '-' }}</dd>
 
@@ -633,6 +641,8 @@
                     } @else {
                       <span class="text-muted ms-1" translate="network.mesh.node.zdeviceid.unnamed"></span>
                     }
+                  } @else if (selectedNode.routes_only) {
+                    -
                   } @else {
                     <span class="text-muted" translate="network.mesh.node.zdeviceid.unknown"></span>
                   }
@@ -640,9 +650,13 @@
 
                 <dt class="col-sm-3" translate="network.mesh.node.scanstatus"></dt>
                 <dd class="col-sm-3">
-                  {{ valueLabel('scan_status', selectedNode.scan_status) }}
-                  @if (valueHelp('scan_status', selectedNode.scan_status); as help) {
-                    <i class="fa fa-circle-info text-muted ms-1" [title]="help"></i>
+                  @if (selectedNode.routes_only) {
+                    -
+                  } @else {
+                    {{ valueLabel('scan_status', selectedNode.scan_status) }}
+                    @if (valueHelp('scan_status', selectedNode.scan_status); as help) {
+                      <i class="fa fa-circle-info text-muted ms-1" [title]="help"></i>
+                    }
                   }
                 </dd>
                 <dt class="col-sm-3" translate="network.mesh.node.rxonidle"></dt>

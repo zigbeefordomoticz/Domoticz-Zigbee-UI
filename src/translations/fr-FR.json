@@ -2153,5 +2153,7 @@
   "header.autorefresh.label": "Actualisation automatique",
   "header.autorefresh.on": "Actualisation automatique activée : la page se met à jour toutes les {{seconds}} s. Cliquer pour la désactiver.",
   "header.autorefresh.off": "Actualisation automatique désactivée : seule la barre d'état se met à jour, toutes les {{status}} s. Cliquer pour mettre à jour la page toutes les {{seconds}} s.",
-  "device.details.firmware": "Firmware"
+  "device.details.firmware": "Firmware",
+  "network.mesh.routesonly": "Ancienne adresse, aucun équipement",
+  "network.mesh.routesonly.help": "Aucun équipement n'a cette adresse : seule une table de routage la mentionne. C'est en général l'ancien identifiant réseau d'un équipement qui a rejoint le réseau depuis, resté dans une ancienne route d'un routeur. Elle disparaît quand le routeur reconstruit cette route."
 }

@@ -2142,5 +2142,7 @@
   "header.autorefresh.label": "Auto-refresh",
   "header.autorefresh.on": "Auto-refresh on: the page updates every {{seconds}} s. Click to turn it off.",
   "header.autorefresh.off": "Auto-refresh off: only the status bar updates, every {{status}} s. Click to update the page every {{seconds}} s.",
-  "device.details.firmware": "Firmware"
+  "device.details.firmware": "Firmware",
+  "network.mesh.routesonly": "Old address, no device",
+  "network.mesh.routesonly.help": "No device has this address: only a routing table names it. It is usually the previous network id of a device that has rejoined since, kept in a router's old route. It goes away when the router rebuilds that route."
 }

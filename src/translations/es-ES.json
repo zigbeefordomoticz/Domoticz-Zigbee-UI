@@ -2142,5 +2142,7 @@
   "header.autorefresh.label": "Actualización automática",
   "header.autorefresh.on": "Actualización automática activada: la página se actualiza cada {{seconds}} s. Haz clic para desactivarla.",
   "header.autorefresh.off": "Actualización automática desactivada: solo se actualiza la barra de estado, cada {{status}} s. Haz clic para actualizar la página cada {{seconds}} s.",
-  "device.details.firmware": "Firmware"
+  "device.details.firmware": "Firmware",
+  "network.mesh.routesonly": "Dirección antigua, sin dispositivo",
+  "network.mesh.routesonly.help": "Ningún dispositivo tiene esta dirección: solo la nombra una tabla de enrutamiento. Suele ser el identificador de red anterior de un dispositivo que ha vuelto a unirse a la red, conservado en una ruta antigua de un router. Desaparece cuando el router reconstruye esa ruta."
 }

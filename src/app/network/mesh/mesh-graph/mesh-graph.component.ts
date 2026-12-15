@@ -33,7 +33,7 @@ import {
 } from '../mesh-device-type';
 import { MeshChildLink, MeshLink, MeshLinkKind, MeshNeighbourRow, MeshNode, MeshRouteHop } from '../mesh-graph.model';
 import { iconClass, iconDataUri } from '../mesh-icons';
-import { buildRouteGraph, computePath, computePathsFrom, MeshPath, MeshRouteGraph } from '../mesh-route';
+import { buildRouteGraph, computePath, computePathsFrom, hasNextHop, MeshPath, MeshRouteGraph } from '../mesh-route';
 
 /** LQI bands, as agreed on issue #167. */
 const LQI_POOR_MAX = 100;
@@ -57,6 +57,8 @@ const COLOUR_COORDINATOR = '#6f42c1';
 const COLOUR_ROUTER = COLOUR_FAIR;
 const COLOUR_END_DEVICE = '#20c997';
 const COLOUR_UNKNOWN = '#868e96';
+/** An address only a routing table names: no device there. At least 3:1 on both themes. */
+const COLOUR_ROUTES_ONLY = '#b5651d';
 
 const COLOUR_STALE = '#ffc107';
 
@@ -125,6 +127,8 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
   layouts = ['cose', 'concentric', 'breadthfirst', 'circle', 'grid'];
 
   nodes: MeshNode[] = [];
+  /** The nodes that are devices, which are the ones a route can be asked for. */
+  deviceNodes: MeshNode[] = [];
   links: MeshLink[] = [];
   hops: MeshRouteHop[] = [];
   childLinks: MeshChildLink[] = [];
@@ -427,6 +431,13 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
     return translated === key ? value : translated;
   }
 
+  /** What a node is: its logical type, unless there is no device behind the address. */
+  nodeTypeLabel(node: TopologyScanNode): string {
+    return node.routes_only
+      ? this.translate.instant('network.mesh.routesonly')
+      : this.valueLabel('device_type', node.logical_type);
+  }
+
   /** The one-line explanation of a value, or `''` when there is none to show. */
   valueHelp(group: string, value: string | null): string {
     if (!value) {
@@ -585,6 +596,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
       label: node.name || node.nwkid,
       links: 0
     }));
+    this.deviceNodes = this.nodes.filter(node => !node.routes_only);
     this.nodesById = new Map(this.nodes.map(node => [node.nwkid, node]));
 
     this.links = this.buildLinks(scan.neighbours ?? []);
@@ -689,7 +701,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
   private buildHops(routes: TopologyScanRoute[]): MeshRouteHop[] {
     const byHop = new Map<string, MeshRouteHop>();
 
-    routes.forEach(row => {
+    routes.filter(hasNextHop).forEach(row => {
       if (!this.nodesById.has(row.reporter) || !this.nodesById.has(row.next_hop)) {
         this.orphanRows += 1;
         return;
@@ -821,6 +833,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
         // not identify a device.
         label: node.name ? `${node.name}\n${node.nwkid}` : node.nwkid,
         type: node.logical_type,
+        routesOnly: !!node.routes_only,
         state: this.stateOf(node),
         isolated: node.links === 0,
         // `''` when there is no glyph to draw. The stylesheet selects on
@@ -999,6 +1012,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
       },
       { selector: 'node[type = "end_device"]', style: { 'background-color': COLOUR_END_DEVICE } },
       { selector: 'node[type = "unknown"]', style: { shape: 'diamond', width: 26, height: 26 } },
+      { selector: 'node[?routesOnly]', style: { 'background-color': COLOUR_ROUTES_ONLY } },
 
       // A node whose ZDeviceID is known is drawn as its glyph instead of as a
       // box: the fill is made transparent (`background-opacity` applies to
@@ -1546,7 +1560,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
     // A node the new scan does not list cannot be routed to, and an empty
     // field is the ordinary state rather than something to fill in, so the
     // choice is dropped rather than replaced with the coordinator.
-    if (this.pathNode && !this.nodesById.has(this.pathNode)) {
+    if (this.pathNode && !this.deviceNodes.some(node => node.nwkid === this.pathNode)) {
       this.control('pathNode').setValue(null, { emitEvent: false });
     }
     this.paths = [];
@@ -1571,7 +1585,7 @@ export class MeshGraphComponent extends UnsubscribeOnDestroyAdapter implements O
       this.paths = computePathsFrom(
         this.routeGraph,
         node,
-        this.nodes.map(candidate => candidate.nwkid)
+        this.deviceNodes.map(candidate => candidate.nwkid)
       );
     } else {
       // Inward: how this device reaches the controller.

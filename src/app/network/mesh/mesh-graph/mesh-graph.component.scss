@@ -12,6 +12,7 @@ $colour-coordinator: #6f42c1;
 $colour-end-device: #20c997;
 $colour-unknown: #868e96;
 $colour-stale: #ffc107;
+$colour-routes-only: #b5651d;
 
 // The shell exists so the graph can be put into fullscreen on its own, with
 // its controls, rather than dragging the whole card and its panels in with it.
@@ -117,6 +118,11 @@ $colour-stale: #ffc107;
   height: 11px;
   background-color: $colour-unknown;
   transform: rotate(45deg);
+}
+
+// The same diamond, for an address only a routing table names.
+.legend-routesonly {
+  background-color: $colour-routes-only;
 }
 
 // The state channel is the node border, so its swatches are outlines.
