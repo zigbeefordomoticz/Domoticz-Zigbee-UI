@@ -7,6 +7,7 @@ import { DeviceByName } from '@app/shared/models/device-by-name';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@app/core/toast.service';
+import { FirmwareVersion, firmwareVersion } from './firmware-version';
 import { decodeNodeDescriptor, NodeDescriptor, rollingLqi, rollingRssi } from './node-descriptor';
 
 // Where Blakadder takes a device it does not list yet
@@ -81,8 +82,8 @@ interface SignalChart {
 
 /**
  * Details of one device: what /zdevice-name already gave the table, plus the plugin's record from
- * /zdevice-raw/<nwkid> (manufacturer, profile / device id, RollingLQI and RollingRSSI, messages received, node
- * descriptor).
+ * /zdevice-raw/<nwkid> (manufacturer, firmware version, profile / device id, RollingLQI and RollingRSSI, messages
+ * received, node descriptor).
  * Closes with 'parameters' or 'remove' for the table to act on.
  */
 @Component({
@@ -106,6 +107,8 @@ export class DeviceDetailsComponent implements OnInit {
   failed = false;
   manufacturerName = '';
   manufacturerId = '';
+  // Null while loading, and when the device reported no version
+  firmware: FirmwareVersion | null = null;
   profileId = '';
   profileName = '';
   deviceId = '';
@@ -220,6 +223,7 @@ export class DeviceDetailsComponent implements OnInit {
     }
     this.manufacturerName = this.text(record['Manufacturer Name']);
     this.manufacturerId = this.text(record.Manufacturer);
+    this.firmware = firmwareVersion(record);
 
     const type = resolveDeviceType({
       nwkid: this.device._NwkId,

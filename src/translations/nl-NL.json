@@ -2141,5 +2141,6 @@
   "header.theme.dark": "Donker",
   "header.autorefresh.label": "Automatisch vernieuwen",
   "header.autorefresh.on": "Automatisch vernieuwen aan: de pagina wordt elke {{seconds}} s bijgewerkt. Klik om het uit te zetten.",
-  "header.autorefresh.off": "Automatisch vernieuwen uit: alleen de statusbalk wordt bijgewerkt, elke {{status}} s. Klik om de pagina elke {{seconds}} s bij te werken."
+  "header.autorefresh.off": "Automatisch vernieuwen uit: alleen de statusbalk wordt bijgewerkt, elke {{status}} s. Klik om de pagina elke {{seconds}} s bij te werken.",
+  "device.details.firmware": "Firmware"
 }
