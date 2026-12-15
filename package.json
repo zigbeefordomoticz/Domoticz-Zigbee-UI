@@ -65,7 +65,7 @@
     "eslint-config-prettier": "^10.2.0",
     "husky": "^9.0.11",
     "jsdom": "^31.0.1",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "pretty-quick": "^4.2.2",
     "stylelint": "^18.2.0",
     "stylelint-config-recommended-scss": "^18.0.0",
