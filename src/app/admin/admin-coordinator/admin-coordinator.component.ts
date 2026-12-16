@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { Plugin } from '@app/shared/models/plugin';
-import { coordinatorChannel } from '@app/shared/utils/plugin-identity';
+import { coordinatorChannel, coordinatorName } from '@app/shared/utils/plugin-identity';
 import { WifiChannelsService } from '@app/shared/utils/wifi-channels.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -50,6 +50,10 @@ export class AdminCoordinatorComponent implements OnInit {
     private translate: TranslateService,
     public wifi: WifiChannelsService
   ) {}
+
+  get coordinatorName(): string {
+    return coordinatorName(this.coordinator, this.plugin) || '—';
+  }
 
   ngOnInit() {
     this.apiService.getPlugin().subscribe(plugin => (this.plugin = plugin));
