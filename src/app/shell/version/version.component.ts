@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { HeaderService } from '@app/services/header-service';
-import { pluginLabel } from '@app/shared/utils/plugin-identity';
+import { pluginLabel, pluginUpdateAvailable } from '@app/shared/utils/plugin-identity';
 import { EMPTY, forkJoin, Observable, Subscription, timer } from 'rxjs';
 import { catchError, exhaustMap, map, switchMap } from 'rxjs/operators';
 import { ApiService } from '../../services/api.service';
@@ -40,6 +40,7 @@ export class VersionComponent extends UnsubscribeOnDestroyAdapter implements OnI
   fork: any;
 
   readonly pluginLabel = pluginLabel;
+  readonly pluginUpdateAvailable = pluginUpdateAvailable;
 
   private topologyPoll?: Subscription;
   private statusBarSize?: ResizeObserver;

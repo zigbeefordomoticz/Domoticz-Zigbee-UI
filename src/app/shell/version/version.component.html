@@ -80,10 +80,11 @@
             ><span>{{ fork.pluginHealth?.OTAupdateDevice }} {{ fork.pluginHealth?.OTAupdateProgress }}</span>
           </div>
         }
-        @if (fork.plugin?.PluginUpdate) {
-          <div class="order-4 p-2">
+        @if (pluginUpdateAvailable(fork.plugin)) {
+          <div class="order-4 px-2 py-1">
+            <!-- On white: red text cannot be read on the bar itself, green most of the time. -->
             <a
-              class="text-danger"
+              class="d-inline-block bg-white text-danger fw-bold rounded px-2 py-1"
               style="cursor: pointer"
               placement="top"
               [ngbPopover]="popContentPlugin"
@@ -108,7 +109,7 @@
             </a>
           </div>
         }
-        @if (!fork.plugin?.PluginUpdate) {
+        @if (!pluginUpdateAvailable(fork.plugin)) {
           <div class="order-4 p-2 text-white">
             <span translate="dashboard.plugin.version"></span>
             {{ pluginLabel(fork.plugin) }}

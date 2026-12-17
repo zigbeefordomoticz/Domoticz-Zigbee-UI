@@ -46,6 +46,14 @@ export function pluginLabel(plugin: Plugin): string {
   return id.release ? id.version || '' : id.gitBranch ? id.gitBranch + ' (' + id.commit + ')' : id.commit || '';
 }
 
+/**
+ * A newer release to move to. Only a release is compared with it: on any other branch PluginUpdate compares
+ * the VERSION file the branch started from, which is not what runs.
+ */
+export function pluginUpdateAvailable(plugin: Plugin | null | undefined): boolean {
+  return !!plugin?.PluginUpdate && pluginIdentity(plugin).release;
+}
+
 // bellows gives a name it cannot read as text in hexadecimal
 const UNREADABLE = /^0x[0-9a-f]*$/i;
 
