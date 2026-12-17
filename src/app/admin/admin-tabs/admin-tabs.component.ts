@@ -12,7 +12,13 @@ import { ApiService } from '@app/services/api.service';
 import { UnsubscribeOnDestroyAdapter } from '@app/shared/adapter/unsubscribe-adapter';
 import { Plugin } from '@app/shared/models/plugin';
 import { runningTransfers } from '@app/shared/utils/ota-transfers';
-import { coordinatorChannel, pluginIdentity, PluginIdentity } from '@app/shared/utils/plugin-identity';
+import {
+  coordinatorBoard,
+  coordinatorChannel,
+  coordinatorName,
+  pluginIdentity,
+  PluginIdentity
+} from '@app/shared/utils/plugin-identity';
 import { coordinatorTone, pluginTone, Tone } from '@app/shared/utils/status-tone';
 import { pairingLeft, PairingStateService, PERMIT_TO_JOIN_PERMANENT } from '../pairing-state.service';
 
@@ -36,6 +42,7 @@ export class AdminTabsComponent extends UnsubscribeOnDestroyAdapter implements O
   identity?: PluginIdentity;
   pluginTone: Tone = 'secondary';
   coordinatorTone: Tone = 'secondary';
+  coordinator: any;
   channel: number | null = null;
   permitToJoin: number | null = null;
   otaDevice: string | null = null;
@@ -70,7 +77,10 @@ export class AdminTabsComponent extends UnsubscribeOnDestroyAdapter implements O
       this.identity = pluginIdentity(plugin);
       this.pluginTone = pluginTone(plugin);
     });
-    this.apiService.getCoordinator().subscribe(coordinator => (this.channel = coordinatorChannel(coordinator)));
+    this.apiService.getCoordinator().subscribe(coordinator => {
+      this.coordinator = coordinator;
+      this.channel = coordinatorChannel(coordinator);
+    });
     this.subs.sink = this.pairingState.seconds$.subscribe(seconds => (this.permitToJoin = seconds));
     this.pairingState.refresh().subscribe();
     this.apiService.getPluginhealth().subscribe(health => {
@@ -109,6 +119,14 @@ export class AdminTabsComponent extends UnsubscribeOnDestroyAdapter implements O
       return '';
     }
     return this.plugin.Zigpy ? RADIO_LIBRARY[this.plugin.Mode1] || this.plugin.Mode1 || 'zigpy' : 'ZiGate';
+  }
+
+  get coordinatorBoard(): string {
+    return coordinatorBoard(this.coordinator, this.plugin) || '—';
+  }
+
+  get coordinatorName(): string {
+    return coordinatorName(this.coordinator, this.plugin) || '—';
   }
 
   get firmware(): string {
