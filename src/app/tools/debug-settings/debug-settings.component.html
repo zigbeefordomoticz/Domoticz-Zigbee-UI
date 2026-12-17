@@ -41,6 +41,23 @@
               >{{ 'tools.debug.devices.hint' | translate }} <span class="font-monospace">MatchingNwkId</span></small
             >
           </div>
+          @if (strictMatching in values) {
+            <div class="form-check form-switch strict">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="debug-strict"
+                aria-describedby="debug-strict-hint"
+                [disabled]="!matching.length"
+                [(ngModel)]="values[strictMatching]" />
+              <label class="form-check-label" for="debug-strict" translate="tools.debug.strict"></label>
+              <small class="hint d-block" id="debug-strict-hint"
+                >{{ 'tools.debug.strict.hint' | translate }}
+                <span class="font-monospace">{{ strictMatching }}</span></small
+              >
+            </div>
+          }
         } @else {
           <div class="field field-inline">
             <label [for]="'debug-' + setting.Name">

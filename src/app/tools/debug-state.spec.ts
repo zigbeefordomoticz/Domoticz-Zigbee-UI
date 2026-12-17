@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Setting, Settings } from '@app/shared/models/setting';
-import { currentValue, debugSettings, debugState, parseMatching, typedValue } from './debug-state';
+import { currentValue, debugSettings, debugState, moduleSwitches, parseMatching, typedValue } from './debug-state';
 
 const setting = (Name: string, DataType: string, current_value: any, default_value: any) =>
   ({ Name, DataType, current_value, default_value }) as Setting;
@@ -72,5 +72,22 @@ describe('debugState', () => {
       themes(setting('DebugZigpy', 'bool', 0, 0), setting('MatchingNwkId', 'str', 'a1b2', 'ffff'))
     );
     expect(state).toEqual({ on: 0, atDefaults: false, devices: 1 });
+  });
+
+  it('does not count MatchingNwkIdStrict as a module', () => {
+    const settings = [
+      setting('DebugZigpy', 'bool', 1, 0),
+      setting('MatchingNwkIdStrict', 'bool', 1, 0),
+      setting('MatchingNwkId', 'str', 'a1b2', 'ffff')
+    ];
+    expect(moduleSwitches(settings).map(s => s.Name)).toEqual(['DebugZigpy']);
+    expect(debugState(themes(...settings))).toEqual({ on: 1, atDefaults: false, devices: 1 });
+  });
+
+  it('is not at defaults with only MatchingNwkIdStrict on', () => {
+    const state = debugState(
+      themes(setting('MatchingNwkId', 'str', 'ffff', 'ffff'), setting('MatchingNwkIdStrict', 'bool', 1, 0))
+    );
+    expect(state).toEqual({ on: 0, atDefaults: false, devices: 0 });
   });
 });

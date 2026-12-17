@@ -5,7 +5,15 @@ import { DeviceByName } from '@app/shared/models/device-by-name';
 import { Setting, Settings } from '@app/shared/models/setting';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@app/core/toast.service';
-import { ALL_DEVICES, currentValue, debugSettings, parseMatching, typedValue } from '../debug-state';
+import {
+  ALL_DEVICES,
+  currentValue,
+  debugSettings,
+  moduleSwitches,
+  parseMatching,
+  STRICT_MATCHING,
+  typedValue
+} from '../debug-state';
 import { ToolsTabsComponent } from '../tools-tabs/tools-tabs.component';
 
 // Logging modules of the plugin (VerboseLogging in PluginConf.py) grouped for people; anything not
@@ -221,6 +229,7 @@ export class DebugSettingsComponent implements OnInit {
   saving = false;
 
   readonly presets = PRESETS;
+  readonly strictMatching = STRICT_MATCHING;
 
   private initial: Record<string, any> = {};
   private defaults: Record<string, any> = {};
@@ -288,7 +297,7 @@ export class DebugSettingsComponent implements OnInit {
   get resettable(): string[] {
     return this.categories
       .flatMap(category => category.settings.map(setting => setting.Name))
-      .concat('MatchingNwkId')
+      .concat('MatchingNwkId', STRICT_MATCHING)
       .filter(name => name in this.defaults);
   }
 
@@ -351,7 +360,7 @@ export class DebugSettingsComponent implements OnInit {
       this.values = { ...this.initial };
       this.matching = parseMatching(this.values.MatchingNwkId);
 
-      const switches = this.settings.filter(setting => setting.DataType === 'bool');
+      const switches = moduleSwitches(this.settings);
       const placed = new Set<string>();
       this.categories = CATEGORIES.map(category => {
         const settings = category.modules
