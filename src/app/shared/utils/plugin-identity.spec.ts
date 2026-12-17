@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { Plugin } from '@app/shared/models/plugin';
-import { coordinatorChannel, pluginIdentity, pluginLabel, storedPlugin } from './plugin-identity';
+import {
+  coordinatorBoard,
+  coordinatorChannel,
+  coordinatorName,
+  pluginIdentity,
+  pluginLabel,
+  storedPlugin
+} from './plugin-identity';
 
 const plugin = (fields: Partial<Plugin>) => fields as Plugin;
 
@@ -70,6 +77,32 @@ describe('coordinatorChannel', () => {
     [null, null]
   ])('%j is %j', (coordinator, channel) => {
     expect(coordinatorChannel(coordinator)).toBe(channel);
+  });
+});
+
+describe('coordinatorBoard and coordinatorName', () => {
+  const label = { CoordinatorModel: 'Elelabs, ELR02x' } as Plugin;
+  const radio = (manufacturer: string | null, board: string | null) => ({
+    'Radio Manufacturer': manufacturer,
+    'Radio Board Name': board
+  });
+
+  it.each([
+    ['the board, and its manufacturer', radio('Elelabs', 'ELR023'), 'ELR023', 'Elelabs ELR023'],
+    ['the board alone without a manufacturer', radio(null, 'ELR023'), 'ELR023', 'ELR023'],
+    ['the manufacturer only once', radio('Sonoff', 'SONOFF Dongle'), 'SONOFF Dongle', 'SONOFF Dongle'],
+    ['the label without a board name', radio('Elelabs', null), 'Elelabs, ELR02x', 'Elelabs, ELR02x'],
+    ['the label for a name that is not text', radio('Elelabs', '0xFFFE01'), 'Elelabs, ELR02x', 'Elelabs, ELR02x'],
+    ['the label with a plugin that sends no board', { Channel: 15 }, 'Elelabs, ELR02x', 'Elelabs, ELR02x'],
+    ['the label before /coordinator has answered', undefined, 'Elelabs, ELR02x', 'Elelabs, ELR02x']
+  ])('give %s', (_case, coordinator, board, name) => {
+    expect(coordinatorBoard(coordinator, label)).toBe(board);
+    expect(coordinatorName(coordinator, label)).toBe(name);
+  });
+
+  it('are null when nothing is known', () => {
+    expect(coordinatorBoard(null, undefined)).toBeNull();
+    expect(coordinatorName(null, undefined)).toBeNull();
   });
 });
 

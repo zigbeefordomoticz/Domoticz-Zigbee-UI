@@ -18,7 +18,7 @@
               </button>
             }
           </div>
-          <div class="figure-value text-truncate" [title]="figure.value">{{ figure.value }}</div>
+          <div class="figure-value text-truncate" [title]="figure.title || figure.value">{{ figure.value }}</div>
           <div class="figure-detail">
             {{ figure.detail }}
             @if (figure.link) {

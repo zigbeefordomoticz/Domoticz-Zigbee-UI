@@ -16,7 +16,12 @@ import {
   pairingProblem
 } from '@app/shared/utils/device-state';
 import { runningTransfers } from '@app/shared/utils/ota-transfers';
-import { coordinatorChannel, pluginIdentity } from '@app/shared/utils/plugin-identity';
+import {
+  coordinatorBoard,
+  coordinatorChannel,
+  coordinatorName,
+  pluginIdentity
+} from '@app/shared/utils/plugin-identity';
 import { coordinatorTone, devicesTone, pluginTone, Tone } from '@app/shared/utils/status-tone';
 import { TranslateService } from '@ngx-translate/core';
 import { FileSaverService } from 'ngx-filesaver';
@@ -28,6 +33,8 @@ import { firmwareAvailableRows } from '@app/shared/models/firmware';
 interface KeyFigure {
   label: string;
   value: string;
+  // Tooltip of the value, when it says more than the value itself
+  title?: string;
   detail: string;
   tone: Tone;
   info?: string;
@@ -308,7 +315,8 @@ export class DashboardSummaryComponent implements OnChanges {
       },
       {
         label: this.t('dashboard.kpi.coordinator'),
-        value: this.plugin?.CoordinatorModel || '—',
+        value: coordinatorBoard(this.coordinator, this.plugin) || '—',
+        title: coordinatorName(this.coordinator, this.plugin) ?? undefined,
         detail: this.t('dashboard.kpi.coordinator.detail', {
           firmware: this.plugin?.CoordinatorFirmwareVersion || '—',
           channel: this.channel() ?? '—'
@@ -358,6 +366,7 @@ export class DashboardSummaryComponent implements OnChanges {
       pluginGitBranch: this.plugin?.PluginCommitBranch ?? null,
       coordinator: {
         model: this.plugin?.CoordinatorModel ?? null,
+        name: coordinatorName(this.coordinator, this.plugin),
         firmware: this.plugin?.CoordinatorFirmwareVersion ?? null,
         channel: this.channel()
       }

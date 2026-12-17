@@ -46,6 +46,31 @@ export function pluginLabel(plugin: Plugin): string {
   return id.release ? id.version || '' : id.gitBranch ? id.gitBranch + ' (' + id.commit + ')' : id.commit || '';
 }
 
+// bellows gives a name it cannot read as text in hexadecimal
+const UNREADABLE = /^0x[0-9a-f]*$/i;
+
+function radioText(value: any): string {
+  return typeof value === 'string' && !UNREADABLE.test(value) ? value.trim() : '';
+}
+
+/**
+ * The board as the radio names itself ("ELR023"), from /coordinator. Without one (older plugin, radio
+ * starting, nothing programmed in the stick): the family label of the plugin ("Elelabs, ELR02x"), or
+ * null when there is none either.
+ */
+export function coordinatorBoard(coordinator: any, plugin: Plugin | null | undefined): string | null {
+  return radioText(coordinator?.['Radio Board Name']) || plugin?.CoordinatorModel || null;
+}
+
+/** The same with its manufacturer ("Elelabs ELR023"), where there is room for it. */
+export function coordinatorName(coordinator: any, plugin: Plugin | null | undefined): string | null {
+  const board = radioText(coordinator?.['Radio Board Name']);
+  const manufacturer = radioText(coordinator?.['Radio Manufacturer']);
+  return board && !board.toLowerCase().startsWith(manufacturer.toLowerCase())
+    ? manufacturer + ' ' + board
+    : coordinatorBoard(coordinator, plugin);
+}
+
 // The plugin sends the channel as a number; only its placeholder without a coordinator sends hex ("0b")
 export function coordinatorChannel(coordinator: any): number | null {
   const value = coordinator?.Channel;

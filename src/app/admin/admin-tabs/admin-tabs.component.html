@@ -15,7 +15,7 @@
   </div>
   <div class="figure">
     <div class="figure-label"><span class="dot dot-{{ coordinatorTone }}"></span>{{ 'admin.status.radio' | translate }}</div>
-    <div class="figure-value text-truncate">{{ plugin?.CoordinatorModel || '—' }}</div>
+    <div class="figure-value text-truncate" [title]="coordinatorName">{{ coordinatorBoard }}</div>
     <div class="figure-detail text-truncate">{{ radio }}</div>
   </div>
   <div class="figure">
