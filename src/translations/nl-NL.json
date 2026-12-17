@@ -1207,6 +1207,8 @@
   "tools.debug.devices": "Alleen deze apparaten",
   "tools.debug.devices.all": "Alle apparaten",
   "tools.debug.devices.hint": "Apparaatberichten worden alleen voor deze apparaten gelogd; geen gekozen betekent alle.",
+  "tools.debug.strict": "Berichten zonder apparaat verbergen",
+  "tools.debug.strict.hint": "Als hierboven apparaten gekozen zijn, worden de berichten van de plug-in zelf (radio, webserver, start) nog steeds gelogd. Inschakelen om ze te verbergen.",
   "tools.debug.limit.LQIthreshold": "Elk rapport loggen van apparaten met een LQI tot en met (0 = uit)",
   "tools.debug.limit.loggingBackupCount": "Bewaarde logbestanden",
   "tools.debug.limit.loggingMaxMegaBytes": "Maximale loggrootte in MB (0 = nieuw bestand om middernacht)",

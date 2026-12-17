@@ -1207,6 +1207,8 @@
   "tools.debug.devices": "Solo estos dispositivos",
   "tools.debug.devices.all": "Todos los dispositivos",
   "tools.debug.devices.hint": "Los mensajes de dispositivos solo se registran para estos; ninguno elegido significa todos.",
+  "tools.debug.strict": "Ocultar los mensajes sin dispositivo",
+  "tools.debug.strict.hint": "Con dispositivos elegidos arriba, los mensajes del propio plugin (radio, servidor web, inicio) se siguen registrando. Activar para ocultarlos.",
   "tools.debug.limit.LQIthreshold": "Registrar cada informe de dispositivos con LQI menor o igual a (0 = desactivado)",
   "tools.debug.limit.loggingBackupCount": "Archivos de registro conservados",
   "tools.debug.limit.loggingMaxMegaBytes": "Tamaño máximo del registro en MB (0 = archivo nuevo a medianoche)",

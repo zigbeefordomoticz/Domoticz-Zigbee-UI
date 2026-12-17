@@ -1207,6 +1207,8 @@
   "tools.debug.devices": "Seulement ces appareils",
   "tools.debug.devices.all": "Tous les appareils",
   "tools.debug.devices.hint": "Les messages d'appareils ne sont logués que pour ces appareils ; aucun choisi veut dire tous.",
+  "tools.debug.strict": "Masquer les messages sans appareil",
+  "tools.debug.strict.hint": "Quand des appareils sont choisis ci-dessus, les messages du plugin lui-même (radio, serveur web, démarrage) restent logués. Activer pour les masquer.",
   "tools.debug.limit.LQIthreshold": "Loguer chaque rapport des appareils dont le LQI est inférieur ou égal à (0 = désactivé)",
   "tools.debug.limit.loggingBackupCount": "Fichiers de log conservés",
   "tools.debug.limit.loggingMaxMegaBytes": "Taille maximale du log en Mo (0 = nouveau fichier à minuit)",

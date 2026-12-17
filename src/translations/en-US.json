@@ -1207,6 +1207,8 @@
   "tools.debug.devices": "Only these devices",
   "tools.debug.devices.all": "All devices",
   "tools.debug.devices.hint": "Device messages are logged for these devices only; none chosen means all.",
+  "tools.debug.strict": "Hide messages not linked to a device",
+  "tools.debug.strict.hint": "With devices chosen above, the messages of the plugin itself (radio, web server, startup) are still logged. Turn on to leave them out.",
   "tools.debug.limit.LQIthreshold": "Log every report from devices with an LQI at or under (0 = off)",
   "tools.debug.limit.loggingBackupCount": "Log files kept",
   "tools.debug.limit.loggingMaxMegaBytes": "Maximum log size in MB (0 = new file at midnight)",

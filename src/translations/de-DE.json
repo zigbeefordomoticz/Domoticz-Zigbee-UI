@@ -1207,6 +1207,8 @@
   "tools.debug.devices": "Nur diese Geräte",
   "tools.debug.devices.all": "Alle Geräte",
   "tools.debug.devices.hint": "Gerätemeldungen werden nur für diese Geräte protokolliert; keines gewählt bedeutet alle.",
+  "tools.debug.strict": "Meldungen ohne Gerät ausblenden",
+  "tools.debug.strict.hint": "Sind oben Geräte gewählt, werden die Meldungen des Plugins selbst (Funk, Webserver, Start) weiterhin protokolliert. Einschalten, um sie auszublenden.",
   "tools.debug.limit.LQIthreshold": "Jeden Bericht von Geräten mit LQI kleiner oder gleich protokollieren (0 = aus)",
   "tools.debug.limit.loggingBackupCount": "Aufbewahrte Protokolldateien",
   "tools.debug.limit.loggingMaxMegaBytes": "Maximale Protokollgröße in MB (0 = neue Datei um Mitternacht)",

@@ -3,6 +3,10 @@ import { Setting, Settings } from '@app/shared/models/setting';
 // MatchingNwkId: the devices to log, "ffff" for all (LoggingManagement.loggingWriteDebug on stable9)
 export const ALL_DEVICES = 'ffff';
 
+// With devices chosen: leave out the messages that are not about a device too. A switch, but not a
+// module: it is shown with the devices and not counted. Absent on a plugin before the setting
+export const STRICT_MATCHING = 'MatchingNwkIdStrict';
+
 /** What /setting-debug says in short, for the key figure on top of the Tools pages. */
 export interface DebugState {
   // Modules that write debug messages, counted as on the Debug tab
@@ -14,6 +18,11 @@ export interface DebugState {
 
 export function debugSettings(themes: Settings[]): Setting[] {
   return (themes ?? []).flatMap(theme => theme.ListOfSettings ?? []);
+}
+
+/** The switches of the modules: every bool but the one that goes with the devices. */
+export function moduleSwitches(settings: Setting[]): Setting[] {
+  return settings.filter(setting => setting.DataType === 'bool' && setting.Name !== STRICT_MATCHING);
 }
 
 export function currentValue(setting: Setting): any {
@@ -38,7 +47,7 @@ export function debugState(themes: Settings[]): DebugState {
   const matching = settings.find(setting => setting.Name === 'MatchingNwkId');
   const devices = matching ? parseMatching(currentValue(matching)).length : 0;
   return {
-    on: switches.filter(setting => currentValue(setting)).length,
+    on: moduleSwitches(settings).filter(setting => currentValue(setting)).length,
     atDefaults:
       devices === 0 && switches.every(setting => currentValue(setting) === typedValue(setting, setting.default_value)),
     devices
