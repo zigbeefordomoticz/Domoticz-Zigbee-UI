@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { Plugin } from '@app/shared/models/plugin';
-import { coordinatorChannel, pluginIdentity, pluginLabel, storedPlugin } from './plugin-identity';
+import {
+  coordinatorChannel,
+  pluginIdentity,
+  pluginLabel,
+  pluginUpdateAvailable,
+  storedPlugin
+} from './plugin-identity';
 
 const plugin = (fields: Partial<Plugin>) => fields as Plugin;
 
@@ -58,6 +64,27 @@ describe('pluginLabel', () => {
 
   it('is the commit alone on a detached HEAD', () => {
     expect(pluginLabel(plugin({ PluginCommit: 'abcdef012345' }))).toBe('abcdef0');
+  });
+});
+
+describe('pluginUpdateAvailable', () => {
+  const update = (fields: Partial<Plugin>) => pluginUpdateAvailable(plugin({ PluginUpdate: true, ...fields }));
+
+  it('is true on a stable branch, or with no git checkout', () => {
+    expect(update({ PluginCommit: 'abcdef012345', PluginCommitBranch: 'stable9' })).toBe(true);
+    expect(update({ PluginBranch: 'stable9' })).toBe(true);
+  });
+
+  it('is false on any other branch, or a detached HEAD', () => {
+    expect(update({ PluginCommit: 'abcdef012345', PluginCommitBranch: 'integration/release-9.1.013' })).toBe(false);
+    expect(update({ PluginCommit: 'abcdef012345', PluginCommitBranch: 'fix/x' })).toBe(false);
+    expect(update({ PluginCommit: 'abcdef012345' })).toBe(false);
+  });
+
+  it('is false when up to date, not checked yet, or with no plugin answer', () => {
+    expect(update({ PluginUpdate: false })).toBe(false);
+    expect(update({ PluginUpdate: null })).toBe(false);
+    expect(pluginUpdateAvailable(null)).toBe(false);
   });
 });
 
