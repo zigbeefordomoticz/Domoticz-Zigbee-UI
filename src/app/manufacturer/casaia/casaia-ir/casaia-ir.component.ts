@@ -133,7 +133,7 @@ export class CasaiaIrComponent extends UnsubscribeOnDestroyAdapter implements On
   }
 
   get validFrom(): boolean {
-    return startCode(this.from) !== null;
+    return !this.device?.StartCode || startCode(this.from) !== null;
   }
 
   // One tool at a time: both use the infrared of the controller
@@ -151,7 +151,7 @@ export class CasaiaIrComponent extends UnsubscribeOnDestroyAdapter implements On
     if (!this.controller || !this.enabled(action)) {
       return;
     }
-    const code = action === 'start' ? startCode(this.from) : undefined;
+    const code = action === 'start' && this.device?.StartCode ? startCode(this.from) : undefined;
     this.send(this.apiService.putCasaiaSearch(this.controller.NwkId, action, code ?? undefined));
   }
 

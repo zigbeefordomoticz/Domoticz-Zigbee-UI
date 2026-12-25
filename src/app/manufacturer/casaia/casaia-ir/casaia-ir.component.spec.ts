@@ -5,12 +5,12 @@ import { CasaiaCode, CasaiaIrComponent } from './casaia-ir.component';
 
 const ROW = { NwkId: '31b1', IEEE: 'aa', Name: 'Clim', Model: 'AC201A', IRCode: '0', savedIRCode: '0' };
 
-function feed(seq: number, events: Partial<CasaiaIrEvent>[] = [], search: object = {}): CasaiaIrFeed {
+function feed(seq: number, events: Partial<CasaiaIrEvent>[] = [], search: object = {}, startCode = true): CasaiaIrFeed {
   return {
     Seq: seq,
     Now: 1000,
     Events: events as CasaiaIrEvent[],
-    Devices: { aa: { NwkId: '31b1', Pairing: {}, Search: search } }
+    Devices: { aa: { NwkId: '31b1', Pairing: {}, Search: search, StartCode: startCode } }
   };
 }
 
@@ -86,6 +86,15 @@ describe('CasaiaIrComponent', () => {
     component.from = '8a';
     component.runSearch('start');
     expect(api.putCasaiaSearch).not.toHaveBeenCalled();
+  });
+
+  it('sends no code to a model that cannot start at one, whatever was typed for another', () => {
+    api.getCasaiaIrFeed.mockReturnValue(of(feed(0, [], {}, false)));
+    component.ngOnInit();
+    vi.advanceTimersByTime(0);
+    component.from = '8a';
+    component.runSearch('start');
+    expect(api.putCasaiaSearch).toHaveBeenLastCalledWith('31b1', 'start', undefined);
   });
 
   it('gives the buttons back after an error', () => {

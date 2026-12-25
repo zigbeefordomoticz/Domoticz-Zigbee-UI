@@ -51,6 +51,8 @@ export interface CasaiaIrDevice {
   // Missing when the model does not have it
   Pairing?: CasaiaPairingState;
   Search?: CasaiaSearchState;
+  // The search can begin at a given code
+  StartCode?: boolean;
 }
 
 export interface CasaiaIrFeed {

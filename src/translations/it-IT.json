@@ -2147,6 +2147,7 @@
   "manufacturer.casaia.ir.search.hint": "Il controller invia i suoi codici uno dopo l'altro. Fermare quando il condizionatore reagisce, andare avanti o indietro fino al codice esatto, poi salvare. Annulla esce senza salvare.",
   "manufacturer.casaia.ir.from": "Iniziare dal codice",
   "manufacturer.casaia.ir.from.placeholder": "primo",
+  "manufacturer.casaia.ir.from.last": "Questo modello riprende sempre dall'ultimo codice provato.",
   "manufacturer.casaia.ir.use": "Usa il codice {{code}}",
   "manufacturer.casaia.ir.use.hint": "Inserisce il codice nella tabella qui sopra. Convalidarlo, poi inviare un comando al condizionatore per provarlo.",
   "manufacturer.casaia.ir.noanswer.hint": "Il controller non ha confermato l'ultimo comando. Guardare il suo schermo: potrebbe averlo eseguito.",

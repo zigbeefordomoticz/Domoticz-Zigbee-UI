@@ -84,18 +84,22 @@
           </div>
           @if (device?.Search) {
             <p class="hint" translate="manufacturer.casaia.ir.search.hint"></p>
-            <div class="from">
-              <label for="casaia-from" translate="manufacturer.casaia.ir.from"></label>
-              <input
-                id="casaia-from"
-                type="text"
-                inputmode="numeric"
-                maxlength="4"
-                class="form-control form-control-sm"
-                [class.is-invalid]="!validFrom"
-                [placeholder]="'manufacturer.casaia.ir.from.placeholder' | translate"
-                [(ngModel)]="from" />
-            </div>
+            @if (device?.StartCode) {
+              <div class="from">
+                <label for="casaia-from" translate="manufacturer.casaia.ir.from"></label>
+                <input
+                  id="casaia-from"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="4"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="!validFrom"
+                  [placeholder]="'manufacturer.casaia.ir.from.placeholder' | translate"
+                  [(ngModel)]="from" />
+              </div>
+            } @else {
+              <p class="hint mt-2" translate="manufacturer.casaia.ir.from.last"></p>
+            }
             <div class="actions">
               @for (action of searchActions; track action) {
                 <button

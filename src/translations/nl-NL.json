@@ -2147,6 +2147,7 @@
   "manufacturer.casaia.ir.search.hint": "De controller stuurt zijn codes een voor een. Stop wanneer de airco reageert, ga terug of vooruit naar de juiste code en sla op. Annuleren sluit af zonder op te slaan.",
   "manufacturer.casaia.ir.from": "Beginnen bij code",
   "manufacturer.casaia.ir.from.placeholder": "eerste",
+  "manufacturer.casaia.ir.from.last": "Dit model gaat altijd verder vanaf de laatst geprobeerde code.",
   "manufacturer.casaia.ir.use": "Code {{code}} gebruiken",
   "manufacturer.casaia.ir.use.hint": "Zet de code in de tabel hierboven. Valideer hem en stuur daarna een opdracht naar de airco om hem te proberen.",
   "manufacturer.casaia.ir.noanswer.hint": "De controller heeft de laatste opdracht niet bevestigd. Kijk op het scherm: misschien is hij wel uitgevoerd.",

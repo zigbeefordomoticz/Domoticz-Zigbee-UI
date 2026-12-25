@@ -2158,6 +2158,7 @@
   "manufacturer.casaia.ir.search.hint": "Le contrôleur envoie ses codes l'un après l'autre. Arrêtez quand le climatiseur réagit, reculez ou avancez pour trouver le code exact, puis enregistrez. Annuler quitte sans enregistrer.",
   "manufacturer.casaia.ir.from": "Commencer au code",
   "manufacturer.casaia.ir.from.placeholder": "premier",
+  "manufacturer.casaia.ir.from.last": "Ce modèle reprend toujours au dernier code essayé.",
   "manufacturer.casaia.ir.use": "Utiliser le code {{code}}",
   "manufacturer.casaia.ir.use.hint": "Place le code dans le tableau ci-dessus. Validez-le, puis envoyez une commande au climatiseur pour l'essayer.",
   "manufacturer.casaia.ir.noanswer.hint": "Le contrôleur n'a pas confirmé la dernière commande. Regardez son écran : il l'a peut-être exécutée.",
