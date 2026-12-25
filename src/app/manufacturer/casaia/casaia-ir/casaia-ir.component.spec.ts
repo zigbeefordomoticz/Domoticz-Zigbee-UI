@@ -45,6 +45,16 @@ describe('CasaiaIrComponent', () => {
     expect(component.controller).toBeUndefined();
   });
 
+  it.each([
+    ['AC201A', true],
+    ['AC211', false]
+  ])('says where the code is shown: %s %s', (Model, shown) => {
+    component.rows = [{ ...ROW, Model }];
+    component.ngOnInit();
+    vi.advanceTimersByTime(0);
+    expect(component.showsCode).toBe(shown);
+  });
+
   it('polls every 10 s, and every 2 s during a search', () => {
     component.ngOnInit();
     vi.advanceTimersByTime(9000);

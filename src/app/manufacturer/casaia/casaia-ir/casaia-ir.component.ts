@@ -138,6 +138,11 @@ export class CasaiaIrComponent extends UnsubscribeOnDestroyAdapter implements On
     return !this.device?.StartCode || startCode(this.from) !== null;
   }
 
+  /** The code being tried is on the display of the controller. */
+  get showsCode(): boolean {
+    return this.controller?.Model === 'AC201A';
+  }
+
   get validOnly(): boolean {
     return !this.device?.CodeList || codeList(this.only, this.device.CodeList) !== null;
   }

@@ -94,11 +94,14 @@
                   maxlength="4"
                   class="form-control form-control-sm"
                   [class.is-invalid]="!validFrom"
-                  [placeholder]="'manufacturer.casaia.ir.from.placeholder' | translate"
+                  [placeholder]="
+                    'manufacturer.casaia.ir.from.placeholder' + (device?.CodeList ? '.last' : '') | translate
+                  "
                   [(ngModel)]="from" />
               </div>
-            } @else {
-              <p class="hint mt-2" translate="manufacturer.casaia.ir.from.last"></p>
+              @if (device?.CodeList) {
+                <p class="hint mt-1" translate="manufacturer.casaia.ir.from.last"></p>
+              }
             }
             @if (device?.CodeList) {
               <div class="from">
@@ -112,6 +115,9 @@
                   [(ngModel)]="only" />
               </div>
               <p class="hint mt-1">{{ 'manufacturer.casaia.ir.only.hint' | translate: { most: device?.CodeList } }}</p>
+            }
+            @if (showsCode) {
+              <p class="hint display mt-2" translate="manufacturer.casaia.ir.display"></p>
             }
             <div class="actions">
               @for (action of searchActions; track action) {
