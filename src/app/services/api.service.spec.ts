@@ -204,6 +204,19 @@ const CALLS: Record<string, Call> = {
     url: `${P}/casaia-update-ircode`,
     body: [sample]
   },
+  getCasaiaIrFeed: { call: a => a.getCasaiaIrFeed(), method: 'GET', url: `${P}/casaia-ir-feed/0` },
+  putCasaiaPairing: {
+    call: a => a.putCasaiaPairing(NWKID, 'start'),
+    method: 'PUT',
+    url: `${P}/casaia-one-key-pairing`,
+    body: { NwkId: NWKID, Action: 'start' }
+  },
+  putCasaiaSearch: {
+    call: a => a.putCasaiaSearch(NWKID, 'start', 600),
+    method: 'PUT',
+    url: `${P}/casaia-ircode-search`,
+    body: { NwkId: NWKID, Action: 'start', Code: 600 }
+  },
   putChangeChannel: {
     call: a => a.putChangeChannel(15),
     method: 'PUT',
@@ -296,7 +309,10 @@ const CALLS: Record<string, Call> = {
  * route comes from; remove it once a release serves it and the fixture is refreshed.
  */
 const NOT_ON_STABLE9: Record<string, string> = {
-  'cfgrpt-read': 'plugin 9.1.011 (integration/release-9.1.011)'
+  'cfgrpt-read': 'plugin 9.1.011 (integration/release-9.1.011)',
+  'casaia-ir-feed': 'plugin diag/ac221-one-key-pairing, not released',
+  'casaia-one-key-pairing': 'plugin diag/ac221-one-key-pairing, not released',
+  'casaia-ircode-search': 'plugin diag/ac221-one-key-pairing, not released'
 };
 
 const help = pluginHelp as Record<string, { Verbs: string[] }>;
@@ -490,6 +506,7 @@ describe('ApiService', () => {
 
     it.each([
       ['getZgpPairing', null],
+      ['getCasaiaIrFeed', null],
       ['getZgpModels', []],
       ['getRawZgpDevice', null]
     ])('%s answers %j on an error, without a toast', (name, fallback) => {

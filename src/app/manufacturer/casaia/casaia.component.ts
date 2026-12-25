@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@app/services/api.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@app/core/toast.service';
+import { CasaiaCode } from './casaia-ir/casaia-ir.component';
 import { CasaiaRow, casaiaUpdate, isModified, isValidIRCode, toCasaiaRows } from './casaia-rows';
 
 @Component({
@@ -54,6 +55,21 @@ export class CasaiaComponent implements OnInit {
       },
       error: () => (this.saving = false)
     });
+  }
+
+  // Validate then sends it, as a code typed in the table
+  useCode(found: CasaiaCode): void {
+    const row = this.rows.find(item => item.IEEE === found.ieee);
+    if (row) {
+      row.IRCode = found.code;
+    }
+  }
+
+  codeSaved(found: CasaiaCode): void {
+    const row = this.rows.find(item => item.IEEE === found.ieee);
+    if (row) {
+      row.IRCode = row.savedIRCode = found.code;
+    }
   }
 
   private getCasaiaDevices(): void {
