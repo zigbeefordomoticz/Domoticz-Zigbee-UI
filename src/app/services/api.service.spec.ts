@@ -212,7 +212,7 @@ const CALLS: Record<string, Call> = {
     body: { NwkId: NWKID, Action: 'start' }
   },
   putCasaiaSearch: {
-    call: a => a.putCasaiaSearch(NWKID, 'start', 600),
+    call: a => a.putCasaiaSearch(NWKID, 'start', { code: 600 }),
     method: 'PUT',
     url: `${P}/casaia-ircode-search`,
     body: { NwkId: NWKID, Action: 'start', Code: 600 }
@@ -442,6 +442,13 @@ describe('ApiService', () => {
     it('getNewHardware(false) closes pairing', () => {
       api.getNewHardware(false).subscribe();
       backend.expectOne(`${P}/new-hrdwr/disable`).flush({});
+    });
+
+    it('putCasaiaSearch sends the only codes to try', () => {
+      api.putCasaiaSearch(NWKID, 'start', { codes: [101, 202] }).subscribe();
+      const req = backend.expectOne(`${P}/casaia-ircode-search`);
+      expect(req.request.body).toEqual({ NwkId: NWKID, Action: 'start', Codes: [101, 202] });
+      req.flush({});
     });
 
     it('getZgpPairing asks for the events after `since`', () => {

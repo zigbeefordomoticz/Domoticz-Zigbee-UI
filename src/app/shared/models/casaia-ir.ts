@@ -53,6 +53,8 @@ export interface CasaiaIrDevice {
   Search?: CasaiaSearchState;
   // The search can begin at a given code
   StartCode?: boolean;
+  // The most codes a search limited to a list can have, 0 when the model cannot do it
+  CodeList?: number;
 }
 
 export interface CasaiaIrFeed {

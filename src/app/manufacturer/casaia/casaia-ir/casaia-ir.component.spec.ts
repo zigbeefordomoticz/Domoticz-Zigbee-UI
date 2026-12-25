@@ -75,9 +75,9 @@ describe('CasaiaIrComponent', () => {
     expect(api.putCasaiaSearch).not.toHaveBeenCalled();
     api.getCasaiaIrFeed.mockReturnValue(of(feed(0, [], { Action: 'start', Status: 'accepted', Search: 'running' })));
     component.runSearch('start');
-    expect(api.putCasaiaSearch).toHaveBeenLastCalledWith('31b1', 'start', 808);
+    expect(api.putCasaiaSearch).toHaveBeenLastCalledWith('31b1', 'start', { code: 808, codes: undefined });
     component.runSearch('stop');
-    expect(api.putCasaiaSearch).toHaveBeenLastCalledWith('31b1', 'stop', undefined);
+    expect(api.putCasaiaSearch).toHaveBeenLastCalledWith('31b1', 'stop', { code: undefined, codes: undefined });
   });
 
   it('does not start at something that is not a code', () => {
@@ -94,7 +94,22 @@ describe('CasaiaIrComponent', () => {
     vi.advanceTimersByTime(0);
     component.from = '8a';
     component.runSearch('start');
-    expect(api.putCasaiaSearch).toHaveBeenLastCalledWith('31b1', 'start', undefined);
+    expect(api.putCasaiaSearch).toHaveBeenLastCalledWith('31b1', 'start', { code: undefined, codes: undefined });
+  });
+
+  it('tries only the codes given, on a model that can', () => {
+    const answer = feed(0, [], {}, false);
+    api.getCasaiaIrFeed.mockReturnValue(of(answer));
+    component.ngOnInit();
+    vi.advanceTimersByTime(0);
+    component.only = '101, 202';
+    component.runSearch('start');
+    expect(api.putCasaiaSearch).toHaveBeenLastCalledWith('31b1', 'start', { code: undefined, codes: undefined });
+    answer.Devices['aa'].CodeList = 30;
+    component.runSearch('start');
+    expect(api.putCasaiaSearch).toHaveBeenLastCalledWith('31b1', 'start', { code: undefined, codes: [101, 202] });
+    component.only = '101, x';
+    expect(component.enabled('start')).toBe(false);
   });
 
   it('gives the buttons back after an error', () => {

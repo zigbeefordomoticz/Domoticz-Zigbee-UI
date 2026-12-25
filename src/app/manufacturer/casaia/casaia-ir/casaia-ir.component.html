@@ -100,6 +100,19 @@
             } @else {
               <p class="hint mt-2" translate="manufacturer.casaia.ir.from.last"></p>
             }
+            @if (device?.CodeList) {
+              <div class="from">
+                <label for="casaia-only" translate="manufacturer.casaia.ir.only"></label>
+                <input
+                  id="casaia-only"
+                  type="text"
+                  class="form-control form-control-sm only"
+                  [class.is-invalid]="!validOnly"
+                  [placeholder]="'manufacturer.casaia.ir.only.placeholder' | translate"
+                  [(ngModel)]="only" />
+              </div>
+              <p class="hint mt-1">{{ 'manufacturer.casaia.ir.only.hint' | translate: { most: device?.CodeList } }}</p>
+            }
             <div class="actions">
               @for (action of searchActions; track action) {
                 <button

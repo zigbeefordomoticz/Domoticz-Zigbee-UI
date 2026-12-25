@@ -17,6 +17,12 @@
   width: 7rem;
 }
 
+.from .only {
+  flex: 1 1 10rem;
+  width: auto;
+  max-width: 22rem;
+}
+
 .tools {
   display: flex;
   flex-wrap: wrap;

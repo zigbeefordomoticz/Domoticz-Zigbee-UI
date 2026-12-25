@@ -21,6 +21,7 @@ import { Observable, timer } from 'rxjs';
 import { concatMap, filter } from 'rxjs/operators';
 import {
   canSearch,
+  codeList,
   eventKeys,
   isPairing,
   PairingPhase,
@@ -77,6 +78,7 @@ export class CasaiaIrComponent extends UnsubscribeOnDestroyAdapter implements On
   log: CasaiaIrEvent[] = [];
   picked: string | null = null;
   from = '';
+  only = '';
   sending = false;
 
   private since = 0;
@@ -136,9 +138,18 @@ export class CasaiaIrComponent extends UnsubscribeOnDestroyAdapter implements On
     return !this.device?.StartCode || startCode(this.from) !== null;
   }
 
+  get validOnly(): boolean {
+    return !this.device?.CodeList || codeList(this.only, this.device.CodeList) !== null;
+  }
+
   // One tool at a time: both use the infrared of the controller
   enabled(action: CasaiaSearchAction): boolean {
-    return !this.sending && !this.listening && canSearch(this.search, action) && (action !== 'start' || this.validFrom);
+    return (
+      !this.sending &&
+      !this.listening &&
+      canSearch(this.search, action) &&
+      (action !== 'start' || (this.validFrom && this.validOnly))
+    );
   }
 
   pair(action: CasaiaPairingAction) {
@@ -152,7 +163,14 @@ export class CasaiaIrComponent extends UnsubscribeOnDestroyAdapter implements On
       return;
     }
     const code = action === 'start' && this.device?.StartCode ? startCode(this.from) : undefined;
-    this.send(this.apiService.putCasaiaSearch(this.controller.NwkId, action, code ?? undefined));
+    const codes = action === 'start' ? codeList(this.only, this.device?.CodeList ?? 0) : undefined;
+    this.send(
+      this.apiService.putCasaiaSearch(this.controller.NwkId, action, {
+        // A list says where to start
+        code: codes ? undefined : (code ?? undefined),
+        codes: codes ?? undefined
+      })
+    );
   }
 
   use(code: string) {

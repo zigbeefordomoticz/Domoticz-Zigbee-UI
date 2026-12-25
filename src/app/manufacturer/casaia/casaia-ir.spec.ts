@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CasaiaIrEvent } from '@app/shared/models/casaia-ir';
 import en from '../../../translations/en-US.json';
-import { canSearch, eventKeys, pairingPhase, searchPhase, startCode } from './casaia-ir';
+import { canSearch, codeList, eventKeys, pairingPhase, searchPhase, startCode } from './casaia-ir';
 
 const T = 1000;
 
@@ -71,6 +71,19 @@ describe('startCode', () => {
     ['-1', null]
   ])('%j: %s', (text, code) => {
     expect(startCode(text)).toBe(code);
+  });
+});
+
+describe('codeList', () => {
+  it.each([
+    ['', undefined],
+    [' , ', undefined],
+    ['101', [101]],
+    ['101, 202;303  404', [101, 202, 303, 404]],
+    ['101, abc', null],
+    ['1 2 3 4 5', null]
+  ])('%j: %j', (text, codes) => {
+    expect(codeList(text, 4)).toEqual(codes);
   });
 });
 

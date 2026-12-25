@@ -84,6 +84,15 @@ export function startCode(text: string): number | undefined | null {
   return /^\d{1,4}$/.test(code) ? Number(code) : null;
 }
 
+/** The codes to try, separated by commas or spaces: undefined when left empty, null when they are not all codes. */
+export function codeList(text: string, most: number): number[] | undefined | null {
+  const codes = text.split(/[\s,;]+/).filter(code => code);
+  if (!codes.length) {
+    return undefined;
+  }
+  return codes.length <= most && codes.every(code => /^\d{1,4}$/.test(code)) ? codes.map(Number) : null;
+}
+
 /** Translation keys of a log line, shown one after the other. */
 export function eventKeys(event: CasaiaIrEvent): string[] {
   const tool = `manufacturer.casaia.ir.${event.Tool}.title`;

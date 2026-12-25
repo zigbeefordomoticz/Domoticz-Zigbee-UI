@@ -725,9 +725,18 @@ export class ApiService {
       .pipe(catchError(error => this.handleError(error)));
   }
 
-  // `code`: where a start begins, the first code of the controller when not given
-  putCasaiaSearch(nwkId: string, action: CasaiaSearchAction, code?: number): Observable<any> {
-    const body = { NwkId: nwkId, Action: action, ...(code === undefined ? {} : { Code: code }) };
+  // For a start: `code`, where it begins, or `codes`, the only ones to try. All of them when neither is given
+  putCasaiaSearch(
+    nwkId: string,
+    action: CasaiaSearchAction,
+    { code, codes }: { code?: number; codes?: number[] } = {}
+  ): Observable<any> {
+    const body = {
+      NwkId: nwkId,
+      Action: action,
+      ...(code === undefined ? {} : { Code: code }),
+      ...(codes === undefined ? {} : { Codes: codes })
+    };
     return this.httpClient.put(routes.casaiaSearch, body).pipe(catchError(error => this.handleError(error)));
   }
 
