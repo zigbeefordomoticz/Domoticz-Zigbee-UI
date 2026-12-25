@@ -62,8 +62,12 @@
         <tr>
           <td>{{ row.Name }}</td>
           <td>{{ row.Model }}</td>
-          <td class="d-none d-md-table-cell"><code>{{ row.NwkId }}</code></td>
-          <td class="d-none d-lg-table-cell"><code>{{ row.IEEE }}</code></td>
+          <td class="d-none d-md-table-cell">
+            <code>{{ row.NwkId }}</code>
+          </td>
+          <td class="d-none d-lg-table-cell">
+            <code>{{ row.IEEE }}</code>
+          </td>
           <td class="casaia-ircode">
             <input
               type="text"
@@ -82,3 +86,5 @@
     </p-table>
   </div>
 </div>
+
+<app-casaia-ir [rows]="rows" (useCode)="useCode($event)" (saved)="codeSaved($event)"></app-casaia-ir>

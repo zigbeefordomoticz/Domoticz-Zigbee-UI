@@ -4,6 +4,7 @@ import { Logger } from '@app/core';
 import { Binding, BindingTable } from '@app/shared/models/binding';
 import { Capabilities } from '@app/shared/models/capabilities';
 import { CasaiaDevice, UpdateCasaiaDevice } from '@app/shared/models/casaia-device';
+import { CasaiaIrFeed, CasaiaPairingAction, CasaiaSearchAction } from '@app/shared/models/casaia-ir';
 import { Command } from '@app/shared/models/command';
 import { CommandZigpy } from '@app/shared/models/command-zigpy';
 import { Configure, Edit, ReportingRead } from '@app/shared/models/configure-reporting';
@@ -83,6 +84,9 @@ const routes = {
   otaFirmwareUpdate: '/ota-firmware-update',
   casiaListDevices: '/casaia-list-devices',
   casiaIrcode: '/casaia-update-ircode',
+  casaiaIrFeed: '/casaia-ir-feed',
+  casaiaPairing: '/casaia-one-key-pairing',
+  casaiaSearch: '/casaia-ircode-search',
   changeChannel: '/change-channel',
   pairingFullReset: '/full-reprovisionning',
   recreateWidgets: '/recreate-widgets',
@@ -707,6 +711,33 @@ export class ApiService {
       map((body: any) => body),
       catchError(error => this.handleError(error))
     );
+  }
+
+  // Infrared code tools of the A/C controllers: their state, and the commands and responses after `since`.
+  // null when the plugin has no feed (older plugin): polled, so no error toast
+  getCasaiaIrFeed(since = 0): Observable<CasaiaIrFeed | null> {
+    return this.httpClient.get<CasaiaIrFeed>(routes.casaiaIrFeed + '/' + since).pipe(catchError(() => of(null)));
+  }
+
+  putCasaiaPairing(nwkId: string, action: CasaiaPairingAction): Observable<any> {
+    return this.httpClient
+      .put(routes.casaiaPairing, { NwkId: nwkId, Action: action })
+      .pipe(catchError(error => this.handleError(error)));
+  }
+
+  // For a start: `code`, where it begins, or `codes`, the only ones to try. All of them when neither is given
+  putCasaiaSearch(
+    nwkId: string,
+    action: CasaiaSearchAction,
+    { code, codes }: { code?: number; codes?: number[] } = {}
+  ): Observable<any> {
+    const body = {
+      NwkId: nwkId,
+      Action: action,
+      ...(code === undefined ? {} : { Code: code }),
+      ...(codes === undefined ? {} : { Codes: codes })
+    };
+    return this.httpClient.put(routes.casaiaSearch, body).pipe(catchError(error => this.handleError(error)));
   }
 
   putChangeChannel(channel: number): Observable<any> {

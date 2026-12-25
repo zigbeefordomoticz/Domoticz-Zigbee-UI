@@ -1,0 +1,183 @@
+@if (controller; as row) {
+  <section class="card mt-3">
+    <div class="card-body">
+      <h2 class="card-title" translate="manufacturer.casaia.ir.title"></h2>
+      <p class="hint" translate="manufacturer.casaia.ir.subtitle"></p>
+      <div class="controller">
+        <label for="casaia-controller" translate="manufacturer.casaia.ir.controller"></label>
+        <select
+          id="casaia-controller"
+          class="form-select form-select-sm"
+          [ngModel]="row.IEEE"
+          (ngModelChange)="picked = $event">
+          @for (item of controllers; track item.IEEE) {
+            <option [value]="item.IEEE">{{ item.Name || item.NwkId }} · {{ item.Model }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="tools">
+        <div class="tool">
+          <div class="tool-head">
+            <h3 translate="manufacturer.casaia.ir.pairing.title"></h3>
+            @if (device?.Pairing) {
+              <span
+                class="badge rounded-pill"
+                [class.text-bg-primary]="listening"
+                [class.text-bg-success]="pairing === 'found'"
+                [class.text-bg-danger]="pairing === 'refused'"
+                [class.text-bg-warning]="pairing === 'nothing' || pairing === 'noanswer'"
+                [class.text-bg-secondary]="pairing === 'idle'"
+                aria-live="polite">
+                {{ 'manufacturer.casaia.ir.state.' + pairing | translate }}
+              </span>
+            }
+          </div>
+          @if (device?.Pairing; as state) {
+            <p class="hint" translate="manufacturer.casaia.ir.pairing.hint"></p>
+            <div class="actions">
+              <button
+                type="button"
+                class="btn btn-sm btn-success"
+                [disabled]="sending || listening || searching"
+                (click)="pair('start')">
+                {{ 'manufacturer.casaia.ir.action.start' | translate }}
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary"
+                [disabled]="sending || !(listening || pairing === 'noanswer')"
+                (click)="pair('stop')">
+                {{ 'manufacturer.casaia.ir.action.stop' | translate }}
+              </button>
+            </div>
+            @if (state.Codes?.length) {
+              <div class="actions">
+                @for (code of state.Codes; track $index) {
+                  <button type="button" class="btn btn-sm btn-outline-primary" (click)="use(code)">
+                    {{ 'manufacturer.casaia.ir.use' | translate: { code } }}
+                  </button>
+                }
+              </div>
+              <p class="hint mt-2" translate="manufacturer.casaia.ir.use.hint"></p>
+            }
+          } @else {
+            <p class="hint" translate="manufacturer.casaia.ir.unsupported"></p>
+          }
+        </div>
+
+        <div class="tool">
+          <div class="tool-head">
+            <h3 translate="manufacturer.casaia.ir.search.title"></h3>
+            @if (device?.Search; as state) {
+              <span
+                class="badge rounded-pill"
+                [class.text-bg-primary]="search === 'waiting' || search === 'running'"
+                [class.text-bg-success]="search === 'saved'"
+                [class.text-bg-danger]="search === 'refused'"
+                [class.text-bg-warning]="search === 'paused' || search === 'ended' || search === 'noanswer'"
+                [class.text-bg-secondary]="search === 'idle'"
+                aria-live="polite">
+                {{ 'manufacturer.casaia.ir.state.' + search | translate: { code: state.Code } }}
+              </span>
+            }
+          </div>
+          @if (device?.Search) {
+            <p class="hint" translate="manufacturer.casaia.ir.search.hint"></p>
+            @if (device?.StartCode) {
+              <div class="from">
+                <label for="casaia-from" translate="manufacturer.casaia.ir.from"></label>
+                <input
+                  id="casaia-from"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="4"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="!validFrom"
+                  [placeholder]="
+                    'manufacturer.casaia.ir.from.placeholder' + (device?.CodeList ? '.last' : '') | translate
+                  "
+                  [(ngModel)]="from" />
+              </div>
+              @if (device?.CodeList) {
+                <p class="hint mt-1" translate="manufacturer.casaia.ir.from.last"></p>
+              }
+            }
+            @if (device?.CodeList) {
+              <div class="from">
+                <label for="casaia-only" translate="manufacturer.casaia.ir.only"></label>
+                <input
+                  id="casaia-only"
+                  type="text"
+                  class="form-control form-control-sm only"
+                  [class.is-invalid]="!validOnly"
+                  [placeholder]="'manufacturer.casaia.ir.only.placeholder' | translate"
+                  [(ngModel)]="only" />
+              </div>
+              <p class="hint mt-1">{{ 'manufacturer.casaia.ir.only.hint' | translate: { most: device?.CodeList } }}</p>
+            }
+            @if (showsCode) {
+              <p class="hint display mt-2" translate="manufacturer.casaia.ir.display"></p>
+            }
+            <div class="actions">
+              @for (action of searchActions; track action) {
+                <button
+                  type="button"
+                  class="btn btn-sm"
+                  [class.btn-success]="action === 'start'"
+                  [class.btn-primary]="action === 'save'"
+                  [class.btn-outline-secondary]="action !== 'start' && action !== 'save'"
+                  [disabled]="!enabled(action)"
+                  (click)="runSearch(action)">
+                  {{ 'manufacturer.casaia.ir.action.' + action | translate }}
+                </button>
+              }
+            </div>
+            @if (search === 'noanswer') {
+              <p class="hint mt-2" translate="manufacturer.casaia.ir.noanswer.hint"></p>
+            }
+          } @else {
+            <p class="hint" translate="manufacturer.casaia.ir.unsupported"></p>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card mt-3">
+    <div class="card-body">
+      <h2 class="card-title" translate="manufacturer.casaia.ir.log.title"></h2>
+      <p class="hint" translate="manufacturer.casaia.ir.log.subtitle"></p>
+      <div #terminal class="terminal font-monospace" role="log" aria-live="polite">
+        @if (log.length === 0) {
+          <div class="line muted">{{ 'manufacturer.casaia.ir.log.empty' | translate }}</div>
+        }
+        @for (event of log; track event.Seq) {
+          <div
+            class="line"
+            [class.line-window]="event.Event === 'request'"
+            [class.line-step]="event.Event === 'saved' || (event.Event === 'result' && event.Codes?.length)"
+            [class.line-refused]="event.Event === 'refused' || event.Event === 'not-saved'">
+            <span class="time">{{ event.Time * 1000 | date: 'HH:mm:ss' }}</span>
+            <span class="src">{{ event.NwkId }}</span>
+            <span class="text"
+              >{{ event.Event === 'request' ? '→' : '←' }}
+              @for (key of eventKeys(event); track key; let last = $last) {
+                {{ key | translate: { code: event.Code } }}{{ last ? '' : ' · ' }}
+              }
+              @if (event.Event === 'request' && event.Code) {
+                ({{ event.Code }})
+              }
+              @if (event.Codes?.length) {
+                ({{ event.Codes.join(', ') }})
+              }
+            </span>
+            @if (event.Payload) {
+              <span class="muted">{{ event.Payload }}</span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}
